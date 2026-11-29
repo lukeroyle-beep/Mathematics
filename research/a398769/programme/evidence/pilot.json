@@ -1,0 +1,59 @@
+{
+  "observed_london": "2026-11-29 13:24:13 GMT",
+  "implementation_revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+  "result": "independently_verified_finite_computation",
+  "scope": "a=31..1801 step6 in specified S=3^a family;296 exact bound comparisons",
+  "cases": 296,
+  "coprime_exclusions_by_inherited_bound": 0,
+  "first_corollary_large_comparison_true": 1561,
+  "a31_q_cap": 47,
+  "new_theorem": false,
+  "interpretation": "Confirms the effective small-q region and the unresolved coprime-position limitation of the inherited bound. This does not newly exclude those296 lengths.",
+  "runtime_files": {
+    "results/denominator-table.json": {
+      "bytes": 199468,
+      "sha256": "f5ef07f7ce7770e84741d09e0c4bb0b8391f941a4889b503cd0c6f36f332edfd"
+    },
+    "results/denominator-table-verify.json": {
+      "bytes": 762,
+      "sha256": "98f4f0002c5155835cc3467b02983db7a33c2ab82a348a7d89fabf9063cd5612"
+    },
+    "logs/2.log": {
+      "bytes": 3504,
+      "sha256": "f637b8e68ed6eb5d9a4674a68a67754df0faa4dd5a1d2e6cc5113a58c61275ac"
+    }
+  },
+  "health": {
+    "peak_rss_bytes": 221249536,
+    "resources": {
+      "available_percent": 41,
+      "free_bytes": 43716980736,
+      "output_bytes": 654869,
+      "pressure": 2,
+      "research_pids": [
+        17135,
+        17157
+      ],
+      "rss_bytes": 34848768,
+      "time": 1795958584.709098
+    },
+    "services": {
+      "collector_age_seconds": 30.344257831573486,
+      "collector_ok": true,
+      "ha_body_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+      "ha_marker": true,
+      "healthy": true,
+      "time": 1795958584.752567,
+      "vm_running": true
+    }
+  },
+  "dispatch_events": [
+    {
+      "time": 1795958584.753259,
+      "kind": "dispatch",
+      "data": "{\"elapsed_seconds\": 4.131039457395673, \"exit\": 0, \"job\": \"denominator-table\", \"peak_rss_bytes\": 221249536, \"reason\": null}"
+    }
+  ],
+  "noop_result_hashes_unchanged": true,
+  "snakemake_noop": "Nothing to be done (all requested files are present and up to date)."
+}
