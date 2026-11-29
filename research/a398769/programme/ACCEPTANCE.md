@@ -2,8 +2,11 @@
 
 Code revision: `2f9bb49467d1ee936d96878e695b530b1f07b8da`.
 All dates/times below are29November2026, Europe/London (GMT).
-The source is committed, the real pilot passed, and unattended startup is
-pending publication and the reviewer's final pre-activation evidence check.
+The source is committed and published in [draft PR32](https://github.com/lukeroyle-beep/Mathematics/pull/32).
+The real pilot and independent pre-activation review passed. The LaunchAgent
+has executed an actual research batch and exited successfully; it remains
+enabled for the finite remaining queue. Final reviewer readback is retained
+in REVIEW.md.
 
 ## Checks and corrections
 
@@ -63,3 +66,69 @@ The pilot ended with43.717GB free, warning pressure2 and available indicator
 Phase1, the same VM is running, and the latest collector delivery was
 successful and30seconds old. No service configuration, schedule or unrelated
 process was changed. These checks do not assert physical device outcomes.
+
+## Demonstrated unattended startup
+
+The published branch head at activation was
+`3ae2d30385a554a763cdfd04996db855c93a3489`, containing the fixed code revision
+above plus pilot evidence. Later evidence-only commits do not update the
+background snapshot. All executable/specification hashes were compared
+again after activation and remained identical.
+
+`uk.lukeroyle.a398769.programme` was bootstrapped in `gui/501` at13:26GMT.
+Its real launchd PID17605 dispatched `overlap-small`, which completed its
+compute and independent-verifier rules at13:26:04. The dispatcher closed
+normally after6.70seconds. launchd reports one run, exit0, interval900seconds,
+and is now idle between dispatches. [launchd readback](evidence/launchd.txt)
+and [startup receipt](evidence/startup.json) bind the observed state.
+
+All17,476 words over3579 at lengths1,3,5,7 were checked. There are five
+separate-divisor passes and zero full-PS passes: four single digits and735.
+This reproduces the failure of the naive separate-divisor formulation and
+records a finite deficit table; it does not extend existing search coverage.
+The verifier also checked the inherited Stage4 digit-map identity on all170
+{3,9} words in these lengths.
+
+At13:27:06GMT:43.688GB free, pressure2, available indicator41%, runtime
+footprint569,711logical bytes; HA/VM/collector healthy, collector17.8seconds
+old. All four relevant configuration fingerprints remain unchanged.
+Sampled research RSS peaked at221.25MB during the pilot and120.49MB during
+the LaunchAgent batch. Rolling usage610.83worker-seconds includes a
+conservative600-second commissioning reserve. No model call or new expense.
+
+| Workstream | Observed state |
+|---|---|
+|1 Analytical number theory|296 bound rows independently verified; further argument awaits reasoning|
+|2 Alternative proof discovery|Lengths1,3,5,7 verified; length9 queued|
+|3 Computational discovery|21-member reproduction and four-member frontier/control batch queued|
+|4 Wider conjecture|Mixed suffix widths1..9 queued|
+|5 Independent verification|Two batches verified; four dependent verifier jobs queued|
+
+No job was running at this receipt. Remaining compute jobs in order:
+`overlap-nine` (262,144words), `carry-reproduction` (a31..151 step6),
+`carry-frontier` (a1231,1579,1597,1603), `mixed-suffix` (widths1..9).
+Each has its own registered verifier. Next interval is expected around
+13:41GMT if logged in/awake and health/budget permit; no exact launchd next
+timestamp is exposed. No further interactive supervision is required.
+
+## Acceptance coverage
+
+| Requirement | Evidence and result |
+|---|---|
+|Real obligation-linked experiment|O1 denominator table and O4 actual LaunchAgent word experiment: passed|
+|Materially separate verification|SymPy roots vs binary endpoints; Cartesian words vs rank enumeration: passed|
+|Positive/negative original predicate controls|111, a21-digit positive, separate-divisor trap, zero-product trap and factor-nine trap: passed|
+|Altered certificate rejection|Both stale-hash alteration and rehashed false mathematics rejected, including Python-O: passed|
+|Checkpoint recovery|Controlled interruption of real bound computation; guarded resume forbids recomputing saved rows: passed|
+|Duplicate/no-op|Separate process flock rejection; dispatcher no-op test and real Snakemake no-op with unchanged hashes: passed|
+|Timeout/resources/monitor failures|Safe threshold simulations, in-flight termination and cleanup-monitor fail-closed tests: passed|
+|Pause/resume/shutdown|Control CLI tests, real paused pilot/resume, orphan-child whole-group shutdown regression: passed|
+|Existing service preservation|Phase1-compatible live pre/post checks plus unchanged configuration hashes: passed|
+|Provenance/status|Exact code/environment/spec hashes, atomic certificates, persistent usage and readable London-time status: passed|
+
+The independent reviewer inspected implementation and mathematical scope,
+and independently recalculated the representative bound certificate.
+This acceptance is for the bounded programme. The individual infinite
+power-three family, unrestricted{5,7} subclass and full conjecture remain
+open. New arguments still need mathematical review; no Lean theorem was
+added or freshly checked.

@@ -1,6 +1,12 @@
 # Mathematics
 Repository for mathematical conjectures. Solutions are verified in Lean.
 
+The [bounded A398769 research programme](research/a398769/programme/README.md)
+provides six finite experiment batches, independent verification, and a
+resource-limited local queue with no autonomous model calls. Its research
+plan, proof-obligation ledger, operating controls and observed startup are
+recorded separately from theorem status.
+
 The [one-step power-of-three carry audit](research/a398769/five-seven/power-three-carry/README.md)
 proves an exact individual increment test and the stronger necessary
 condition `q^61>L^20`, a corollary of PR #30's bound and finite certificates.
