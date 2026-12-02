@@ -86,8 +86,11 @@ def usage(db, now=None):
     now = time.time() if now is None else now
     # Charge an entire attempt if ANY of it overlaps the window. Unclosed attempts
     # retain their full 1800-second reservation after a crash or reboot.
-    return db.execute("select coalesce(sum(charged_seconds),0) from attempts where coalesce(ended,started+charged_seconds)>?",
+    total = db.execute("select coalesce(sum(charged_seconds),0) from attempts where coalesce(ended,started+charged_seconds)>?",
                       (now - 86400,)).fetchone()[0]
+    if db.execute("select 1 from sqlite_master where name='coordination'").fetchone():
+        total += db.execute("select coalesce(sum(charged_seconds),0) from coordination where ended is null or ended>?", (now-86400,)).fetchone()[0]
+    return total
 
 
 @contextlib.contextmanager
@@ -120,19 +123,33 @@ def status(root, db=None):
     config = read(Path(root) / "config.json")
     jobs = [dict(r) for r in db.execute("select id,role,state,attempts,error from jobs order by rowid")]
     pending = any(j["state"] in ("queued", "incomplete", "completed-unverified") for j in jobs)
-    return {"observed": fmt(time.time()), "revision": config["revision"], "runtime": str(root),
+    result = {"observed": fmt(time.time()), "revision": config["revision"], "runtime": str(root),
             "paused": ctl.get("paused") == "1", "reason": ctl.get("reason"),
             "queue": "actionable" if pending else "exhausted_or_requires_reasoning",
             "published_revision": ctl.get("published_revision"), "last_dispatch": fmt(ctl["last_dispatch"]) if "last_dispatch" in ctl else None,
             "dispatch_schedule": "user LaunchAgent every 900 seconds; actual next launchd time is not exposed",
             "worker_seconds_charged_in_24h": usage(db), "limits": LIMITS, "jobs": jobs,
             "latest_health": read(Path(root) / "health.json") if (Path(root) / "health.json").exists() else None}
+    if config.get("campaign_enabled"):
+        import campaign
+        result["campaign"] = campaign.summary(db, root)
+        result["next_action"] = ("explicit resume required" if result["paused"] else
+                                 "next existing LaunchAgent wake: deterministic assessment, refill, admission, one verified batch" if pending else
+                                 "deterministic refill if useful; otherwise deduplicated reasoning request held for allowance")
+    return result
 
 
 def report(root, db):
     value = status(root, db)
     atomic(Path(root) / "status.json", value)
-    if value["queue"] != "actionable":
+    if "campaign" in value:
+        atomic(Path(root)/"reasoning-handoff.json", value["campaign"])
+        # Local weekly digest only; no unsolicited notifications or model call.
+        last = float(control(db).get("last_assessment", "0"))
+        if time.time()-last >= 604800:
+            atomic(Path(root)/"assessments"/(str(int(time.time()))+".json"), value)
+            set_control(db,last_assessment=time.time())
+    elif value["queue"] != "actionable":
         atomic(Path(root) / "reasoning-handoff.json", {
             "state": "awaiting_user_initiated_reasoning", "revision": value["revision"],
             "question": "Do the verified carry, denominator, overlap or suffix diagnostics justify a NEW specified lemma or finite job?",
@@ -148,6 +165,12 @@ def recover(db, root):
     stale = db.execute("select * from attempts where ended is null").fetchall()
     if not stale:
         return False
+    groups = sorted({r["process_group"] for r in stale if r["process_group"] is not None})
+    if groups:
+        # Preserve ownership after leader death and after attempts are closed.
+        # Recovery never infers that a group's descendants have exited.
+        retained = json.loads(control(db).get("cleanup_groups", "[]"))
+        set_control(db, cleanup_groups=json.dumps(sorted(set(retained+groups))))
     with db:
         db.execute("update attempts set ended=started+charged_seconds,outcome='interrupted-reserved' where ended is null")
         for row in db.execute("select * from jobs where state='running'").fetchall():
@@ -239,6 +262,10 @@ def dispatch(root, selected=None, pilot=False):
         attempt = None
         started = None
         previous_handlers = {}
+        peer_stack = contextlib.ExitStack()
+        peer_fds = ()
+        coordinator = None
+        dispatch_started = time.monotonic()
         try:
             snapshot_check(config)
             require(environment() == config["environment"], "environment/package drift")
@@ -246,6 +273,10 @@ def dispatch(root, selected=None, pilot=False):
             if cleanup_group:
                 require(not group_alive(int(cleanup_group)), "previous group cleanup unconfirmed; keep paused")
                 set_control(db, cleanup_group="")
+            cleanup_groups = json.loads(control(db).get("cleanup_groups", "[]"))
+            if cleanup_groups:
+                require(all(not group_alive(int(g)) for g in cleanup_groups), "recovered descendant ownership unresolved; keep paused")
+                set_control(db, cleanup_groups="[]")
             if recover(db, root):
                 return report(root, db)
             ctl = control(db)
@@ -258,6 +289,21 @@ def dispatch(root, selected=None, pilot=False):
             if pilot:
                 require(selected is not None, "pilot must name one bounded batch")
                 require(ctl.get("pilot_used") != "1", "one pre-publication pilot already used")
+            if config.get("campaign_enabled"):
+                import campaign
+                from exclusive import peer_guard
+                campaign.schema(db)
+                require(not db.execute("select 1 from coordination where ended is null").fetchone(), "unreconciled coordination reservation; explicit recovery required")
+                if usage(db)+2*LIMITS["chunk_seconds"] > LIMITS["worker_seconds_24h"]:
+                    set_control(db, reason="rolling budget exhausted; automatic reconsideration next dispatch")
+                    return report(root,db)
+                peer_fds = peer_stack.enter_context(peer_guard())
+                if not peer_fds:
+                    set_control(db,reason="exclusive peer busy; wait for next dispatch")
+                    return report(root,db)
+                with db:
+                    coordinator=db.execute("insert into coordination(started,charged_seconds,outcome) values (?,?,'reserved')", (time.time(),LIMITS["chunk_seconds"])).lastrowid
+                campaign.replenish(root,db,config)
             actionable = db.execute("select count(*) from jobs where role='compute' and state in ('queued','incomplete','completed-unverified')").fetchone()[0]
             if not actionable:
                 set_control(db, reason="approved finite queue exhausted; awaiting reasoning")
@@ -296,7 +342,7 @@ def dispatch(root, selected=None, pilot=False):
             with log.open("wb") as stream:
                 try:
                     process = subprocess.Popen(argv, cwd=root / "workflow", env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                               start_new_session=True, pass_fds=(lockfd,))
+                                               start_new_session=True, pass_fds=(lockfd,*peer_fds))
                 except OSError as exc:
                     # Only EAGAIN is certified transient here. Never retry a math error.
                     if exc.errno == errno.EAGAIN and row["transient_retries"] < 1:
@@ -313,7 +359,7 @@ def dispatch(root, selected=None, pilot=False):
                 while process.poll() is None:
                     set_control(db, heartbeat=time.time())
                     ctl = control(db)
-                    elapsed = time.monotonic() - started
+                    elapsed = time.monotonic() - (dispatch_started if coordinator else started)
                     obs = resources(root, process.pid)
                     peak = max(peak, obs["rss_bytes"])
                     if time.monotonic() - last_service >= LIMITS["service_poll_seconds"]:
@@ -343,6 +389,8 @@ def dispatch(root, selected=None, pilot=False):
                 require(len(states) == 2 and all(s == "verified" for s in states), "workflow ended without verified database states")
                 if control(db).get("paused") != "1":
                     set_control(db, reason="batch independently verified; waiting for next dispatch")
+                if config.get("campaign_enabled"):
+                    campaign.replenish(root,db,config)
             event(db, "dispatch", {"job": row["id"], "exit": rc, "elapsed_seconds": time.monotonic() - started,
                                     "peak_rss_bytes": peak, "reason": reason})
         except Exception as exc:
@@ -377,6 +425,14 @@ def dispatch(root, selected=None, pilot=False):
                 signal.signal(sig, handler)
             if cleanup_ok:
                 set_control(db, active_job="")
+            if coordinator is not None:
+                # Attempts already charge workflow/verification. Add all coordinator
+                # overhead, retaining its full reservation on unconfirmed cleanup.
+                overhead=max(0,time.monotonic()-dispatch_started-(elapsed if attempt is not None else 0))
+                if cleanup_ok:
+                    with db:
+                        db.execute("update coordination set ended=?,charged_seconds=?,outcome='closed' where id=?", (time.time(),overhead,coordinator))
+            peer_stack.close()
         return report(root, db)
 
 

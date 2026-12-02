@@ -67,6 +67,9 @@ def unseal(value):
 
 def validate(spec):
     require(isinstance(spec, dict), "spec must be an object")
+    if spec.get("type") == "increment":
+        from campaign import validate_generated
+        return validate_generated(spec)
     require(set(spec) == {"id", "type", "workstream", "obligation", "question", "parameters", "method", "verifier", "decision_rule", "limits"}, "unknown specification fields")
     require(isinstance(spec["id"], str) and spec["id"].isascii() and spec["id"].replace("-", "").isalnum(), "invalid id")
     domains = {"bound": (31, 1801), "overlap": (1, 9), "carry": (31, 1603), "suffix": (1, 9)}

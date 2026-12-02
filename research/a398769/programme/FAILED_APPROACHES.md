@@ -20,3 +20,19 @@ Source paths below start at `../five-seven/` unless stated otherwise.
 
 No background job can choose a new approach. `reasoning-handoff.json` points
 to an exact question and finite evidence when the approved queue ends.
+
+## Dated mandate amendment and revisit rationale, 2 December 2026
+
+The final historical paragraph's prohibition on new background assignments is
+replaced by the explicit standing mandate in CONTINUATION.md. Executable methods
+still require isolated testing, independent review and published immutable
+snapshots. Deterministic code may instantiate only reviewed templates.
+
+The depth-five hypothesis is a *stronger claim being tested*, never an inferred
+universal deadline. Its new diagnostic is the independently reconstructed
+ternary increment versus the unique seven-adic root at the *same position*.
+The known1579 case already refutes a universal root-outside-range claim.
+The known1231 case exercises valuation4. No agreement in a bounded new window
+does not remove the fixed-depth obstruction above. Retire after12 batches
+without a new obstruction signature, or at the domain boundary. A renewed
+window then needs a distinct decision-relevant estimate or hypothesis.

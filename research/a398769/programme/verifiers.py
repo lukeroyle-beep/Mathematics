@@ -147,6 +147,55 @@ def check_suffix(width, row, tick):
 CHECKERS = {"bound": check_bound, "overlap": check_overlap, "carry": check_carry, "suffix": check_suffix}
 
 
+def check_increment(a, row, tick):
+    """Independent exhaustive residue-class test using original decimal blocks.
+
+    Algebraic positions outside the word use the repeated-seven sum minus two
+    powers. They are never treated as literal eligible words.
+    """
+    length, total = (3**a+4)//7, 3**a
+    s = recover_from_blocks(a,tick)
+    previous = recover_from_blocks(a-6,tick)
+    d = 3**(a-8)
+    k = (s-previous)//(2*d)
+    cap = (length-1-previous)//(2*d)
+    require(s == previous+2*d*k and 0 <= k <= 728 and 0 <= cap <= 468, "independent increment")
+    modulus = 7**5
+    base = (repeated(7,length,modulus)[0]-2-2*pow(10,previous,modulus))%modulus
+    power, ratio = pow(10,previous,modulus), pow(10,2*d,modulus)
+    all_values = []
+    current = power
+    rep = repeated(7,length,modulus)[0]
+    for j in range(2401):
+        if j % 32 == 0: tick()
+        all_values.append((rep-2-2*current)%modulus)
+        current = current*ratio%modulus
+    roots = []
+    for depth in range(1,6):
+        candidates = [j for j in range(7**(depth-1)) if all_values[j] % (7**depth) == 0]
+        require(len(candidates)==1,"independent root uniqueness")
+        roots.append(candidates[0])
+    children=[]
+    for depth in range(1,5):
+        # Producer lists F/7^m; reconstruct n blocks, then multiply by nine.
+        children.append([((9*all_values[roots[depth-1]+c*7**(depth-1)])%(7**(depth+1)))//(7**depth) for c in range(7)])
+    actual = 3<=s<length
+    require(actual == (k<=cap) and s%6==3,"independent actual domain")
+    if actual:
+        require(decimal_word(length,s,25*total)==0,"original full non-seven predicate")
+    failure = next((m for m in range(1,6) if decimal_word(length,s,7**m)),None) if actual else None
+    root=roots[-1]
+    obstruction="class_miss" if not actual else "root_outside" if root>cap else "wrong_increment" if root!=k else "depth_five_agreement"
+    expected={"a":a,"L":length,"s":s,"previous":previous,"k":k,"K":cap,"actual":actual,
+              "coprime":math.gcd(length,s)==1,"roots":roots,"children":children,"root5":root,
+              "obstruction":obstruction,"first_failed_depth":failure,
+              "outcome":"unresolved_depth_cap" if actual and failure is None else "excluded" if actual and failure<=length-2 else "class_miss"}
+    require(row==expected,"independent increment/block mismatch")
+
+
+CHECKERS["increment"] = check_increment
+
+
 def check_certificate(certificate, spec, provenance, tick=lambda: None):
     validate(spec)
     payload = unseal(certificate)

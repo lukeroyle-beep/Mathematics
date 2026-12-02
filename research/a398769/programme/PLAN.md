@@ -1,3 +1,13 @@
+# Current mandate: 2 December 2026
+
+[CONTINUATION.md](CONTINUATION.md) is the current standing mandate and operating contract.
+[HANDOVER.md](HANDOVER.md) reconciles all six verified original batches. The
+29 November text below is preserved as historical instructions; its six-batch,
+no-replenishment and mandatory-new-session restrictions are specifically
+superseded by the dated mandate. All other protections remain in force.
+
+---
+
 # A398769 bounded local research programme
 
 Approved mandate: Luke's implementation mission, 29 November 2026 (GMT).

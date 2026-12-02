@@ -1,0 +1,458 @@
+{
+  "acceptance_summary": "4 of 4 mandatory requirements passed; 0 failed or were partial and 0 remain blocked or unverified. Completion is allowed.",
+  "all_findings": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F3",
+      "requirement_ids": [],
+      "severity": "MINOR",
+      "status": "open",
+      "summary": "ACCEPTANCE.md and draft PR32 correctly describe initial startup but do not contain the four subsequently completed batch results. Append a dated final-batch handover without rewriting the historical receipt."
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F1",
+      "requirement_ids": [],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "a1603 supplies one new isolated family exclusion: actual full-sum position, exact valuation1, n mod49=35. Worth recording with its certificate; no consecutive interval extension."
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F2",
+      "requirement_ids": [],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "First sampled true comparison is a1561, versus sufficient proof start1585. Optional constant/monotonicity review; existing theorem is not shown false. q=L obstruction remains."
+    }
+  ],
+  "audit_id": "AUDIT-57EA67B0065D3330",
+  "audit_kind": "INDEPENDENT_AUDIT",
+  "audit_scope": {
+    "excluded": [
+      "New searches, proof changes, runtime modifications, publishing, merging, historical large-search replay, Lean build, current household service health"
+    ],
+    "included": [
+      "Result integrity, declared coverage, recorded independent verification, focused mathematical review, current queue and delivery state"
+    ]
+  },
+  "audit_target": {
+    "description": "Review the six completed bounded-programme results, not the open A398769 conjecture or whole system reacceptance.",
+    "self_audit": false,
+    "target_id": "a398769-finite-results-20261202",
+    "type": "finite research result audit"
+  },
+  "blockers": [],
+  "cleanup_state": {
+    "evidence_ids": [],
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Not applicable."
+  },
+  "completion_allowed": true,
+  "confidence": "HIGH",
+  "delivery_state": {
+    "evidence_ids": [],
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Not applicable."
+  },
+  "deployment_state": {
+    "evidence_ids": [],
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Not applicable."
+  },
+  "dimension_assessment": {
+    "acceptance_criteria": "PASS",
+    "cleanup_state": "NOT APPLICABLE",
+    "delivery_state": "NOT APPLICABLE",
+    "deployment_state": "NOT APPLICABLE",
+    "documentation_state": "NOT APPLICABLE",
+    "evidence_sufficiency": "PASS",
+    "functional_verification": "NOT APPLICABLE",
+    "operational_state": "NOT APPLICABLE",
+    "regression_verification": "NOT APPLICABLE",
+    "residual_work": "PASS",
+    "scope_completion": "PASS"
+  },
+  "documentation_state": {
+    "evidence_ids": [],
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Not applicable."
+  },
+  "evidence_gaps": [],
+  "evidence_summary": {
+    "directly_observed": 4,
+    "fresh": 5,
+    "inferred": 0,
+    "reported": 1,
+    "stale": 0,
+    "total": 5,
+    "unbound": 0
+  },
+  "execution_envelope": {
+    "architecture_version": "1.0.0",
+    "authority": "local_result_artifacts_and_approved_plan",
+    "dependency_status": {
+      "skill_runtime": "available"
+    },
+    "engine": "acceptance-auditor-deterministic-v1",
+    "execution_surface": "local read-only tools",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "observation_kind": "actual",
+    "platform": "macOS",
+    "runtime_version": "1.5.0",
+    "schema_version": "1.0.0",
+    "skill": "acceptance-completion-auditor",
+    "skill_version": "1.0.0",
+    "source": "structured-audit-invocation",
+    "validation_result": "accepted_with_observations",
+    "warnings": [
+      "Finite computation acceptance does not settle any infinite conjecture.",
+      "Certificate replay uses the existing independent verifier; only focused denominator/frontier checks were newly independent arithmetic.",
+      "Latest health sample is from29November14:34; no current service-health claim."
+    ],
+    "write_back_allowed": false,
+    "write_back_performed": false
+  },
+  "final_state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+  "implementation_sha256": "db0f6c82cb2e8c3fc19d035632c58c58d10ea3f28f09e236186c576dfdbc0bb0",
+  "major_findings": [],
+  "mandatory_requirements_failed": 0,
+  "mandatory_requirements_passed": 4,
+  "mandatory_requirements_total": 4,
+  "mandatory_requirements_unverified": 0,
+  "minor_findings": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F3",
+      "requirement_ids": [],
+      "severity": "MINOR",
+      "status": "open",
+      "summary": "ACCEPTANCE.md and draft PR32 correctly describe initial startup but do not contain the four subsequently completed batch results. Append a dated final-batch handover without rewriting the historical receipt."
+    }
+  ],
+  "observations": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F1",
+      "requirement_ids": [],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "a1603 supplies one new isolated family exclusion: actual full-sum position, exact valuation1, n mod49=35. Worth recording with its certificate; no consecutive interval extension."
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "F2",
+      "requirement_ids": [],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "First sampled true comparison is a1561, versus sufficient proof start1585. Optional constant/monotonicity review; existing theorem is not shown false. q=L obstruction remains."
+    }
+  ],
+  "operational_state": {
+    "evidence_ids": [],
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Not applicable."
+  },
+  "orphan_implementation": [],
+  "re_audit": {
+    "current_final_state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+    "current_verdict": "ACCEPTED WITH OBSERVATIONS",
+    "new_findings": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "new_requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "previous_final_state_identifier": null,
+    "previous_verdict": null,
+    "remaining_findings": [],
+    "removed_requirements": [],
+    "resolved_findings": []
+  },
+  "recommended_action": "No further action required.",
+  "requirement_traceability_matrix": [
+    {
+      "category": "general",
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "freshness": "fresh",
+          "kind": "read-only artifact and runtime inspection",
+          "observed_at": "2026-12-02T07:52:22.738455+00:00",
+          "provenance": "directly_observed",
+          "source": "/tmp/a398769-results-audit-20261202/evidence.json",
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "summary": "Source16 files compared to immutable Git revision;12 envelope hashes, database result hashes, spec digests and verifier links match.",
+          "supports_requirement_ids": [
+            "R1"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "implementation": [],
+      "implementation_refs": [],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "All twelve result envelopes, registered specifications and deployed source match their retained provenance.",
+      "requirement_id": "R1",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "E1"
+          ],
+          "method": "Read-only scoped results audit",
+          "observation_kind": "actual",
+          "performed_at": "2026-12-02T07:52:22.738455+00:00",
+          "requirement_ids": [
+            "R1"
+          ],
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "status": "PASS",
+          "summary": "Source16 files compared to immutable Git revision;12 envelope hashes, database result hashes, spec digests and verifier links match.",
+          "verification_id": "V1"
+        }
+      ],
+      "verification_refs": [
+        "V1"
+      ]
+    },
+    {
+      "category": "general",
+      "evidence": [
+        {
+          "evidence_id": "E2",
+          "freshness": "fresh",
+          "kind": "read-only artifact and runtime inspection",
+          "observed_at": "2026-12-02T07:52:22.738455+00:00",
+          "provenance": "directly_observed",
+          "source": "/tmp/a398769-results-audit-20261202/evidence.json",
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "summary": "SQLite has12 verified jobs; six verified receipts bind the six producer certificates and declared ordered domains. Inspected separate verifier implementations and receipt provenance.",
+          "supports_requirement_ids": [
+            "R2"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "E2"
+      ],
+      "implementation": [],
+      "implementation_refs": [],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "All six finite batches have complete matching independently produced verification receipts.",
+      "requirement_id": "R2",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "E2"
+          ],
+          "method": "Read-only scoped results audit",
+          "observation_kind": "actual",
+          "performed_at": "2026-12-02T07:52:22.738455+00:00",
+          "requirement_ids": [
+            "R2"
+          ],
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "status": "PASS",
+          "summary": "SQLite has12 verified jobs; six verified receipts bind the six producer certificates and declared ordered domains. Inspected separate verifier implementations and receipt provenance.",
+          "verification_id": "V2"
+        }
+      ],
+      "verification_refs": [
+        "V2"
+      ]
+    },
+    {
+      "category": "general",
+      "evidence": [
+        {
+          "evidence_id": "E3",
+          "freshness": "fresh",
+          "kind": "read-only artifact and runtime inspection",
+          "observed_at": "2026-12-02T07:52:22.738455+00:00",
+          "provenance": "directly_observed",
+          "source": "/tmp/a398769-results-audit-20261202/evidence.json",
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "summary": "Inspected six input lists and outcomes:296 denominator rows,5 overlap length rows,25 carry rows,9 suffix rows. No depth-cap survivor or theorem promotion; proof obligations remain open.",
+          "supports_requirement_ids": [
+            "R3"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "E3"
+      ],
+      "implementation": [],
+      "implementation_refs": [],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Results preserve the finite domain and do not claim a conjecture proof.",
+      "requirement_id": "R3",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "E3"
+          ],
+          "method": "Read-only scoped results audit",
+          "observation_kind": "actual",
+          "performed_at": "2026-12-02T07:52:22.738455+00:00",
+          "requirement_ids": [
+            "R3"
+          ],
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "status": "PASS",
+          "summary": "Inspected six input lists and outcomes:296 denominator rows,5 overlap length rows,25 carry rows,9 suffix rows. No depth-cap survivor or theorem promotion; proof obligations remain open.",
+          "verification_id": "V3"
+        }
+      ],
+      "verification_refs": [
+        "V3"
+      ]
+    },
+    {
+      "category": "general",
+      "evidence": [
+        {
+          "evidence_id": "E4",
+          "freshness": "fresh",
+          "kind": "read-only artifact and runtime inspection",
+          "observed_at": "2026-12-02T07:52:22.738455+00:00",
+          "provenance": "directly_observed",
+          "source": "/tmp/a398769-results-audit-20261202/evidence.json",
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "summary": "Read-only database inspection found no active job or error, six closed successful attempts; launchd idle with exit0, and current status states approved finite queue exhausted.",
+          "supports_requirement_ids": [
+            "R4"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "E4"
+      ],
+      "implementation": [],
+      "implementation_refs": [],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Queue exhaustion is distinguished from work still running or failed.",
+      "requirement_id": "R4",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "E4"
+          ],
+          "method": "Read-only scoped results audit",
+          "observation_kind": "actual",
+          "performed_at": "2026-12-02T07:52:22.738455+00:00",
+          "requirement_ids": [
+            "R4"
+          ],
+          "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+          "status": "PASS",
+          "summary": "Read-only database inspection found no active job or error, six closed successful attempts; launchd idle with exit0, and current status states approved finite queue exhausted.",
+          "verification_id": "V4"
+        }
+      ],
+      "verification_refs": [
+        "V4"
+      ]
+    }
+  ],
+  "requirements_source": [
+    {
+      "authority": "conversation_context",
+      "description": "Check the A398769 results for anything requiring review.",
+      "precedence": 1,
+      "source_id": "S1",
+      "source_type": "user_request"
+    },
+    {
+      "authority": "snapshot",
+      "description": "programme/PLAN.md, specs.json, LEDGER.md at deployed revision2f9bb49467d1ee936d96878e695b530b1f07b8da",
+      "precedence": 4,
+      "source_id": "S2",
+      "source_type": "approved_plan"
+    }
+  ],
+  "residual_work": [],
+  "schema_version": "1.0.0",
+  "tests_performed": [
+    {
+      "method": "Read-only scoped results audit",
+      "observation_kind": "actual",
+      "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+      "status": "PASS",
+      "summary": "Source16 files compared to immutable Git revision;12 envelope hashes, database result hashes, spec digests and verifier links match.",
+      "verification_id": "V1"
+    },
+    {
+      "method": "Read-only scoped results audit",
+      "observation_kind": "actual",
+      "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+      "status": "PASS",
+      "summary": "SQLite has12 verified jobs; six verified receipts bind the six producer certificates and declared ordered domains. Inspected separate verifier implementations and receipt provenance.",
+      "verification_id": "V2"
+    },
+    {
+      "method": "Read-only scoped results audit",
+      "observation_kind": "actual",
+      "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+      "status": "PASS",
+      "summary": "Inspected six input lists and outcomes:296 denominator rows,5 overlap length rows,25 carry rows,9 suffix rows. No depth-cap survivor or theorem promotion; proof obligations remain open.",
+      "verification_id": "V3"
+    },
+    {
+      "method": "Read-only scoped results audit",
+      "observation_kind": "actual",
+      "state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+      "status": "PASS",
+      "summary": "Read-only database inspection found no active job or error, six closed successful attempts; launchd idle with exit0, and current status states approved finite queue exhausted.",
+      "verification_id": "V4"
+    }
+  ],
+  "unsupported_completion_claims": [],
+  "verdict": "ACCEPTED WITH OBSERVATIONS"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "proposed scientific rationale for reviewed implementation; not itself executable",
+  "template": "coprime-increment-v1",
+  "obligation": [
+    "O1",
+    "O2"
+  ],
+  "hypothesis": "Every actual coprime-position member a=31+6u has j_5 different from its independently reconstructed actual ternary increment k, equivalently v7(F)<=4.",
+  "relationship_to_target": "This is stronger than the necessary universal deadline v7(F)<L-2. Falsifying the stronger hypothesis isolates the remaining carry case, not a counterexample to the original conjecture.",
+  "domain": {
+    "first": 1609,
+    "last": 1801,
+    "step": 6,
+    "values_per_batch": 1,
+    "automatic_extension": false
+  },
+  "assumptions": [
+    "Original odd positive decimal predicate P(n)*S(n) divides n",
+    "L=(3^a+4)/7, S=3^a",
+    "Actual second-five position satisfies3<=s_a<L and s_a=3 mod6",
+    "s_a and s_(a-6) reconstructed independently of seven-adic roots",
+    "Full same-position non-seven divisor retained",
+    "Predecessor need not be actual or a seven-power survivor"
+  ],
+  "decision_relevance": "Distinguish class miss, seven-root range obstruction and actual-increment mismatch; an actual depth-five agreement furnishes a concrete input for the unresolved universal-carry obligation. Coprime cases cannot be discharged by the existing denominator estimate.",
+  "failed_approach_consulted": "FAILED_APPROACHES.md numerical carry cap/long-zero-run entry and fixed-depth modular-sieve entry. New diagnostic is actual ternary increment versus all seven lifted children; no finite sample or fixed cap is treated as a universal deadline or search pruning theorem.",
+  "required_verification": "Separate reconstruction of s_a and predecessor; original decimal-block residues; independent full child enumeration for j1..j5; explicit equality, range and depth boundaries; a1231 depth-four survival and a1579 in-range wrong increment controls.",
+  "known_root_signatures": [
+    {
+      "a": 1231,
+      "coprime": true,
+      "outcome": "range_miss",
+      "valuation": 4,
+      "K": 468,
+      "j5": 720,
+      "k": 377
+    },
+    {
+      "a": 1579,
+      "coprime": true,
+      "outcome": "actual_increment_miss",
+      "valuation": 1,
+      "K": 467,
+      "j5": 119,
+      "k": 205
+    },
+    {
+      "a": 1585,
+      "coprime": true,
+      "outcome": "range_miss",
+      "valuation": 1,
+      "K": 468,
+      "j5": 922,
+      "k": 450
+    },
+    {
+      "a": 1591,
+      "coprime": true,
+      "outcome": "range_miss",
+      "valuation": 1,
+      "K": 468,
+      "j5": 780,
+      "k": 191
+    },
+    {
+      "a": 1597,
+      "coprime": true,
+      "outcome": "range_miss",
+      "valuation": 2,
+      "K": 468,
+      "j5": 2255,
+      "k": 92
+    }
+  ],
+  "known_signature_source": "research/a398769/five-seven/power-three-carry/certificates.json",
+  "other_existing_information": "The original256 cases already contain actual coprime valuations1,2,3,4; actual noncoprime valuation1; and class misses both coprime and noncoprime. These generic signatures must not be counted as new discoveries.",
+  "stopping_rules": [
+    "Stop on any actual j5=k, regardless of gcd, label unresolved and request reasoning once",
+    "Stop after12 successive independently verified batches without a new preregistered obstruction signature; do not count an already known signature as novelty",
+    "Stop at domain exhaustion1801 without automatic extension",
+    "Existing30-minute chunk,60-second checkpoint and shared worker budget/health/ownership limits apply",
+    "Any verifier discrepancy pauses; incomplete job yields no exclusion"
+  ],
+  "outcome_actions": {
+    "class_miss": "Record finite named-member exclusion; update novelty counter",
+    "range_miss": "Record finite exclusion only with actual-position and failure-depth checks; update novelty counter",
+    "actual_increment_miss": "Record finite exclusion only at the same actual position; update novelty counter",
+    "actual_depth_five_agreement": "Retain unresolved candidate and stop for review; this falsifies H only if the position is coprime. Request reasoning once.",
+    "plateau_or_domain_exhausted": "Retire template pending material new hypothesis or method; an idle blocked queue is acceptable"
+  },
+  "resource_expectation": "One exponent per batch, bounded sparse modular arithmetic; existing producer is much slower than independent block checker, so measure within monitored30-minute admission. No enormous decimal word is materialised.",
+  "claim_limit": "Negative finite outcomes do not constitute a structural advance, all-member theorem, unrestricted two-five exclusion or full conjecture proof. Whole-length endpoint remains1000002000000."
+}

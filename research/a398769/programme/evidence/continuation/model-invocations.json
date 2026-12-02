@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "entry_session": "01a235cf-20e3-7272-9f19-44f117954fd9",
+  "entry_model": "gpt-6-astra",
+  "entry_exempt": true,
+  "limits": {
+    "seven_days": 4,
+    "day": 2,
+    "active": 1,
+    "seconds": 1200,
+    "output_tokens_if_supported": 16000,
+    "review_reserved": 1
+  },
+  "calls": [
+    {
+      "event": "reconcile-and-design-v1",
+      "role": "implementation",
+      "state": "completed",
+      "reserved_at": 1796199305.795438,
+      "mechanism": "collaboration.spawn_agent",
+      "model": "gpt-6-astra",
+      "deadline": 1796200505.795438,
+      "authority": "current user-initiated implementation; not unattended",
+      "ended_at": 1796199957.113676,
+      "child_session": "01a235d2-b479-77f0-9e1d-b47265a150ea"
+    },
+    {
+      "event": "independent-continuation-review-v1",
+      "role": "review",
+      "state": "completed",
+      "reserved_at": 1796200174.969839,
+      "deadline": 1796201374.969839,
+      "model": "gpt-6-astra",
+      "mechanism": "collaboration.spawn_agent",
+      "authority": "current user-initiated implementation; independent review slot",
+      "ended_at": 1796201046.7793531
+    }
+  ]
+}
