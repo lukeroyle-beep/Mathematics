@@ -18,6 +18,9 @@ def schema(db):
     create table if not exists campaign_assignments(
       fingerprint text primary key, job text unique not null references jobs(id),
       template text not null, input integer not null, assessed integer not null default 0);
+    create table if not exists campaign_dispositions(
+      job text primary key references jobs(id), disposition text not null,
+      recorded real not null, evidence text not null);
     create table if not exists campaign_state(key text primary key,value text not null);
     create table if not exists reasoning_requests(
       event text primary key, created real not null, question text not null,
@@ -105,7 +108,7 @@ def assess(root, db):
     state = values(db)
     if state.get("retired"):
         return
-    for item in db.execute("select a.*,j.state from campaign_assignments a join jobs j on j.id=a.job where assessed=0 order by input").fetchall():
+    for item in db.execute("select a.*,j.state from campaign_assignments a join jobs j on j.id=a.job where assessed=0 and not exists (select 1 from campaign_dispositions d where d.job=a.job) order by input").fetchall():
         if item["state"] in ("failed", "blocked"):
             put(db, "retired", "failed assignment requires reviewed remediation")
             break
@@ -148,6 +151,14 @@ def replenish(root, db, config):
             return []
         count = db.execute("select count(*) from jobs where role='compute' and state in ('queued','incomplete','completed-unverified')").fetchone()[0]
         if count >= 2:
+            db.commit()
+            return []
+        # A reviewed retirement can finish only its untouched tail. This does
+        # not expand the domain, replenish after a skipped gap or reset novelty.
+        if config.get("campaign_generation_enabled", True) is False:
+            if count == 0:
+                put(db, "retired", "reviewed remaining tail finished; distinct reasoning required")
+                request(db, values(db)["retired"], [(r[0],r[1]) for r in db.execute("select job,assessed from campaign_assignments order by input")])
             db.commit()
             return []
         generated = []

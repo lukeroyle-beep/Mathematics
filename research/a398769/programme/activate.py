@@ -124,7 +124,7 @@ def rebind_unstarted(root,db,plan,config):
             require(changed==2,"queued pair changed during cutover")
 
 
-def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False):
+def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False,decouple_household=False):
     root=Path(root)
     require(SOURCE.parents[2].is_dir(),"repository path")
     review=read(review_path);validate_review(review)
@@ -140,13 +140,22 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             require(peer,"PDAC active")
             db=runner.connect(root);campaign.schema(db)
             old=read(root/"config.json");before=runner.control(db)
+            require(not (decouple_household and (migrate_unstarted or adopt_recorded_health_hold)), "conflicting migrations")
+            health_plan=None
             if adopt_recorded_health_hold:
                 require(migrate_unstarted and before.get("paused")=="1" and
                         before.get("reason")=="TimeoutExpired: Command '['/Applications/VirtualBox.app/Contents/MacOS/VBoxManage', 'list', 'runningvms']' timed out after 10 seconds" and
                         before.get("pause_kind") not in ("operator","integrity") and
                         not db.execute("select 1 from jobs where state='failed'").fetchone(),
                         "only the recorded legacy monitoring timeout may be adopted")
-            if migrate_unstarted:
+            if decouple_household:
+                import health_decoupling
+                health_decoupling.source_check(old,SOURCE)
+                health_plan=health_decoupling.plan(root,db,old)
+                require(review.get("health_remediation_plan_sha256")==digest(health_plan),"review does not bind exact retirement plan")
+                require(not read(model_path)["calls"],"health cutover cannot import model calls")
+                plan=health_plan["tail"]
+            elif migrate_unstarted:
                 validate_policy_source(old)
                 plan=unstarted_plan(root,db,old)
                 require(not read(model_path)["calls"],"policy migration cannot import model calls")
@@ -161,7 +170,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             backup=root/"migrations"/str(time.time_ns());backup.mkdir(parents=True)
             atomic(backup/"config-before.json",old);atomic(backup/"control-before.json",before)
             dst=sqlite3.connect(backup/"state-before.sqlite3");db.backup(dst);dst.close()
-            if migrate_unstarted:
+            if migrate_unstarted or decouple_household:
                 shutil.copytree(root/"specs",backup/"specs-before")
             for name in ("control",LABEL+".plist"):
                 shutil.copy2(root/name,backup/name)
@@ -180,17 +189,25 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                         model_lane="native_codex_heartbeat",subscription_reserve_percent=0,
                         autonomy_policy=old.get("autonomy_policy",{"enabled":True,"cadence_seconds":43200,"lease_seconds":7200}),
                         policy_authority="Luke standing autonomous research and Site publication instruction 2026-12-02")
+            if decouple_household:
+                config.update(service_fingerprints={},household_dependencies=False,campaign_generation_enabled=False)
+                atomic(backup/"health-retirement-plan.json",health_plan)
             journal={"phase":"prepared","revision":revision,"old_revision":old["revision"],"pause_preserved":before,
                      "unstarted_rebind":[{"id":x["id"],"old_spec_hash":digest(x["before"]),
                                           "new_spec_hash":digest(campaign.make_spec(x["input"],config))} for x in plan],
                      "adopt_recorded_health_hold":adopt_recorded_health_hold,
+                     "health_remediation_plan_sha256":digest(health_plan) if health_plan else None,
                      "recovery":"Inspect journal, config-before, state-before and specs-before under dispatcher lock; preserve later ledgers, never reset budgets."}
             atomic(backup/"journal.json",journal)
             # Stop registration, not a running worker: exclusive lock already held.
             domain="gui/"+str(os.getuid())
             try:
                 subprocess.run(["launchctl","bootout",domain+"/"+LABEL],check=True,capture_output=True)
-                if migrate_unstarted:
+                if decouple_household:
+                    health_decoupling.apply(root,db,health_plan,config,file_hash(review_path))
+                    runner.event(db,"reviewed_health_retirement",{"plan_sha256":digest(health_plan),"review_sha256":file_hash(review_path),"attempted_job_preserved":True,"tail_only":True})
+                    atomic(backup/"journal.json",dict(journal,phase="specifications_rebound"))
+                elif migrate_unstarted:
                     rebind_unstarted(root,db,plan,config)
                     with db:
                         db.execute("update reasoning_requests set state='awaiting_native_controller' where state in ('paused_allowance_unprotected','blocked_launch_integration_unimplemented')")
@@ -229,4 +246,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--review",type=Path,required=True);p.add_argument("--models",type=Path,required=True)
     p.add_argument("--migrate-unstarted",action="store_true",help="rebind never-started generated pairs for the named policy-only predecessor")
     p.add_argument("--adopt-recorded-health-hold",action="store_true",help="classify the exact inspected legacy timeout as automatically recoverable")
-    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted,adopt_recorded_health_hold=args.adopt_recorded_health_hold)
+    p.add_argument("--decouple-household",action="store_true",help="reviewed retirement of1687 and migration of untouched1693/1699, with no household dependencies")
+    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted,adopt_recorded_health_hold=args.adopt_recorded_health_hold,decouple_household=args.decouple_household)
