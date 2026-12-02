@@ -1,3 +1,5 @@
+> Current autonomous authority: [AUTONOMOUS.md](AUTONOMOUS.md). Native Codex may maintain this record and choose reviewed follow-up work; the deterministic numerical worker remains limited to registered templates. Mathematical obligations below are unchanged.
+
 # Proof-obligation ledger
 
 Baseline for every inherited reference below:

@@ -1,0 +1,166 @@
+# Standing autonomous A398769 loop — 2 December 2026
+
+Luke authorised implementation of the complete research/review/implementation/
+publication loop without recurring manual incremental approval steps, and chose
+**twice-daily Codex reviews and Site updates**, replacing the four-call weekly
+cap. Reviews run at **08:00 and 20:00 Europe/London** through the native local
+Codex thread heartbeat. The existing numerical LaunchAgent still checks every
+900 seconds. This document supersedes the manual reasoning/approval gates and
+obsolete model-call ceilings in CONTINUATION.md and historical receipts.
+
+## Authority and limits
+
+The controller may choose research goals, inspect evidence, develop new arguments
+and finite experiments, edit isolated source, obtain independent agent review,
+run relevant tests, publish the existing campaign branch, activate the reviewed
+immutable snapshot, and publish current findings to the existing private Site.
+These ordinary stages require no new user prompt. A deferred task stays in the
+ledger and is reconsidered automatically. A mathematically blocked avenue should
+lead to a reasoned alternative, not a request for permission to continue.
+
+One native controller cycle and one independent review at a time. Record every
+controller cycle and delegated review; no hidden recursive delegation. The
+parent supervises each reviewer for at most 20 minutes and interrupts an overdue
+review, recording the outcome. Native parent turns have no demonstrated hard
+OS time limit; do not claim otherwise. Use the existing subscription only;
+no separately billed API, purchased data/compute or local-model fallback.
+Subscription exhaustion defers the next scheduled turn rather than changing
+provider or asking for a routine renewal. The waived 20% reserve stays waived.
+
+Preserve the existing numerical worker, single-thread settings, compute/storage/
+memory limits, checkpointing, and exclusion with other research programmes.
+An explicit user pause/stop stays stopped. An integrity, arithmetic, provenance,
+failed-cleanup or ownership fault needs diagnosis and independently reviewed
+remediation; this standing authority permits that work, but never false recovery
+or resetting counters. Temporary health/resource problems defer work and retry
+at the next healthy 15-minute wake. Do not change household services.
+
+Do not merge PRs or change main, Site audience, credentials, or other projects.
+Keep research changes in the existing draft campaign PR until Luke authorises a
+merge. Tested branch snapshots can run before merge under this standing mandate.
+
+## Paths and roles
+
+- Research checkout: `/Users/lukesmacminim41/Documents/ChatGPT/Mathematics/a398769-campaign`
+- Runtime: `/Users/lukesmacminim41/Research/runs/a398769`
+- Runtime commands: `control` (compute/status) and `supervisor` (controller ledger).
+- Site checkout: `/Users/lukesmacminim41/Documents/ChatGPT/Mathematics/a398769-research-site`
+- Site ID: `appgprj_6b0fe2005e4c8191982e890b4127db58`
+- Site URL: https://a398769-research.luke-royle.chatgpt.site
+
+The native heartbeat is the reasoning and publication controller, not another
+numerical consumer. Never add a second compute scheduler or a cloud Site task
+that cannot see the local runtime. The CLI model adapter remains status-only;
+all reasoning uses the native Codex session and its actual available tools.
+
+## Each scheduled cycle
+
+1. Read this mandate and the current runtime/supervisor state. Use native
+   `read_thread` to obtain this thread's actual current turn ID. Run
+   `supervisor begin --trigger scheduled --native-thread-id THREAD
+   --native-turn-id TURN` and retain the cycle ID. An active lease prevents
+   overlap. Renew through `supervisor heartbeat --cycle ID` during long work.
+   Reconcile any interrupted review/publication before creating another.
+   An expired lease is not evidence of a stopped native turn. Use `read_thread`
+   for the exact recorded originating turn and retain only thread/turn metadata,
+   not raw messages. `recover-cycle --cycle ID --receipt FILE` requires matching
+   completed/interrupted/failed native status and a real completedAt time. If
+   native termination remains unproved, defer takeover and preserve the owner.
+2. Read `control status`, verified certificates, verifier receipts, reasoning
+   requests, the proof-obligation ledger and failed approaches. Compare against
+   the previous cycle and state the strongest supported finding, unchanged
+   evidence, first unproved step, and next useful test or argument.
+3. Continue useful queued computation through the sole existing dispatcher.
+   When the current experiment stops or has no justified progress, choose a
+   distinct research direction. Do not merely extend a finite search window or
+   raise a depth cap because it is easy. If a new method is warranted, implement
+   it in an isolated candidate checkout/source directory and provide independent
+   checking, explicit domains, controls, stop criteria and resource estimates.
+4. Obtain a fresh independent reviewer for substantive mathematics or executable
+   changes. Reserve the review before spawning it with `supervisor reserve-review`
+   and reconcile its actual completed/failed/interrupted outcome afterward.
+   Bind the review receipt to the exact candidate executable hashes and evidence.
+   Repair findings and rerun affected checks autonomously. Failed checks never
+   become accepted merely because a model reports success.
+5. Publish reviewed source to the existing campaign branch and activate through
+   `activate.py` only after its ordinary and optimized tests pass. The default
+   cutover requires no unfinished jobs. If pending old work still matters, allow
+   it to finish and retain the candidate for a later cycle. A justified retired
+   experiment may keep its jobs blocked with a recorded decision; never delete
+   completed evidence or rewrite an attempted specification. Provenance migrations
+   require explicit reviewed code and backups, never an unguarded hash rewrite.
+6. Add a concise, sanitized finding through the supervisor. Proposals stay
+   proposed. A reviewed finding needs an independent receipt bound to its exact
+   text/source/evidence. Verified finite computations come from producer/verifier
+   certificates, not the model's claim. Do not promote a milestone or claim a
+   proof/counterexample without the corresponding independently checked evidence.
+7. Finish the controller cycle with its actual outcome and short summary **before**
+   preparing the Site snapshot. `finish` atomically retains separate publication
+   ownership, so another cycle cannot begin while this turn imports or publishes.
+   Then publish and close that ownership as below. Publication bookkeeping
+   must not refresh producer/controller observation time or cause an endless new
+   data-generation loop.
+
+## Scientific contract
+
+Retain the exact original problem: positive odd n, no digit 1, nonzero digit
+product P, and **P*S divides n**. Separate P and S tests do not suffice. For the
+residual two-five family use the same actual position i in every test, the full
+225*S*7^(L-2) divisor of F=9n, and the inclusive valuation threshold L-2.
+The retained whole-length endpoint is 1,000,002,000,000 inclusive until supported
+new evidence changes it. Distinguish named cases, infinite subfamilies,
+unrestricted two-five scope, and the full conjecture. Bounded negative evidence
+is not a universal proof. Preserve nonzero positive and original-predicate controls.
+
+## Automatic Site publication
+
+The current Site is static, so routine updates use its existing import/test/
+private-publication path. A server/storage rewrite is unnecessary for this loop.
+Follow the Site checkout's AUTOMATIC_UPDATES.md (or current README/DATA guidance)
+and the Sites skill. Each cycle:
+
+- Read `get_site` for the exact ID and verify the audience remains owner-private.
+  Acquire current source access through the native Sites tool; open/synchronize
+  using the supported source helper. Never store tokens in files or prompts.
+- Register a new runtime manifest only after verifying every snapshot file and
+  its exact accepted independent-review receipt. Preserve historical manifests
+  required by completed certificates. New mathematical templates need a reviewed
+  importer registration, not relaxed validation or arbitrary execution.
+- Prepare the sanitized snapshot and findings, run the importer/Node checks, and
+  compare its data revision and contentSha256 with the supervisor's publication
+  ledger. Skip only the exact pair already acknowledged as successfully deployed.
+  UI changes may require publication even when the data is unchanged.
+- If a saved version/deployment is pending or the previous response was ambiguous,
+  read that exact native deployment status before retrying. Keep the last good
+  published version when import, test or deployment fails.
+- Package the exact pushed Site source through the Sites helper. Use the native
+  owner-private save/deploy operation. Record data revision, content SHA-256,
+  version, deployment ID and actual outcome with `supervisor record-publication`. Do not claim upload
+  success from a Git push or local file write alone.
+- After terminal readback, call `supervisor close-publication --cycle ID
+  --outcome succeeded|failed --data-revision HASH --content-sha256 HASH`.
+  For an already successful exact pair, use `--outcome no_change` with both
+  identities. A pre-publication failure uses `--outcome deferred --receipt FILE`
+  binding the cycle, `source: controller_preflight`, `site_mutation_started: false`
+  and a sanitized reason. Never declare no mutation after an ambiguous publish.
+  An interrupted publishing turn needs the same exact native ended-turn evidence
+  before releasing ownership. Retain pending deployments and reconcile them
+  before starting a new deployment.
+
+The Site must show producer/import times, the next planned review, worker versus
+controller state, proposals versus checked results, and stale data honestly.
+A browser refresh never renews the Mac observation. No local paths, process IDs,
+HA error details, credentials or raw model logs leave the importer.
+
+## Interruption and rollback
+
+An explicit operator stop is never cleared automatically. Retry ordinary
+publication/transient-service failures within their existing idempotence and
+resource controls; report a lasting external-access or integrity blocker on the
+Site and in the scheduled task. Diagnose and fix within standing authority when
+possible. Ask Luke only for genuinely new scope, missing credentials/permission,
+paid access, a merge, or an action outside this mandate.
+
+To suspend the loop, pause the native heartbeat and use the existing worker stop.
+Keep all ledgers and receipts. Rollback is an inspected source/config cutover,
+not restoration of an old database that erases later attempts or results.

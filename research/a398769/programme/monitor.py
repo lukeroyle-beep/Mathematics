@@ -19,6 +19,24 @@ COLLECTOR = Path.home() / "Library/Application Support/HomeGreenhouseCollector/c
 VBOX = "/Applications/VirtualBox.app/Contents/MacOS/VBoxManage"
 
 
+class HealthObservationError(RuntimeError):
+    """A bounded health sample failed; it never constitutes a healthy reading."""
+
+
+class OwnershipObservationError(RuntimeError):
+    """Research process ownership is inconsistent and requires inspection."""
+
+
+def observe_health(label, probe, *args):
+    """Classify failures only within an explicitly designated health probe."""
+    try:
+        return probe(*args)
+    except OwnershipObservationError:
+        raise
+    except Exception as exc:
+        raise HealthObservationError(label+": "+type(exc).__name__+": "+str(exc)) from exc
+
+
 def command(argv, timeout=10):
     result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=True)
     return result.stdout
@@ -35,7 +53,7 @@ def process_memory(root_pid, group=None):
         pid, parent, pgid, rss = map(int, line.split())
         rows[pid] = (parent, pgid, rss)
     if root_pid not in rows:
-        raise RuntimeError("dispatcher absent from process measurement")
+        raise OwnershipObservationError("dispatcher absent from process measurement")
     included = {root_pid}
     if group:
         included.update(pid for pid, (_, pgid, _) in rows.items() if pgid == group)

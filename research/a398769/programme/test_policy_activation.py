@@ -24,7 +24,7 @@ def migration(tmp_path,monkeypatch):
         shutil.copyfile(activate.SOURCE/name,previous/name)
     old={"revision":activate.POLICY_PREDECESSOR,"source":str(previous),
          "source_hashes":activate.snapshot_files(previous),"environment":{"test":"isolated"},
-         "model_lane":"paused_unprotected_subscription_reserve"}
+         "model_lane":"blocked_launch_integration_unimplemented"}
     monkeypatch.setattr(activate,"POLICY_PREDECESSOR_MANIFEST",digest(old["source_hashes"]))
     atomic(root/"config.json",old)
     db=runner.connect(root);runner.schema(db);campaign.schema(db)
@@ -140,7 +140,7 @@ def test_policy_activation_preserves_evidence_and_pauses(migration,monkeypatch):
     review,models,launches=fake_activation(migration,monkeypatch)
     activate.activate(review,models,root,migrate_unstarted=True)
     config=read(root/"config.json")
-    require(config["subscription_reserve_percent"]==0 and config["model_lane"]=="blocked_launch_integration_unimplemented","policy not applied")
+    require(config["subscription_reserve_percent"]==0 and config["model_lane"]=="native_codex_heartbeat","policy not applied")
     for name in ("attempts","model_invocations","campaign_assignments"):
         require(table(db,name)==before[name],"retained ledger changed: "+name)
     for path,content in retained.items():require((root/path).read_bytes()==content,"completed evidence changed")
@@ -153,7 +153,7 @@ def test_policy_activation_preserves_evidence_and_pauses(migration,monkeypatch):
         require(row==expected,"job history changed")
     for key in ("paused","stop","reason"):
         require(runner.control(db)[key]==next(x["value"] for x in before["control"] if x["key"]==key),"pause changed")
-    require(table(db,"reasoning_requests")==[dict(before["reasoning_requests"][0],state="blocked_launch_integration_unimplemented")],"request identity or evidence changed")
+    require(table(db,"reasoning_requests")==[dict(before["reasoning_requests"][0],state="awaiting_native_controller")],"request identity or evidence changed")
     backup=next((root/"migrations").iterdir())
     require({p.name:p.read_bytes() for p in (backup/"specs-before").iterdir()}==specs,"spec backup incomplete")
     saved=sqlite3.connect(backup/"state-before.sqlite3");saved.row_factory=sqlite3.Row
@@ -178,3 +178,25 @@ def test_partial_spec_failure_pauses_and_retains_recovery(migration,monkeypatch)
     require({p.name:p.read_bytes() for p in (backup/"specs-before").iterdir()}==specs,"rollback specs missing")
     require((root/"specs/increment-1627.json").read_bytes()!=specs["increment-1627.json"],"fault did not exercise partial file mutation")
     require((root/"specs/increment-1609.json").read_bytes()==specs["increment-1609.json"],"completed spec changed on failure")
+
+
+def test_exact_legacy_timeout_adopted_without_bypassing_health(migration,monkeypatch):
+    root,db,old,_=migration
+    reason="TimeoutExpired: Command '['/Applications/VirtualBox.app/Contents/MacOS/VBoxManage', 'list', 'runningvms']' timed out after 10 seconds"
+    runner.set_control(db,paused=1,stop=1,reason=reason)
+    review,models,_=fake_activation(migration,monkeypatch)
+    activate.activate(review,models,root,migrate_unstarted=True,adopt_recorded_health_hold=True)
+    ctl=runner.control(db)
+    require(ctl['paused']=='1' and ctl['stop']=='0' and ctl['pause_kind']=='recoverable', 'timeout was resumed without health admission')
+    require(ctl['reason']==reason,'original timeout lost')
+
+
+@pytest.mark.parametrize('kind',['operator','integrity'])
+def test_explicit_stops_cannot_be_adopted_as_health(migration,monkeypatch,kind):
+    root,db,old,_=migration
+    reason="TimeoutExpired: Command '['/Applications/VirtualBox.app/Contents/MacOS/VBoxManage', 'list', 'runningvms']' timed out after 10 seconds"
+    runner.set_control(db,paused=1,stop=1,pause_kind=kind,reason=reason)
+    review,models,launches=fake_activation(migration,monkeypatch)
+    with pytest.raises(Discrepancy,match='recorded legacy'):
+        activate.activate(review,models,root,migrate_unstarted=True,adopt_recorded_health_hold=True)
+    require(not launches and read(root/'config.json')==old,'explicit stop overridden')

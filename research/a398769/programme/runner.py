@@ -22,7 +22,7 @@ import uuid
 from zoneinfo import ZoneInfo
 
 from common import atomic, digest, file_hash, read, require, unseal, validate
-from monitor import LIMITS, resources, services, service_fingerprints, violation
+from monitor import LIMITS, resources, services, service_fingerprints, violation, observe_health, HealthObservationError
 
 PYTHON = "/Users/lukesmacminim41/Research/environments/phase1/bin/python"
 SNAKEMAKE = "/Users/lukesmacminim41/Research/environments/phase1/bin/snakemake"
@@ -77,6 +77,52 @@ def control(db):
     return dict(db.execute("select key,value from control"))
 
 
+def pause(db, kind, reason):
+    """A health deferral cannot erase an operator stop or an integrity hold."""
+    require(kind in ("operator","integrity","recoverable"),"unknown pause kind")
+    db.execute("begin immediate")
+    try:
+        ctl=control(db)
+        if kind=="recoverable":
+            if db.execute("select 1 from jobs where state='failed'").fetchone():
+                kind="integrity";reason="failed scientific/worker job requires reviewed remediation; "+reason
+            elif ctl.get("stop")=="1" or (ctl.get("paused")=="1" and ctl.get("pause_kind")!="recoverable"):
+                db.commit();return
+        values={"paused":"1","pause_kind":kind,"reason":reason,
+                "stop":"0" if kind=="recoverable" else "1"}
+        db.executemany("insert or replace into control values (?,?)",values.items());db.commit()
+    except BaseException:
+        db.rollback();raise
+
+
+def recover_health_pause(db):
+    """Caller has fresh healthy observations; a concurrent operator stop wins."""
+    db.execute("begin immediate")
+    try:
+        ctl=control(db)
+        if ctl.get("paused")=="1" and ctl.get("pause_kind")=="recoverable" and ctl.get("stop")!="1":
+            require(not db.execute("select 1 from jobs where state='failed'").fetchone(),"failed job cannot recover as health")
+            db.executemany("insert or replace into control values (?,?)",
+                           {"paused":"0","pause_kind":"","reason":"health recovered; normal admission still required",
+                            "health_recovered_at":str(time.time())}.items())
+        db.commit()
+    except BaseException:
+        db.rollback();raise
+
+
+def observe_resources(root, group=None):
+    observation=observe_health("resource sample",resources,root,group)
+    observe_health("resource thresholds",violation,observation)
+    return observation
+
+
+def observe_services():
+    observation=observe_health("service sample",services)
+    if not isinstance(observation,dict) or type(observation.get("healthy")) is not bool:
+        raise HealthObservationError("service sample: missing boolean healthy measurement")
+    return observation
+
+
 def event(db, kind, data):
     with db:
         db.execute("insert into events(time,kind,data) values (?,?,?)", (time.time(), kind, json.dumps(data, sort_keys=True)))
@@ -125,6 +171,7 @@ def status(root, db=None):
     pending = any(j["state"] in ("queued", "incomplete", "completed-unverified") for j in jobs)
     result = {"observed": fmt(time.time()), "revision": config["revision"], "runtime": str(root),
             "paused": ctl.get("paused") == "1", "reason": ctl.get("reason"),
+            "pause_kind": (ctl.get("pause_kind") or "integrity") if ctl.get("paused")=="1" else None,
             "queue": "actionable" if pending else "exhausted_or_requires_reasoning",
             "published_revision": ctl.get("published_revision"), "last_dispatch": fmt(ctl["last_dispatch"]) if "last_dispatch" in ctl else None,
             "dispatch_schedule": "user LaunchAgent every 900 seconds; actual next launchd time is not exposed",
@@ -133,9 +180,10 @@ def status(root, db=None):
     if config.get("campaign_enabled"):
         import campaign
         result["campaign"] = campaign.summary(db, root)
-        result["next_action"] = ("explicit resume required" if result["paused"] else
+        result["next_action"] = ("next scheduled wake rechecks health before automatic recovery" if result["paused"] and result["pause_kind"]=="recoverable" and ctl.get("stop")!="1" else
+                                 "explicit resume or reviewed remediation required" if result["paused"] else
                                  "next existing LaunchAgent wake: deterministic assessment, refill, admission, one verified batch" if pending else
-                                 "deterministic refill if useful; otherwise deduplicated reasoning request held for allowance")
+                                 "deterministic refill if useful; otherwise deduplicated request for next native Codex review")
     return result
 
 
@@ -189,7 +237,7 @@ def recover(db, root):
                     db.execute("update jobs set state='incomplete' where id=?", (row["id"],))
             else:
                 db.execute("update jobs set state='incomplete' where id=?", (row["id"],))
-    set_control(db, paused=1, reason="interrupted dispatcher recovered; reservation retained; resume explicitly")
+    pause(db,"integrity","interrupted dispatcher recovered; reservation retained; resume explicitly")
     event(db, "recovery", {"attempts": len(stale)})
     return True
 
@@ -197,6 +245,9 @@ def recover(db, root):
 def claim(db, selected=None):
     db.execute("begin immediate")
     try:
+        ctl=control(db)
+        if ctl.get("paused")=="1" or ctl.get("stop")=="1":
+            db.commit();return None
         sql = "select * from jobs where role='compute' and state in ('queued','incomplete','completed-unverified')"
         args = ()
         if selected:
@@ -281,10 +332,25 @@ def dispatch(root, selected=None, pilot=False):
                 return report(root, db)
             ctl = control(db)
             set_control(db, last_dispatch=time.time())
+            if db.execute("select 1 from jobs where state='failed'").fetchone():
+                pause(db,"integrity","failed scientific/worker job requires reviewed remediation; no automatic retry")
+                return report(root,db)
             if ctl.get("paused") == "1":
-                return report(root, db)
+                if ctl.get("pause_kind")!="recoverable" or ctl.get("stop")=="1":
+                    return report(root, db)
+                obs,svc=observe_resources(root),observe_services()
+                atomic(root/"health.json",{"resources":obs,"services":svc})
+                reason=violation(obs) or (None if svc["healthy"] else "Home Assistant/collector health failure")
+                if reason:
+                    pause(db,"recoverable",reason);return report(root,db)
+                require(service_fingerprints()==config["service_fingerprints"],"relevant service configuration changed; review required")
+                recover_health_pause(db)
+                ctl=control(db)
+                if ctl.get("paused")=="1" or ctl.get("stop")=="1":return report(root,db)
+            if ctl.get("stop")=="1":
+                pause(db,"operator",ctl.get("reason","operator stop retained"));return report(root,db)
             if not pilot and ctl.get("published_revision") != config["revision"]:
-                set_control(db, paused=1, reason="publication required before unattended work")
+                pause(db,"integrity","publication required before unattended work")
                 return report(root, db)
             if pilot:
                 require(selected is not None, "pilot must name one bounded batch")
@@ -311,11 +377,11 @@ def dispatch(root, selected=None, pilot=False):
             if usage(db) + LIMITS["chunk_seconds"] > LIMITS["worker_seconds_24h"]:
                 set_control(db, reason="rolling budget exhausted; automatic reconsideration next dispatch")
                 return report(root, db)
-            obs, svc = resources(root), services()
+            obs, svc = observe_resources(root), observe_services()
             atomic(root / "health.json", {"resources": obs, "services": svc})
             reason = violation(obs)
             if reason or not svc["healthy"]:
-                set_control(db, paused=1, reason=reason or "Home Assistant/collector health failure")
+                pause(db,"recoverable",reason or "Home Assistant/collector health failure")
                 return report(root, db)
             require(service_fingerprints() == config["service_fingerprints"], "relevant service configuration changed; review required")
             claimed = claim(db, selected)
@@ -326,9 +392,9 @@ def dispatch(root, selected=None, pilot=False):
             if pilot:
                 set_control(db, pilot_used=1)
             lease = str(uuid.uuid4())
-            set_control(db, heartbeat=time.time(), lease=lease, active_job=row["id"], reason="running bounded batch")
+            set_control(db, heartbeat=time.time(), lease=lease, active_job=row["id"],reason="running bounded batch")
             def stop(signum, frame):
-                set_control(db, paused=1, stop=1, reason="dispatcher shutdown requested")
+                pause(db,"operator","dispatcher shutdown requested")
             for sig in (signal.SIGTERM, signal.SIGINT):
                 previous_handlers[sig] = signal.signal(sig, stop)
             env = dict(os.environ, **THREAD_ENV, PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1", A398769_DISPATCH_LEASE=lease)
@@ -360,33 +426,37 @@ def dispatch(root, selected=None, pilot=False):
                     set_control(db, heartbeat=time.time())
                     ctl = control(db)
                     elapsed = time.monotonic() - (dispatch_started if coordinator else started)
-                    obs = resources(root, process.pid)
+                    obs = observe_resources(root, process.pid)
                     peak = max(peak, obs["rss_bytes"])
                     if time.monotonic() - last_service >= LIMITS["service_poll_seconds"]:
-                        svc = services()
+                        svc = observe_services()
                         last_service = time.monotonic()
                     atomic(root / "health.json", {"resources": obs, "services": svc, "peak_rss_bytes": peak})
-                    reason = ("user pause/stop" if ctl.get("paused") == "1" or ctl.get("stop") == "1" else
+                    reason = (ctl.get("reason") or "user pause/stop" if ctl.get("paused") == "1" or ctl.get("stop") == "1" else
                               "execution chunk timed out" if elapsed >= LIMITS["chunk_seconds"] else
                               violation(obs) or (None if svc["healthy"] else "service health deteriorated"))
                     if reason:
-                        set_control(db, paused=1, stop=1, reason=reason)
+                        kind=(ctl.get("pause_kind") or "integrity") if ctl.get("paused")=="1" else ("operator" if ctl.get("stop")=="1" else "recoverable")
+                        pause(db,kind,reason)
                         terminate_group(process)
                         break
                     time.sleep(LIMITS["poll_seconds"])
                 rc = process.wait()
-            # Close the health interval even for jobs shorter than the poll interval.
-            obs, svc = resources(root), services()
-            atomic(root / "health.json", {"resources": obs, "services": svc, "peak_rss_bytes": peak})
-            if violation(obs) or not svc["healthy"]:
-                set_control(db, paused=1, reason=violation(obs) or "post-job service failure")
             if rc != 0:
                 with db:
                     db.execute("update jobs set state='incomplete',error=? where state='running'", (reason or "workflow interrupted/failed",))
-                set_control(db, paused=1, reason=reason or "workflow failed; inspect log; no automatic retry")
+                if reason is None:
+                    pause(db,"integrity","workflow failed; inspect log; no automatic retry")
             else:
                 states = [r[0] for r in db.execute("select state from jobs where id=? or dependency=?", (row["id"], row["id"]))]
                 require(len(states) == 2 and all(s == "verified" for s in states), "workflow ended without verified database states")
+            # Close the health interval even for jobs shorter than the poll interval.
+            # Classify workflow failure first: a later probe error cannot hide it.
+            obs, svc = observe_resources(root), observe_services()
+            atomic(root / "health.json", {"resources": obs, "services": svc, "peak_rss_bytes": peak})
+            if violation(obs) or not svc["healthy"]:
+                pause(db,"recoverable",violation(obs) or "post-job service failure")
+            if rc==0:
                 if control(db).get("paused") != "1":
                     set_control(db, reason="batch independently verified; waiting for next dispatch")
                 if config.get("campaign_enabled"):
@@ -394,12 +464,16 @@ def dispatch(root, selected=None, pilot=False):
             event(db, "dispatch", {"job": row["id"], "exit": rc, "elapsed_seconds": time.monotonic() - started,
                                     "peak_rss_bytes": peak, "reason": reason})
         except Exception as exc:
-            set_control(db, paused=1, stop=1, reason=type(exc).__name__ + ": " + str(exc))
-            if process is not None:
-                terminate_group(process)
+            kind="recoverable" if isinstance(exc,HealthObservationError) else "integrity"
+            pause(db,kind,type(exc).__name__ + ": " + str(exc))
+            if isinstance(exc,HealthObservationError):
+                atomic(root/"health.json",{"observed":time.time(),"healthy":False,"probe_error":str(exc)})
+            # The finally block owns termination and cleanup proof, including
+            # failures of the cleanup measurement itself.
             with db:
                 db.execute("update jobs set state='incomplete',error=? where state='running'", (str(exc),))
-            event(db, "pause_error", {"error": str(exc), "type": type(exc).__name__})
+            event(db, "pause_error", {"error": str(exc), "type": type(exc).__name__,
+                                      "pause_kind":control(db).get("pause_kind") or "integrity"})
         finally:
             cleanup_ok = True
             set_control(db, heartbeat=0, lease="expired")
@@ -409,8 +483,8 @@ def dispatch(root, selected=None, pilot=False):
                     terminate_group(process)
                 except Exception as exc:
                     cleanup_ok = False
-                    set_control(db, paused=1, stop=1, cleanup_group=process.pid,
-                                reason="cleanup/monitor failure; full reservation retained: " + str(exc))
+                    pause(db,"integrity","cleanup/monitor failure; full reservation retained: " + str(exc))
+                    set_control(db, cleanup_group=process.pid)
                     event(db, "cleanup_failure", {"group": process.pid, "error": str(exc)})
             if attempt is not None:
                 elapsed = time.monotonic() - started
@@ -449,10 +523,10 @@ def main():
         dispatch(args.runtime, args.job, args.pilot)
         return
     if args.command in ("pause", "stop"):
-        set_control(db, paused=1, stop=1, reason="user " + args.command)
+        pause(db,"operator","user " + args.command)
     elif args.command == "resume":
         require(not db.execute("select 1 from jobs where state='failed'").fetchone(), "failed certificate requires reviewed remediation, not resume")
-        set_control(db, paused=0, stop=0, reason="user resumed; health and budget admission still required")
+        set_control(db, paused=0, stop=0, pause_kind="",reason="user resumed; health and budget admission still required")
     elif args.command == "published":
         require(args.revision == read(args.runtime / "config.json")["revision"], "publication must match exact runtime revision")
         set_control(db, published_revision=args.revision)

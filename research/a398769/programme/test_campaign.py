@@ -87,11 +87,11 @@ def test_pauses_preserved(runtime,monkeypatch):
     require(db.execute("select count(*) from campaign_assignments").fetchone()[0]==0,"refilled while paused")
 
 
-def test_persistent_model_limits_and_launch_boundary(runtime):
+def test_native_review_accounting_and_launch_boundary(runtime):
     root,db,_=runtime;enable(root,db);now=time.time()
     require(campaign.MODEL_LIMITS["weekly_account_reserve_percent"] == 0, "waived reserve retained")
-    require("launch integration not implemented" in campaign.summary(db)["reasoning"], "misleading model status")
-    with pytest.raises(Discrepancy,match="launch integration not implemented"):
+    require("native Codex controller: not_observed" == campaign.summary(db)["reasoning"], "misleading model status")
+    with pytest.raises(Discrepancy,match="unsupported model launch"):
         campaign.reserve_model(db,"background","design","observed-model","codex exec",now=now)
     campaign.reserve_model(db,"one","design","observed-model","interactive subagent",interactive=True,now=now)
     with pytest.raises(Discrepancy):campaign.reserve_model(db,"two","review","m","x",interactive=True,now=now)
@@ -100,20 +100,20 @@ def test_persistent_model_limits_and_launch_boundary(runtime):
     with pytest.raises(Discrepancy):campaign.reserve_model(db,"one","design","m","x",interactive=True,now=now+2)
     campaign.reserve_model(db,"two","review","m","x",interactive=True,now=now+2)
     with db:db.execute("update model_invocations set ended=?,state='failed' where event='two'",(now+3,))
-    with pytest.raises(Discrepancy,match="budget"):campaign.reserve_model(db,"three","design","m","x",interactive=True,now=now+4)
-    campaign.reserve_model(db,"three","design","m","x",interactive=True,now=now+86410)
-    with db:db.execute("update model_invocations set ended=?,state='completed' where event='three'",(now+86411,))
-    campaign.reserve_model(db,"four","review","m","x",interactive=True,now=now+86412)
-    with db:db.execute("update model_invocations set ended=?,state='completed' where event='four'",(now+86413,))
-    with pytest.raises(Discrepancy,match="budget"):campaign.reserve_model(db,"five","review","m","x",interactive=True,now=now+172800)
+    # Native standing review is not trapped behind the superseded 2/day,4/week cap.
+    for index in range(3,8):
+        event="native-"+str(index)
+        campaign.reserve_model(db,event,"review","m","native_codex_heartbeat_review",now=now+index*2)
+        with db:db.execute("update model_invocations set ended=?,state='completed' where event=?",(now+index*2+1,event))
+    require(db.execute("select count(*) from model_invocations").fetchone()[0]==7,"review history missing")
 
 
-def test_review_slot_and_unclosed_compute_reservation(runtime):
+def test_unreconciled_review_and_compute_reservations(runtime):
     root,db,_=runtime;enable(root,db);now=time.time()
     with db:
-        for i in range(3):db.execute("insert into model_invocations values (?,?,?,?,'completed','m','fixture')",(str(i),'design',now-90000-i,now-89999-i))
+        db.execute("insert into model_invocations values ('unresolved','review',?,null,'reserved','m','native_codex_heartbeat_review')",(now-90000,))
         db.execute("insert into coordination(started,charged_seconds,outcome) values (?,1800,'crashed')",(now-90000,))
-    with pytest.raises(Discrepancy,match="review"):campaign.reserve_model(db,"four","design","m","x",interactive=True,now=now)
+    with pytest.raises(Discrepancy,match="unreconciled"):campaign.reserve_model(db,"new","review","m","native_codex_heartbeat_review",now=now)
     require(runner.usage(db,now)==1800,"unclosed coordination reservation expired")
 
 

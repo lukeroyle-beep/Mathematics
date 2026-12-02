@@ -16,9 +16,10 @@ from exclusive import peer_guard
 LABEL="uk.lukeroyle.a398769.programme"
 BRANCH="research/a398769-continuing-campaign"
 SOURCE=Path(__file__).resolve().parent
-POLICY_PREDECESSOR="26705f52e33bf0f5883342468c7faf6fc8f0ccee"
-POLICY_PREDECESSOR_MANIFEST="6a4fcbed705a9a6becdb3f0b3a9b612df98aa6a1743c31cc2039229df7487ca6"
-POLICY_FILES={"campaign.py","model_route.py","activate.py","test_campaign.py","test_policy_activation.py"}
+POLICY_PREDECESSOR="f3bb051cc44f6fd129fd66ecce26737a1755ac1c"
+POLICY_PREDECESSOR_MANIFEST="507ba365fc2ad4e4c41d2ad535fd3c675a40f79b70efab8c2e669ef67404f342"
+POLICY_FILES={"campaign.py","model_route.py","activate.py","runner.py","monitor.py","supervisor.py",
+              "test_campaign.py","test_policy_activation.py","test_autonomous_health.py","test_supervisor.py"}
 SCIENCE_NODES={"TEMPLATE","DOMAIN","LIMITS","make_spec","validate_generated","replenish","assess","scientific_key"}
 POLICY_NODES={"MODEL_LIMITS","request","reserve_model","summary"}
 
@@ -63,7 +64,7 @@ def science_ast(path):
 
 def validate_policy_source(old,source=SOURCE):
     """Only the named predecessor may rebind untouched arithmetic to this policy update."""
-    require(old["revision"]==POLICY_PREDECESSOR and old.get("model_lane")=="paused_unprotected_subscription_reserve" and
+    require(old["revision"]==POLICY_PREDECESSOR and old.get("model_lane")=="blocked_launch_integration_unimplemented" and
             digest(old["source_hashes"])==POLICY_PREDECESSOR_MANIFEST,
             "unrecognised policy predecessor")
     previous=Path(old["source"])
@@ -123,7 +124,7 @@ def rebind_unstarted(root,db,plan,config):
             require(changed==2,"queued pair changed during cutover")
 
 
-def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False):
+def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False):
     root=Path(root)
     require(SOURCE.parents[2].is_dir(),"repository path")
     review=read(review_path);validate_review(review)
@@ -139,6 +140,12 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             require(peer,"PDAC active")
             db=runner.connect(root);campaign.schema(db)
             old=read(root/"config.json");before=runner.control(db)
+            if adopt_recorded_health_hold:
+                require(migrate_unstarted and before.get("paused")=="1" and
+                        before.get("reason")=="TimeoutExpired: Command '['/Applications/VirtualBox.app/Contents/MacOS/VBoxManage', 'list', 'runningvms']' timed out after 10 seconds" and
+                        before.get("pause_kind") not in ("operator","integrity") and
+                        not db.execute("select 1 from jobs where state='failed'").fetchone(),
+                        "only the recorded legacy monitoring timeout may be adopted")
             if migrate_unstarted:
                 validate_policy_source(old)
                 plan=unstarted_plan(root,db,old)
@@ -158,6 +165,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                 shutil.copytree(root/"specs",backup/"specs-before")
             for name in ("control",LABEL+".plist"):
                 shutil.copy2(root/name,backup/name)
+            if (root/"supervisor").exists():shutil.copy2(root/"supervisor",backup/"supervisor-before")
             launch=Path.home()/"Library/LaunchAgents"/(LABEL+".plist")
             shutil.copy2(launch,backup/"launchagent-before.plist")
             snapshot=root/"snapshots"/revision
@@ -169,11 +177,13 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             hashes={p.name:file_hash(p) for p in snapshot.iterdir()};snapshot.chmod(0o555)
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
-                        model_lane="blocked_launch_integration_unimplemented",subscription_reserve_percent=0,
-                        policy_authority="Luke direct instruction 2026-12-02")
+                        model_lane="native_codex_heartbeat",subscription_reserve_percent=0,
+                        autonomy_policy=old.get("autonomy_policy",{"enabled":True,"cadence_seconds":43200,"lease_seconds":7200}),
+                        policy_authority="Luke standing autonomous research and Site publication instruction 2026-12-02")
             journal={"phase":"prepared","revision":revision,"old_revision":old["revision"],"pause_preserved":before,
                      "unstarted_rebind":[{"id":x["id"],"old_spec_hash":digest(x["before"]),
                                           "new_spec_hash":digest(campaign.make_spec(x["input"],config))} for x in plan],
+                     "adopt_recorded_health_hold":adopt_recorded_health_hold,
                      "recovery":"Inspect journal, config-before, state-before and specs-before under dispatcher lock; preserve later ledgers, never reset budgets."}
             atomic(backup/"journal.json",journal)
             # Stop registration, not a running worker: exclusive lock already held.
@@ -183,7 +193,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                 if migrate_unstarted:
                     rebind_unstarted(root,db,plan,config)
                     with db:
-                        db.execute("update reasoning_requests set state='blocked_launch_integration_unimplemented' where state='paused_allowance_unprotected'")
+                        db.execute("update reasoning_requests set state='awaiting_native_controller' where state in ('paused_allowance_unprotected','blocked_launch_integration_unimplemented')")
                     atomic(backup/"journal.json",dict(journal,phase="specifications_rebound"))
                 else:
                     with db:
@@ -195,16 +205,21 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                 ctl=root/"control"
                 text="#!/bin/sh\nexec '"+runner.PYTHON+"' -B '"+str(snapshot/"runner.py")+"' --runtime '"+str(root)+"' \"$@\"\n"
                 temp=root/"control.next";temp.write_text(text);temp.chmod(0o700);os.replace(temp,ctl)
+                supervisor_text="#!/bin/sh\nexec '"+runner.PYTHON+"' -B '"+str(snapshot/"supervisor.py")+"' --runtime '"+str(root)+"' \"$@\"\n"
+                temp=root/"supervisor.next";temp.write_text(supervisor_text);temp.chmod(0o700);os.replace(temp,root/"supervisor")
                 plist=plistlib.loads((backup/(LABEL+".plist")).read_bytes())
                 plist["ProgramArguments"]=[runner.PYTHON,"-B",str(snapshot/"runner.py"),"--runtime",str(root),"dispatch"]
                 for target in (root/(LABEL+".plist"),launch):
                     tmp=target.with_suffix(".plist.next");tmp.write_bytes(plistlib.dumps(plist));os.replace(tmp,target)
                 runner.set_control(db,published_revision=revision)
                 require(all(runner.control(db).get(k)==before.get(k) for k in ("paused","stop","reason")),"cutover changed pause controls")
+                if adopt_recorded_health_hold:
+                    runner.set_control(db,paused=1,stop=0,pause_kind="recoverable")
+                    runner.event(db,"autonomy_health_adoption",{"reason":before["reason"],"authority":"standing autonomous instruction 2026-12-02"})
                 subprocess.run(["launchctl","bootstrap",domain,str(launch)],check=True,capture_output=True)
                 atomic(backup/"journal.json",dict(journal,phase="registered",scope="configuration; actual dispatch must be separately observed"))
             except BaseException:
-                runner.set_control(db,paused=1,stop=1,reason="migration incomplete; inspect retained journal; explicit recovery required")
+                runner.set_control(db,paused=1,stop=1,pause_kind="integrity",reason="migration incomplete; inspect retained journal; recovery required")
                 atomic(backup/"journal.json",dict(journal,phase="incomplete",recovery_required=True))
                 raise
     print(str(backup))
@@ -213,4 +228,5 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--review",type=Path,required=True);p.add_argument("--models",type=Path,required=True)
     p.add_argument("--migrate-unstarted",action="store_true",help="rebind never-started generated pairs for the named policy-only predecessor")
-    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted)
+    p.add_argument("--adopt-recorded-health-hold",action="store_true",help="classify the exact inspected legacy timeout as automatically recoverable")
+    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted,adopt_recorded_health_hold=args.adopt_recorded_health_hold)

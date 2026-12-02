@@ -1,3 +1,5 @@
+> Current authority: [AUTONOMOUS.md](AUTONOMOUS.md), 2 December 2026. Twice-daily native Codex supervision and Site publication supersede the manual reasoning gates and old model-call ceilings below. Mathematical obligations and evidence remain unchanged.
+
 # Standing mathematics campaign — 2 December 2026 (GMT)
 
 ## Subscription policy amendment — 2 December 2026

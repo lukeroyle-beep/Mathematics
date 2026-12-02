@@ -7,9 +7,10 @@ from common import atomic, digest, read, require, unseal
 TEMPLATE = "coprime-increment-v1"
 DOMAIN = (1609, 1801, 6)
 LIMITS = {"seconds": 1800, "checkpoint_seconds": 60, "workers": 1}
-MODEL_LIMITS = {"rolling_seven_days": 4, "rolling_day": 2, "active": 1,
-                "seconds": 1200, "output_tokens_if_enforceable": 16000, "review_reserve": 1,
-                "weekly_account_reserve_percent": 0}
+MODEL_LIMITS = {"controller": "native_codex_heartbeat", "controller_cadence_seconds": 43200,
+                "active_controllers": 1, "active_reviews": 1, "review_seconds": 1200,
+                "native_turn_hard_timeout_enforced": False,
+                "weekly_account_reserve_percent": 0, "paid_fallback": False}
 
 
 def schema(db):
@@ -95,7 +96,7 @@ def request(db, reason, evidence):
               "results":[dict(r) for r in db.execute("select j.id,j.state,j.spec_hash,j.result_hash,v.result_hash as verifier_hash from jobs j join campaign_assignments a on a.job=j.id left join jobs v on v.dependency=j.id order by a.input")]}
     key = digest(manifest)
     db.execute("insert or ignore into reasoning_requests values (?,?,?,? ,?)",
-               (key, time.time(), reason, "blocked_launch_integration_unimplemented", json.dumps(manifest,sort_keys=True)))
+               (key, time.time(), reason, "awaiting_native_controller", json.dumps(manifest,sort_keys=True)))
     return key
 
 
@@ -180,10 +181,11 @@ def replenish(root, db, config):
 
 
 def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=None):
-    """Reserve before a supported launch; the unattended launcher is not implemented.
+    """Account for one delegated review/design before the native app launches it.
 
-    Luke waived the account percentage reserve on 2 December 2026. The other
-    call limits remain. This accounting helper alone cannot launch a model.
+    Twice-daily standing supervision replaces the former four-call weekly cap.
+    Controller turns are recorded separately by supervisor.py. This function
+    records delegation only; it never launches a CLI or a paid model fallback.
     """
     now = time.time() if now is None else now
     require(role in ("design", "implementation", "review"), "unknown model role")
@@ -191,10 +193,7 @@ def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=N
     try:
         require(not db.execute("select 1 from model_invocations where event=?", (event,)).fetchone(), "model event already reserved")
         require(not db.execute("select 1 from model_invocations where ended is null").fetchone(), "active or unreconciled model invocation")
-        recent = db.execute("select role,reserved from model_invocations where reserved>?", (now-604800,)).fetchall()
-        require(len(recent) < 4 and sum(r["reserved"] > now-86400 for r in recent) < 2, "rolling model budget")
-        require(role == "review" or sum(r["role"] != "review" for r in recent) < 3, "independent review reservation")
-        require(interactive, "unattended reasoning unavailable: launch integration not implemented")
+        require(interactive or mechanism == "native_codex_heartbeat_review", "unsupported model launch mechanism")
         db.execute("insert into model_invocations values (?,?,?,?,?,?,?)", (event,role,now,None,"reserved",model,mechanism))
         db.commit()
     except BaseException:
@@ -213,10 +212,15 @@ def summary(db, root=None):
             require(unseal(receipt)["certificate_sha256"]==cert["sha256"],"status verifier linkage")
             row=unseal(cert)["rows"][0]
             verified.append({"job":item["id"],**{k:row[k] for k in ("a","actual","coprime","obstruction","first_failed_depth","outcome")}})
+    autonomy = read(Path(root)/"autonomy.json") if root is not None and (Path(root)/"autonomy.json").is_file() else None
+    controller_state = autonomy.get("state", "unknown") if isinstance(autonomy, dict) else "not_observed"
+    model_limits = dict(MODEL_LIMITS)
+    if isinstance(autonomy, dict):
+        model_limits["controller_cadence_seconds"] = autonomy.get("cadence_seconds", 43200)
     return {"template": TEMPLATE, "state": values(db),
             "verified_results": verified,
-            "reasoning": "unavailable: automatic model launch integration not implemented; subscription reserve waived",
-            "model_limits": MODEL_LIMITS,
+            "reasoning": "native Codex controller: " + controller_state,
+            "model_limits": model_limits,
             "model_invocations": [dict(r) for r in db.execute("select * from model_invocations order by reserved")],
             "requests": [dict(r) for r in db.execute("select * from reasoning_requests order by created")],
             "proof_obligations": ["O1", "O2"], "whole_length_endpoint": 1000002000000,

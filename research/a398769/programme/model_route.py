@@ -11,10 +11,10 @@ METHODS={"initialize","account/read","model/list","account/rateLimits/read"}
 
 
 def probe(executable=None):
-    result={"state":"blocked_launch_integration_unimplemented", "model_invocations":0,
-            "invocation_route":"installed Codex CLI exec with ChatGPT login; not launched unattended",
+    result={"state":"status_only_native_controller_owns_reasoning", "model_invocations":0,
+            "invocation_route":"native Codex app heartbeat; this CLI adapter only reads account status",
             "reserve_percent":0,"reserve_required":False,"enforceable_allocation":False,
-            "missing_capability":"implemented and validated unattended model launch and result-return integration",
+            "note":"CLI model launch is unused; native controller and review records are in the local ledger",
             "output_token_cap":"not established; do not equate context window with output cap"}
     executable=Path.home()/".local/bin/codex" if executable is None else Path(executable)
     deadline=time.monotonic()+20

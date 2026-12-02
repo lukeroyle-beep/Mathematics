@@ -1,0 +1,18 @@
+{
+  "normal": {
+    "passed": 140,
+    "seconds": 9.65
+  },
+  "optimized": {
+    "passed": 140,
+    "seconds": 9.62
+  },
+  "scope": [
+    "test_campaign.py",
+    "test_policy_activation.py",
+    "test_autonomous_health.py",
+    "test_supervisor.py",
+    "test_programme.py"
+  ],
+  "live_worker_dispatched": false
+}
