@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "revision": "f3bb051cc44f6fd129fd66ecce26737a1755ac1c",
+  "status_observed": "2026-12-02 11:30:54 GMT",
+  "reserve_percent": 0,
+  "paused": true,
+  "pause_reason": "TimeoutExpired: Command '['/Applications/VirtualBox.app/Contents/MacOS/VBoxManage', 'list', 'runningvms']' timed out after 10 seconds",
+  "model_lane": "blocked_launch_integration_unimplemented",
+  "queued_compute": [
+    "increment-1627",
+    "increment-1633",
+    "increment-1639"
+  ],
+  "verified_compute": [
+    "denominator-table",
+    "overlap-small",
+    "overlap-nine",
+    "carry-reproduction",
+    "carry-frontier",
+    "mixed-suffix",
+    "increment-1609",
+    "increment-1615",
+    "increment-1621"
+  ],
+  "preservation": {
+    "attempts": "unchanged",
+    "model_invocations": "unchanged",
+    "campaign_assignments": "unchanged",
+    "campaign_state": "unchanged",
+    "coordination": "unchanged",
+    "reasoning_requests": "unchanged",
+    "results": "unchanged",
+    "checkpoints": "unchanged"
+  },
+  "queued_specs": "only provenance and recorded hash changed; scientific contents retained",
+  "schedule_seconds": 900,
+  "new_research_or_model_attempts": 0,
+  "migration": "1796211019085591000",
+  "checker_note": "Initial readback omitted canonical trailing LF in spec hash; corrected after confirming spec_hash was the only differing job field."
+}
