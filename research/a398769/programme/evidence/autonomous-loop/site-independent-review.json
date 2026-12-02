@@ -5,9 +5,9 @@
   "scope": "Site source implementation only; deployment and natural recurring operation excluded",
   "independent": true,
   "signed_by": "/root/trace_feedback",
-  "signed_at": "2026-12-02T12:11:17.108102+00:00",
+  "signed_at": "2026-12-02T12:19:24.844194+00:00",
   "signature_type": "named reviewer attestation with SHA-256 content binding; not a cryptographic identity signature",
-  "source_fingerprint": "88a4245b39542f8b47e552a670cab5331e7218e632324a7942314c190ea8fc85",
+  "source_fingerprint": "e6514e052b2ac4fac0132d4bc52f1aabb85aafb6ab1fec38cb4e4a5e07281f42",
   "source_manifest": {
     ".gitignore": "1fac7a04c83500c98f3de78453f52b0768f426d849956b3e86308e2a963d0d14",
     "DATA.md": "1a067688340e2d86a6dfdac4ea2a619e46226a3a1d4fbdbb27f5320cced8ca09",
@@ -16,7 +16,7 @@
     "scripts/import-snapshot.py": "b62617245c45c9fea336e1c7a9ea049c34d2903c942c3767054e418bfb3453a5",
     "scripts/register-runtime.py": "f8c117d4b5ee4ca77d07f8024007c0b553dd2b5b7dfd4215141c1f1cb0269ae0",
     "scripts/prepare-update.py": "c4989e00894f5a3cca7a667de9177e24c95ace77e1c5f77ce0b04dfaa39a8aec",
-    "dist/app.js": "84c2011d78f17c1e843f96e7bfce3f9d7288cf38b26cc0d9c5059d0218c2173c",
+    "dist/app.js": "f988d377e9ce4e3744d65d69d2a20b89cf08aee62293087e829026c9c2e5a339",
     "dist/core.js": "2db7b0121d6b81979d051cbf291a89af839d8510165ca4eb52d9c2e8da04b43f",
     "dist/index.html": "6421cc523c95bac3192efe194c79645b167dfa2c08b901a6c8de738278574235",
     "tests/core.test.mjs": "31c40b14241d757b15944fedc00c868f4caf8cf277341e4e1362067c04265bac",
@@ -51,6 +51,10 @@
         "local paths",
         "13 evidence references"
       ]
+    },
+    "render_label_cases": {
+      "passed": 3,
+      "failed": 0
     }
   },
   "independence_coverage": {
@@ -60,7 +64,8 @@
       "scripts/import-snapshot.py": "b62617245c45c9fea336e1c7a9ea049c34d2903c942c3767054e418bfb3453a5",
       "tests/test_autonomy_import.py": "55781997bddbcbd46a7e1fcca516970974e82bffa576e14c193c03435b9a46d1"
     },
-    "peer_boundary_check": "policy_review additionally reported13 producer/importer contract cases passed, including DEL and evidence/count boundaries"
+    "peer_boundary_check": "policy_review additionally reported13 producer/importer contract cases passed, including DEL and evidence/count boundaries",
+    "render_label_repair": "Root authored one heading expression; trace_feedback independently verified exact prior hash by reversal and tested missing, mixed and present completion times."
   },
   "resolved_findings": [
     "SITE-001 local-path export gap",
@@ -94,5 +99,17 @@
     "tests_repeated": false,
     "test_evidence_unaffected": "All executable and test hashes match previously accepted source; only accurate documentation wording changed."
   },
-  "attestation_sha256": "6176dfd7ee7e77ce86e0247d75926edc30f1b9e3ce2251a365cfce677801a6ea"
+  "attestation_sha256": "0e96fbf83892606eea1d769d974d1523f997eedfc85abd14a389864c4287312a",
+  "render_label_reaudit": {
+    "accepted": true,
+    "previous_source_fingerprint": "88a4245b39542f8b47e552a670cab5331e7218e632324a7942314c190ea8fc85",
+    "changed_file": "dist/app.js",
+    "scope": "Single heading expression uses Completed results when a displayed completed job has no completion timestamp. It does not infer a completion time or change ordering, data, or research scope.",
+    "exact_delta_verified": true,
+    "tests": {
+      "node_passed": 16,
+      "direct_missing_mixed_present_timestamp_label_cases_passed": 3
+    },
+    "prior_test_evidence_unaffected": "Importer, core, sanitizer, data-schema and all test hashes unchanged. App change independently inspected and narrow cases executed."
+  }
 }
