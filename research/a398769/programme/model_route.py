@@ -11,10 +11,10 @@ METHODS={"initialize","account/read","model/list","account/rateLimits/read"}
 
 
 def probe(executable=None):
-    result={"state":"paused_unprotected_subscription_reserve", "model_invocations":0,
+    result={"state":"blocked_launch_integration_unimplemented", "model_invocations":0,
             "invocation_route":"installed Codex CLI exec with ChatGPT login; not launched unattended",
-            "reserve_percent":20,"enforceable_allocation":False,
-            "missing_capability":"verified model-to-weekly-allowance mapping and enforceable maximum debit preserving 20 percent reserve",
+            "reserve_percent":0,"reserve_required":False,"enforceable_allocation":False,
+            "missing_capability":"implemented and validated unattended model launch and result-return integration",
             "output_token_cap":"not established; do not equate context window with output cap"}
     executable=Path.home()/".local/bin/codex" if executable is None else Path(executable)
     deadline=time.monotonic()+20

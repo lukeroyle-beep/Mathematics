@@ -1,0 +1,58 @@
+{
+  "accepted": true,
+  "evidence": [
+    "Actual installed predecessor revision and full source manifest validated read-only against the named migration predecessor.",
+    "Unchanged scientific assignment AST, worker, verifiers, runner and workflow enforced before migration.",
+    "Migration refuses started, incomplete, tampered, retried, checkpointed or partially paired pending work.",
+    "Successful mocked cutover preserves completed specs/results, attempt ledger, model history, assignment identity and existing pause; only queued spec provenance/hash and explicit policy fields change.",
+    "Injected second-spec write failure leaves DB unchanged, service not re-registered, hold persistent, complete backup and incomplete recovery journal retained.",
+    "Remaining call caps, independent review slot and interactive-only accounting boundary preserved.",
+    "Original 29 November user message independently read and confirms explicit HA/collector monitoring requirement."
+  ],
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "0e8b579686a1c6081b7c7a32946e20f5539157dfa644f2bb1388d45022572e65",
+    "campaign.py": "c46269dc5ae96c2425e5adf541523cc20923d54d5b66da3b6f16335ebf1543ac",
+    "common.py": "d8d5a850e0d1a4c32eda2ef5641039c90eccbdd1214ee9308842065d83feb905",
+    "exclusive.py": "ff45d5db59f474b42f6a3e7cb6dcc497c9f2bf65a6db3a59711eade1cff7ffd8",
+    "experiments.py": "18a749ad31e0d9e75d36621745b259781e5fb9d2ff876aad92fd0aaea6ca238b",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "maintenance.py": "02cefb60b418e35f1efa4410717ee7cbcf6b0bfedfac03f402520fa7c062f06f",
+    "model_route.py": "1f72d4982c6094595a6209d7513ae1d83068286bdb63cac6880436c816502f78",
+    "monitor.py": "588e8a427e1ab9d2aee35f480a79d5eb4986349ce8013f088dd70339affcbbb5",
+    "runner.py": "a720a86e9c11e90b7683ebb07642d3bf4f3a38e27ed297c71c95b3db22c13bc8",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "test_campaign.py": "570e71f98c39576b6cba9bd9121dcbab55dc521c7ce4d727aee0be244cc74a0b",
+    "test_policy_activation.py": "97481c684ca59d5f8b29f85dfff2d0d894846c511acbb8653efb02c6134136bc",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "verifiers.py": "ba792ab29131e239d289f51f85c0bdc36e886a7b42b6febfe0d3926e78fbebd8",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "independent": true,
+  "independent_tests": [
+    {
+      "interpreter": "phase1 python -B",
+      "passed": 25,
+      "seconds": 0.6,
+      "selection": "test_policy_activation.py plus 5 targeted campaign policy/pause/evidence tests"
+    },
+    {
+      "interpreter": "phase1 python -O -B",
+      "passed": 25,
+      "seconds": 0.55,
+      "selection": "same 25 tests",
+      "warning": "pytest optimized-assertion warning; explicit require checks remain active"
+    }
+  ],
+  "limitations": [
+    "No live cutover or scientific run performed by reviewer; live readback remains root responsibility.",
+    "Migration is deliberately one predecessor-specific operation and retains recovery files after failure; it is not automatic crash recovery.",
+    "Waiving the reserve does not implement unattended Codex model launch or result-return integration."
+  ],
+  "observed_at": "2026-12-02T11:27:10.533279+00:00",
+  "optimized_tests_passed": true,
+  "review_findings": [],
+  "reviewer": "/root/policy_review",
+  "scope": "Remove the waived 20 percent subscription reserve; accurately retain the unimplemented unattended launch boundary; preserve HA checks and existing health pause; safely rebind only never-started generated job pairs to a reviewed immutable snapshot.",
+  "tests_passed": true
+}

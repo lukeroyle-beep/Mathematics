@@ -87,9 +87,11 @@ def test_pauses_preserved(runtime,monkeypatch):
     require(db.execute("select count(*) from campaign_assignments").fetchone()[0]==0,"refilled while paused")
 
 
-def test_persistent_model_limits_and_allowance(runtime):
+def test_persistent_model_limits_and_launch_boundary(runtime):
     root,db,_=runtime;enable(root,db);now=time.time()
-    with pytest.raises(Discrepancy,match="subscription"):
+    require(campaign.MODEL_LIMITS["weekly_account_reserve_percent"] == 0, "waived reserve retained")
+    require("launch integration not implemented" in campaign.summary(db)["reasoning"], "misleading model status")
+    with pytest.raises(Discrepancy,match="launch integration not implemented"):
         campaign.reserve_model(db,"background","design","observed-model","codex exec",now=now)
     campaign.reserve_model(db,"one","design","observed-model","interactive subagent",interactive=True,now=now)
     with pytest.raises(Discrepancy):campaign.reserve_model(db,"two","review","m","x",interactive=True,now=now)

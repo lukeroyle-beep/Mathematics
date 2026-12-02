@@ -1,5 +1,6 @@
 """Explicit reviewed snapshot cutover. Reuses the one existing LaunchAgent."""
 import argparse
+import ast
 import os
 from pathlib import Path
 import plistlib
@@ -7,7 +8,7 @@ import shutil
 import sqlite3
 import subprocess
 import time
-from common import atomic, file_hash, read, require
+from common import atomic, digest, file_hash, read, require
 import campaign
 import runner
 from exclusive import peer_guard
@@ -15,6 +16,11 @@ from exclusive import peer_guard
 LABEL="uk.lukeroyle.a398769.programme"
 BRANCH="research/a398769-continuing-campaign"
 SOURCE=Path(__file__).resolve().parent
+POLICY_PREDECESSOR="26705f52e33bf0f5883342468c7faf6fc8f0ccee"
+POLICY_PREDECESSOR_MANIFEST="6a4fcbed705a9a6becdb3f0b3a9b612df98aa6a1743c31cc2039229df7487ca6"
+POLICY_FILES={"campaign.py","model_route.py","activate.py","test_campaign.py","test_policy_activation.py"}
+SCIENCE_NODES={"TEMPLATE","DOMAIN","LIMITS","make_spec","validate_generated","replenish","assess","scientific_key"}
+POLICY_NODES={"MODEL_LIMITS","request","reserve_model","summary"}
 
 
 def executable_manifest(source=SOURCE):
@@ -32,7 +38,93 @@ def validate_pending(db):
             "unfinished or queued work requires explicit provenance migration")
 
 
-def activate(review_path,model_path,root=runner.DEFAULT_ROOT):
+def snapshot_files(source):
+    return {p.name:file_hash(p) for p in Path(source).iterdir()
+            if p.is_file() and (p.suffix in (".py",".md",".json") or p.name=="Snakefile")}
+
+
+def science_ast(path):
+    selected={};unchanged=[];policy=set()
+    for node in ast.parse(Path(path).read_text()).body:
+        names=[node.name] if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) else (
+            [t.id for t in node.targets if isinstance(t,ast.Name)] if isinstance(node,ast.Assign) else [])
+        for name in set(names)&SCIENCE_NODES:
+            require(name not in selected,"duplicate scientific definition")
+            selected[name]=ast.dump(node,include_attributes=False)
+        if set(names)&POLICY_NODES:
+            require(not policy.intersection(names),"duplicate policy definition")
+            policy.update(set(names)&POLICY_NODES)
+        else:
+            unchanged.append(node)
+    require(set(selected)==SCIENCE_NODES,"scientific definitions missing")
+    require(policy==POLICY_NODES,"policy definitions missing")
+    return selected,ast.dump(ast.Module(body=unchanged,type_ignores=[]),include_attributes=False)
+
+
+def validate_policy_source(old,source=SOURCE):
+    """Only the named predecessor may rebind untouched arithmetic to this policy update."""
+    require(old["revision"]==POLICY_PREDECESSOR and old.get("model_lane")=="paused_unprotected_subscription_reserve" and
+            digest(old["source_hashes"])==POLICY_PREDECESSOR_MANIFEST,
+            "unrecognised policy predecessor")
+    previous=Path(old["source"])
+    require({p.name:file_hash(p) for p in previous.iterdir() if p.is_file()}==old["source_hashes"],
+            "predecessor snapshot changed")
+    current=snapshot_files(source)
+    changed={name for name in set(current)|set(old["source_hashes"])
+             if current.get(name)!=old["source_hashes"].get(name)}
+    require(all(name in POLICY_FILES or Path(name).suffix==".md" for name in changed),
+            "policy migration changes mathematical or workflow source")
+    require(science_ast(previous/"campaign.py")==science_ast(Path(source)/"campaign.py"),
+            "policy migration changes scientific assignment logic")
+
+
+def unstarted_plan(root,db,old):
+    """Return only complete, untouched generated pairs; do not mutate their evidence."""
+    require(not db.execute("select 1 from jobs where state in ('running','completed-unverified','incomplete')").fetchone(),
+            "started or unfinished work cannot migrate")
+    pending=db.execute("select distinct spec_id from jobs where state='queued' order by spec_id").fetchall()
+    plan=[]
+    for item in pending:
+        ident=item["spec_id"]
+        require(isinstance(ident,str) and ident.startswith("increment-") and ident[10:].isdigit(),
+                "only generated increment pairs may migrate")
+        rows=db.execute("select * from jobs where spec_id=? order by role",(ident,)).fetchall()
+        require(len(rows)==2 and [(r["id"],r["role"],r["dependency"]) for r in rows]==
+                [(ident,"compute",None),(ident+"-verify","verify",ident)],"incomplete generated job pair")
+        spec=read(Path(root)/"specs"/(ident+".json"));campaign.validate_generated(spec)
+        a=spec["parameters"]["values"][0]
+        require(spec==campaign.make_spec(a,old),"queued predecessor provenance changed")
+        assignment=db.execute("select * from campaign_assignments where job=?",(ident,)).fetchone()
+        require(assignment is not None and assignment["assessed"]==0 and assignment["input"]==a and
+                assignment["template"]==campaign.TEMPLATE and assignment["fingerprint"]==campaign.scientific_key(a),
+                "queued scientific identity changed")
+        for row in rows:
+            require(row["state"]=="queued" and row["attempts"]==0 and row["transient_retries"]==0 and
+                    row["result_hash"] is None and row["error"] is None and row["spec_hash"]==digest(spec),
+                    "queued job has execution history or changed hash")
+            require(not db.execute("select 1 from attempts where job=?",(row["id"],)).fetchone(),
+                    "queued job has attempt history")
+            require(all(not (Path(root)/folder/(row["id"]+".json")).exists()
+                        for folder in ("checkpoints","results")),"queued job has checkpoint or result")
+        plan.append({"id":ident,"input":a,"before":spec})
+    return plan
+
+
+def rebind_unstarted(root,db,plan,config):
+    """Caller holds dispatcher/peer locks and has a full DB/spec backup and journal."""
+    with db:
+        for item in plan:
+            path=Path(root)/"specs"/(item["id"]+".json")
+            require(read(path)==item["before"],"queued specification changed during cutover")
+            replacement=campaign.make_spec(item["input"],config)
+            atomic(path,replacement)
+            changed=db.execute("update jobs set spec_hash=? where spec_id=? and spec_hash=? and state='queued' and attempts=0 and transient_retries=0",
+                               (digest(replacement),item["id"],digest(item["before"]))).rowcount
+            require(changed==2,"queued pair changed during cutover")
+
+
+def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False):
+    root=Path(root)
     require(SOURCE.parents[2].is_dir(),"repository path")
     review=read(review_path);validate_review(review)
     git=lambda *args:subprocess.check_output(["git","-C",str(SOURCE.parents[2]),*args],text=True).strip()
@@ -46,10 +138,15 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT):
         with peer_guard() as peer:
             require(peer,"PDAC active")
             db=runner.connect(root);campaign.schema(db)
-            validate_pending(db)
+            old=read(root/"config.json");before=runner.control(db)
+            if migrate_unstarted:
+                validate_policy_source(old)
+                plan=unstarted_plan(root,db,old)
+                require(not read(model_path)["calls"],"policy migration cannot import model calls")
+            else:
+                validate_pending(db);plan=[]
             require(not db.execute("select 1 from attempts where ended is null").fetchone(),"unreconciled attempt")
             require(not db.execute("select 1 from coordination where ended is null").fetchone(),"unreconciled coordinator")
-            old=read(root/"config.json");before=runner.control(db)
             require(not before.get("cleanup_group"),"unresolved mathematics process group")
             require(before.get("cleanup_groups","[]")=="[]","unresolved recovered process groups")
             require(runner.environment()==old["environment"],"environment drift")
@@ -57,6 +154,8 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT):
             backup=root/"migrations"/str(time.time_ns());backup.mkdir(parents=True)
             atomic(backup/"config-before.json",old);atomic(backup/"control-before.json",before)
             dst=sqlite3.connect(backup/"state-before.sqlite3");db.backup(dst);dst.close()
+            if migrate_unstarted:
+                shutil.copytree(root/"specs",backup/"specs-before")
             for name in ("control",LABEL+".plist"):
                 shutil.copy2(root/name,backup/name)
             launch=Path.home()/"Library/LaunchAgents"/(LABEL+".plist")
@@ -70,17 +169,28 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT):
             hashes={p.name:file_hash(p) for p in snapshot.iterdir()};snapshot.chmod(0o555)
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
-                        model_lane="paused_unprotected_subscription_reserve")
-            atomic(backup/"journal.json",{"phase":"prepared","revision":revision,"old_revision":old["revision"],"pause_preserved":before})
-            with db:
-                campaign.seed_known_signatures(db)
-                for call in read(model_path)["calls"]:
-                    require(call.get("ended_at") is not None,"model invocation still active")
-                    db.execute("insert or ignore into model_invocations values (?,?,?,?,?,?,?)",(call["event"],call["role"],call["reserved_at"],call["ended_at"],call["state"],call["model"],call["mechanism"]))
+                        model_lane="blocked_launch_integration_unimplemented",subscription_reserve_percent=0,
+                        policy_authority="Luke direct instruction 2026-12-02")
+            journal={"phase":"prepared","revision":revision,"old_revision":old["revision"],"pause_preserved":before,
+                     "unstarted_rebind":[{"id":x["id"],"old_spec_hash":digest(x["before"]),
+                                          "new_spec_hash":digest(campaign.make_spec(x["input"],config))} for x in plan],
+                     "recovery":"Inspect journal, config-before, state-before and specs-before under dispatcher lock; preserve later ledgers, never reset budgets."}
+            atomic(backup/"journal.json",journal)
             # Stop registration, not a running worker: exclusive lock already held.
             domain="gui/"+str(os.getuid())
-            subprocess.run(["launchctl","bootout",domain+"/"+LABEL],check=True,capture_output=True)
             try:
+                subprocess.run(["launchctl","bootout",domain+"/"+LABEL],check=True,capture_output=True)
+                if migrate_unstarted:
+                    rebind_unstarted(root,db,plan,config)
+                    with db:
+                        db.execute("update reasoning_requests set state='blocked_launch_integration_unimplemented' where state='paused_allowance_unprotected'")
+                    atomic(backup/"journal.json",dict(journal,phase="specifications_rebound"))
+                else:
+                    with db:
+                        campaign.seed_known_signatures(db)
+                        for call in read(model_path)["calls"]:
+                            require(call.get("ended_at") is not None,"model invocation still active")
+                            db.execute("insert or ignore into model_invocations values (?,?,?,?,?,?,?)",(call["event"],call["role"],call["reserved_at"],call["ended_at"],call["state"],call["model"],call["mechanism"]))
                 atomic(root/"config.json",config)
                 ctl=root/"control"
                 text="#!/bin/sh\nexec '"+runner.PYTHON+"' -B '"+str(snapshot/"runner.py")+"' --runtime '"+str(root)+"' \"$@\"\n"
@@ -92,13 +202,15 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT):
                 runner.set_control(db,published_revision=revision)
                 require(all(runner.control(db).get(k)==before.get(k) for k in ("paused","stop","reason")),"cutover changed pause controls")
                 subprocess.run(["launchctl","bootstrap",domain,str(launch)],check=True,capture_output=True)
-                atomic(backup/"journal.json",{"phase":"registered","revision":revision,"old_revision":old["revision"],"pause_preserved":before,"scope":"configuration; actual dispatch must be separately observed"})
+                atomic(backup/"journal.json",dict(journal,phase="registered",scope="configuration; actual dispatch must be separately observed"))
             except BaseException:
                 runner.set_control(db,paused=1,stop=1,reason="migration incomplete; inspect retained journal; explicit recovery required")
+                atomic(backup/"journal.json",dict(journal,phase="incomplete",recovery_required=True))
                 raise
     print(str(backup))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--review",type=Path,required=True);p.add_argument("--models",type=Path,required=True)
-    args=p.parse_args();activate(args.review,args.models)
+    p.add_argument("--migrate-unstarted",action="store_true",help="rebind never-started generated pairs for the named policy-only predecessor")
+    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted)

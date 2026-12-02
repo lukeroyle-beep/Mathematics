@@ -1,5 +1,9 @@
 # Observed continuation — 2 December 2026, 08:53 GMT
 
+Historical activation receipt. The later subscription-policy amendment in
+[CONTINUATION.md](CONTINUATION.md) removes the 20% reserve; the observations
+below describe the earlier snapshot and are not current runtime status.
+
 The deterministic campaign is enabled and has completed its first independently
 verified generated batch. The worker is currently **idle between scheduled
 wakes**, with five eligible compute batches (1615,1621,1627,1633,1639), each

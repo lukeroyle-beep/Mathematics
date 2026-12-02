@@ -9,7 +9,7 @@ DOMAIN = (1609, 1801, 6)
 LIMITS = {"seconds": 1800, "checkpoint_seconds": 60, "workers": 1}
 MODEL_LIMITS = {"rolling_seven_days": 4, "rolling_day": 2, "active": 1,
                 "seconds": 1200, "output_tokens_if_enforceable": 16000, "review_reserve": 1,
-                "weekly_account_reserve_percent": 20}
+                "weekly_account_reserve_percent": 0}
 
 
 def schema(db):
@@ -95,7 +95,7 @@ def request(db, reason, evidence):
               "results":[dict(r) for r in db.execute("select j.id,j.state,j.spec_hash,j.result_hash,v.result_hash as verifier_hash from jobs j join campaign_assignments a on a.job=j.id left join jobs v on v.dependency=j.id order by a.input")]}
     key = digest(manifest)
     db.execute("insert or ignore into reasoning_requests values (?,?,?,? ,?)",
-               (key, time.time(), reason, "paused_allowance_unprotected", json.dumps(manifest,sort_keys=True)))
+               (key, time.time(), reason, "blocked_launch_integration_unimplemented", json.dumps(manifest,sort_keys=True)))
     return key
 
 
@@ -180,10 +180,10 @@ def replenish(root, db, config):
 
 
 def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=None):
-    """Reserve before a supported launch. Unattended allocation is deliberately unavailable.
+    """Reserve before a supported launch; the unattended launcher is not implemented.
 
-    A percentage sample plus a wall-clock/call limit cannot bound the debit. No
-    production allocation adapter has been demonstrated on this account.
+    Luke waived the account percentage reserve on 2 December 2026. The other
+    call limits remain. This accounting helper alone cannot launch a model.
     """
     now = time.time() if now is None else now
     require(role in ("design", "implementation", "review"), "unknown model role")
@@ -194,7 +194,7 @@ def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=N
         recent = db.execute("select role,reserved from model_invocations where reserved>?", (now-604800,)).fetchall()
         require(len(recent) < 4 and sum(r["reserved"] > now-86400 for r in recent) < 2, "rolling model budget")
         require(role == "review" or sum(r["role"] != "review" for r in recent) < 3, "independent review reservation")
-        require(interactive, "unattended reasoning paused: no enforceable subscription-reserve allocation")
+        require(interactive, "unattended reasoning unavailable: launch integration not implemented")
         db.execute("insert into model_invocations values (?,?,?,?,?,?,?)", (event,role,now,None,"reserved",model,mechanism))
         db.commit()
     except BaseException:
@@ -215,7 +215,7 @@ def summary(db, root=None):
             verified.append({"job":item["id"],**{k:row[k] for k in ("a","actual","coprime","obstruction","first_failed_depth","outcome")}})
     return {"template": TEMPLATE, "state": values(db),
             "verified_results": verified,
-            "reasoning": "paused: subscription reserve allocation unavailable; existing usage hold retained",
+            "reasoning": "unavailable: automatic model launch integration not implemented; subscription reserve waived",
             "model_limits": MODEL_LIMITS,
             "model_invocations": [dict(r) for r in db.execute("select * from model_invocations order by reserved")],
             "requests": [dict(r) for r in db.execute("select * from reasoning_requests order by created")],

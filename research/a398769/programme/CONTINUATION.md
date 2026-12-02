@@ -1,5 +1,26 @@
 # Standing mathematics campaign — 2 December 2026 (GMT)
 
+## Subscription policy amendment — 2 December 2026
+
+Luke explicitly instructed: "Please disregard the 20% subscription reserve".
+The mathematics programme therefore has no minimum subscription-percentage
+reserve. This supersedes the percentage-reserve requirement in earlier
+instructions and receipts; historical observations are retained unchanged.
+The two calls per rolling day, four per rolling week, one active call,
+20-minute call limit, independent-review slot and subscription-only/no-paid-
+fallback boundaries remain. Removing a policy restriction does not implement
+the missing automatic Codex launch and result-return integration.
+
+The same message asked why Home Assistant is checked. The original 29 November
+implementation instruction required Phase 1 Home Assistant/collector checks
+and pausing on relevant service deterioration or monitoring failure. These
+protect other workloads sharing the Mac; they are not mathematical inputs.
+A VBoxManage timeout establishes failed monitoring, not an HA outage or harm
+caused by mathematics. The question has not been treated as an instruction to
+remove that separate check or clear the existing health pause.
+
+## Earlier continuation authority
+
 Authority: Luke's direct continuation instruction in session
 `01a235cf-20e3-7272-9f19-44f117954fd9`. It replaces exactly the restrictions
 that limited the programme to six fixed batches, forbade further assignments,
@@ -70,18 +91,18 @@ model-list and rate-limit protocol. The actual probe advertised only
 observation. The entry-session model is not assumed available through that CLI.
 `model_route.py` probes only those methods,
 never a model turn. Actual probe receipt determines visibility/allowance; a
-configuration does not prove an unattended invocation. No reliable supported
-model-specific maximum subscription debit preserving the20% weekly reserve has
-been established. The unattended lane therefore remains paused, preserving the
-usage hold. A fresh percentage sample, time limit and call counter alone are
-insufficient. There is no separately billed fallback or local-model judgement.
+configuration does not prove an unattended invocation. The percentage reserve
+is now waived as recorded above. The route still implements status discovery
+only: there is no production automatic model launcher or result-return
+integration. There is no separately billed fallback or local-model judgement.
 
 When qualified deterministic work runs out, `reasoning_requests` stores one
 request keyed by the scientific decision/evidence, independent of wake timestamps.
-Unchanged evidence does not create another request. The allocation guard refuses
-unattended reservations until a reviewed supported allocation integration exists.
-The current integration is complete through status discovery, deduplication and
-persistent refusal; unattended model launch is NOT operational.
+Unchanged evidence does not create another request. Unattended reservations
+remain unavailable until a reviewed launch integration exists; this is an
+implementation limitation, not a subscription-percentage requirement.
+Status discovery and deduplicated handoff storage exist; unattended model
+launch is NOT operational.
 
 `control status` emits deterministic running/queued/verified/blocked/paused jobs,
 obligations, compute/model use, source revision, next action and scientific scope.
@@ -125,6 +146,15 @@ LaunchAgent registration. All original snapshots/results/counters/pause reasons
 are preserved. A migration journal distinguishes prepared/registered from actual
 dispatch. Registration alone is not evidence of active research. Failure leaves
 an explicit pause and recovery record. Never restore an older DB to reset budgets.
+
+For this reserve waiver only, `--migrate-unstarted` permits the three queued,
+never-started generated pairs to retain their scientific content while rebinding
+source provenance. It requires the exact predecessor revision and manifest,
+unchanged mathematics/workflow source and campaign scientific syntax, zero
+attempts/retries, and no checkpoint/result for either member of each pair.
+Original specifications and a consistent DB are backed up before mutation.
+Completed evidence and all existing pauses remain unchanged. A partial migration
+stays stopped for inspected recovery; no failed migration auto-retries.
 
 Rollback is an explicit inspected cutover to a retained source/config while keeping
 current ledgers and reservations; generated specs must first be blocked because
