@@ -1,0 +1,279 @@
+{
+  "observed": "2026-12-02 08:53:06 GMT",
+  "revision": "26705f52e33bf0f5883342468c7faf6fc8f0ccee",
+  "runtime": "/Users/lukesmacminim41/Research/runs/a398769",
+  "paused": false,
+  "reason": "batch independently verified; waiting for next dispatch",
+  "queue": "actionable",
+  "published_revision": "26705f52e33bf0f5883342468c7faf6fc8f0ccee",
+  "last_dispatch": "2026-12-02 08:44:48 GMT",
+  "dispatch_schedule": "user LaunchAgent every 900 seconds; actual next launchd time is not exposed",
+  "worker_seconds_charged_in_24h": 460.31312862597406,
+  "limits": {
+    "rss_bytes": 4000000000,
+    "free_bytes": 30000000000,
+    "output_bytes": 2000000000,
+    "worker_seconds_24h": 28800,
+    "chunk_seconds": 1800,
+    "workers": 1,
+    "poll_seconds": 2,
+    "service_poll_seconds": 60,
+    "available_percent_min": 35,
+    "collector_max_age_seconds": 180
+  },
+  "jobs": [
+    {
+      "id": "denominator-table",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "denominator-table-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "overlap-small",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "overlap-small-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "overlap-nine",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "overlap-nine-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "carry-reproduction",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "carry-reproduction-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "carry-frontier",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "carry-frontier-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "mixed-suffix",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "mixed-suffix-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1609",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "increment-1609-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1615",
+      "role": "compute",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1615-verify",
+      "role": "verify",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1621",
+      "role": "compute",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1621-verify",
+      "role": "verify",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1627",
+      "role": "compute",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1627-verify",
+      "role": "verify",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1633",
+      "role": "compute",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1633-verify",
+      "role": "verify",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1639",
+      "role": "compute",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "increment-1639-verify",
+      "role": "verify",
+      "state": "queued",
+      "attempts": 0,
+      "error": null
+    }
+  ],
+  "latest_health": {
+    "peak_rss_bytes": 158220288,
+    "resources": {
+      "available_percent": 57,
+      "free_bytes": 43631312896,
+      "output_bytes": 2573208,
+      "pressure": 1,
+      "research_pids": [
+        77077,
+        78652
+      ],
+      "rss_bytes": 28901376,
+      "time": 1796201478.763917
+    },
+    "services": {
+      "collector_age_seconds": 14.034059047698975,
+      "collector_ok": true,
+      "ha_body_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+      "ha_marker": true,
+      "healthy": true,
+      "time": 1796201478.870388,
+      "vm_running": true
+    }
+  },
+  "campaign": {
+    "template": "coprime-increment-v1",
+    "state": {
+      "signature:75c6ce7a4f94e38bcac27a73ca295256ca812aba78d55974106644aeecadac3a": "1",
+      "signature:b11ed481af73aea08865b6fe5c371d1bd9a7be80db2297f708018320049cef17": "1",
+      "signature:5c3e440833a02d2843b9fd3b872bbf0daee36d02eaa77d50ef56f1bc09de0410": "1",
+      "signature:c823bd2f2ed2ee7ee8779205944507601772a89ba2a18c541348f16856fa7416": "1",
+      "signature:a66fe6ccfa819aa590218ab23cf32150475dd137e4fc092736b0e242689a4162": "1",
+      "signature:0061142f0e8da8712fe664dc66d0eebcc4e4225c8d5b1cf613247576bf049a66": "1",
+      "plateau": "1"
+    },
+    "verified_results": [
+      {
+        "job": "increment-1609",
+        "a": 1609,
+        "actual": true,
+        "coprime": true,
+        "obstruction": "root_outside",
+        "first_failed_depth": 3,
+        "outcome": "excluded"
+      }
+    ],
+    "reasoning": "paused: subscription reserve allocation unavailable; existing usage hold retained",
+    "model_limits": {
+      "rolling_seven_days": 4,
+      "rolling_day": 2,
+      "active": 1,
+      "seconds": 1200,
+      "output_tokens_if_enforceable": 16000,
+      "review_reserve": 1,
+      "weekly_account_reserve_percent": 20
+    },
+    "model_invocations": [
+      {
+        "event": "reconcile-and-design-v1",
+        "role": "implementation",
+        "reserved": 1796199305.795438,
+        "ended": 1796199957.113676,
+        "state": "completed",
+        "model": "gpt-6-astra",
+        "mechanism": "collaboration.spawn_agent"
+      },
+      {
+        "event": "independent-continuation-review-v1",
+        "role": "review",
+        "reserved": 1796200174.969839,
+        "ended": 1796201046.7793531,
+        "state": "completed",
+        "model": "gpt-6-astra",
+        "mechanism": "collaboration.spawn_agent"
+      }
+    ],
+    "requests": [],
+    "proof_obligations": [
+      "O1",
+      "O2"
+    ],
+    "whole_length_endpoint": 1000002000000,
+    "scientific_scope": "finite falsification of H, not the universal carry deadline or full conjecture"
+  },
+  "next_action": "next existing LaunchAgent wake: deterministic assessment, refill, admission, one verified batch"
+}

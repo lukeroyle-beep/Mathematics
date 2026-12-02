@@ -1,0 +1,25 @@
+{
+  "Label": "uk.lukeroyle.a398769.programme",
+  "ProgramArguments": [
+    "/Users/lukesmacminim41/Research/environments/phase1/bin/python",
+    "-B",
+    "/Users/lukesmacminim41/Research/runs/a398769/snapshots/26705f52e33bf0f5883342468c7faf6fc8f0ccee/runner.py",
+    "--runtime",
+    "/Users/lukesmacminim41/Research/runs/a398769",
+    "dispatch"
+  ],
+  "WorkingDirectory": "/Users/lukesmacminim41/Research/runs/a398769",
+  "StartInterval": 900,
+  "RunAtLoad": true,
+  "ThrottleInterval": 900,
+  "EnvironmentVariables": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

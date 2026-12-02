@@ -1,0 +1,7 @@
+{
+  "source": "/private/tmp/research-policy-audit-20261202/REPORT.md",
+  "sha256": "d82f29c8b70154d1b39387358c099aa6ca878c9eedbcd41c5481dc18fa4fd11f",
+  "decision": "Retain exclusive operation and all existing pauses; no staggering, shared admission or overlap; PDAC descendant-cleanup defect requires separate authority",
+  "source_time": "2026-12-02 07:38 GMT",
+  "historical_correction": "Source report predates PR32 merge; fetched main bd164ed supersedes its PR state claim"
+}

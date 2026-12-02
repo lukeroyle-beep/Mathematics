@@ -40,3 +40,12 @@ H is never used for pruning. Any actual depth-five agreement stops the template
 as unresolved, even if gcd(L,s)>1. The approved domain is1609..1801 step6;
 novelty plateau12 and the domain boundary require campaign assessment, not
 an automatic endpoint increase. See CONTINUATION.md for decision outcomes.
+
+### Observed first generated result, 2 December08:51GMT
+
+The first generated member1609 was independently verified: actual coprime
+position, k100,K468,j5=1395,first failed depth3 andv7(F)=2. This is one
+additional individual exclusion with an already known obstruction signature.
+The exact named union is now264 entries31..1609 step6; the frozen six-batch
+base inventory remains263 entries and is linked by the addition manifest.
+No whole-length endpoint or universal obligation changed. See ACTIVATION.md.

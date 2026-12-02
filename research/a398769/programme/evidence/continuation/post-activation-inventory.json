@@ -1,0 +1,26 @@
+{
+  "base_inventory_file": "named-family-inventory.json",
+  "base_sha256": "c42fa6e8a9404493d0644cc46d230036f5bbd96438c5361e37824237516434d6",
+  "added_exponents": [
+    1609
+  ],
+  "added_certificate_file": "first-new-batch/results/increment-1609.json",
+  "added_certificate_sha256": "4374266d81472a42fecce56501432ba6022d5d91b234a0ad3235e189876b147e",
+  "added_verifier_file": "first-new-batch/results/increment-1609-verify.json",
+  "named_member_count": 264,
+  "exact_progression": {
+    "first": 31,
+    "last": 1609,
+    "step": 6
+  },
+  "class_misses": 85,
+  "actual_positions": 179,
+  "valuation_histogram": {
+    "1": 155,
+    "2": 20,
+    "3": 3,
+    "4": 1
+  },
+  "whole_length_endpoint_inclusive": 1000002000000,
+  "claim": "finite named-member union; universal targets remain open"
+}
