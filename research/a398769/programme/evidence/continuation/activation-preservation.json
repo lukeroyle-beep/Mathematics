@@ -1,0 +1,70 @@
+{
+  "observed_at": 1796201157.463219,
+  "source_revision": "26705f52e33bf0f5883342468c7faf6fc8f0ccee",
+  "predecessor_revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+  "all_original_jobs_unchanged": true,
+  "all_original_attempts_unchanged": true,
+  "all_original_results_unchanged": true,
+  "environment_unchanged": true,
+  "limits_unchanged": true,
+  "service_fingerprints_unchanged": true,
+  "snapshot_hashes_match": true,
+  "old_snapshot_preserved": true,
+  "pause_before": {
+    "active_job": "",
+    "heartbeat": "0",
+    "last_dispatch": "1796200572.562131",
+    "lease": "expired",
+    "paused": "0",
+    "pilot_used": "1",
+    "published_revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+    "reason": "approved finite queue exhausted; awaiting reasoning",
+    "stop": "0"
+  },
+  "observed_new_compute_jobs": [
+    {
+      "id": "increment-1609",
+      "state": "running",
+      "attempts": 1
+    },
+    {
+      "id": "increment-1615",
+      "state": "queued",
+      "attempts": 0
+    },
+    {
+      "id": "increment-1621",
+      "state": "queued",
+      "attempts": 0
+    },
+    {
+      "id": "increment-1627",
+      "state": "queued",
+      "attempts": 0
+    },
+    {
+      "id": "increment-1633",
+      "state": "queued",
+      "attempts": 0
+    },
+    {
+      "id": "increment-1639",
+      "state": "queued",
+      "attempts": 0
+    }
+  ],
+  "model_invocations": [
+    {
+      "event": "reconcile-and-design-v1",
+      "role": "implementation",
+      "model": "gpt-6-astra",
+      "state": "completed"
+    },
+    {
+      "event": "independent-continuation-review-v1",
+      "role": "review",
+      "model": "gpt-6-astra",
+      "state": "completed"
+    }
+  ]
+}

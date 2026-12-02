@@ -32,6 +32,11 @@ def execute(root, job_id, mode):
     require(row is not None, "unregistered job")
     spec = validate(read(root / "specs" / (row["spec_id"] + ".json")))
     require(digest(spec) == row["spec_hash"], "specification drift")
+    if spec.get("template"):
+        require(spec["provenance"] == {"revision": config["revision"],
+                "source_manifest": digest(config["source_hashes"]),
+                "environment": digest(config["environment"]), "template": spec["template"]},
+                "generated specification source/environment drift")
     provenance = {"revision": config["revision"], "source_manifest": digest(config["source_hashes"]),
                   "environment": digest(config["environment"]), "specification": digest(spec)}
     checkpoint = root / "checkpoints" / (job_id + ".json")

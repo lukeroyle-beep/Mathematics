@@ -1,0 +1,86 @@
+{
+  "accepted": true,
+  "base_revision": "bd164ed8afd487a0af5a0a9a1a9bc8bc19f36234",
+  "completed_at": 1796200987.152622,
+  "evidence_sha256": {
+    "continuation-optimized-tests-10.json": "f1fba773e244b9efb0034fdcdd3dc853ba8c46441574c5f0c5a4e905c8bd80a1",
+    "continuation-tests-9.json": "b4d58a68b7677309845427faf01d3bb31d34a57ca6468ce7e9c6a14338d5beee",
+    "maintenance-10.log": "89d19b4e9721ddc4931b6cbfca3ef46cfab5fcb8da8a4fe9307d0c289d7296aa",
+    "maintenance-9.log": "4fce74d2853bc683542d885a7b9e9f474e979b37c0e4cc118723c5f2f5093bb5",
+    "named-family-inventory.json": "c42fa6e8a9404493d0644cc46d230036f5bbd96438c5361e37824237516434d6",
+    "retained-independent-replay.json": "b4abd6b5f908a1134e44ce39f6f5b0ce7d1d9b1d722e040d3e9350ba4bace318",
+    "six-batch-reconciliation.json": "bb929e974cf2bb3459660da3f9a5142171f6c229e38ec3a2c498ee45f3ec5068",
+    "threshold-comparisons.json": "123dddbed0d6a1d35fc7ec2d256fa49468448264073bd9b919f1beab8534c82f"
+  },
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "e4a003750f46ea456890f6e0a263333a3a564f38ea4a45b8674132c6ce916223",
+    "campaign.py": "ccbc620c536dcd692d2083794b554ef99483ead42413a317b667e17bc191b11e",
+    "common.py": "d8d5a850e0d1a4c32eda2ef5641039c90eccbdd1214ee9308842065d83feb905",
+    "exclusive.py": "ff45d5db59f474b42f6a3e7cb6dcc497c9f2bf65a6db3a59711eade1cff7ffd8",
+    "experiments.py": "18a749ad31e0d9e75d36621745b259781e5fb9d2ff876aad92fd0aaea6ca238b",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "maintenance.py": "02cefb60b418e35f1efa4410717ee7cbcf6b0bfedfac03f402520fa7c062f06f",
+    "model_route.py": "101702d9ea622994b4b31888552f1be53e7f8e84588b203c4a0540fb4d4a995b",
+    "monitor.py": "588e8a427e1ab9d2aee35f480a79d5eb4986349ce8013f088dd70339affcbbb5",
+    "runner.py": "a720a86e9c11e90b7683ebb07642d3bf4f3a38e27ed297c71c95b3db22c13bc8",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "test_campaign.py": "0406e22eec4828874c417f3ebd9240bce49eff60bb67a5e1e76b6d6125992512",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "verifiers.py": "ba792ab29131e239d289f51f85c0bdc36e886a7b42b6febfe0d3926e78fbebd8",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "independent": true,
+  "invocation_event": "independent-continuation-review-v1",
+  "limitations": [
+    "sampled resource thresholds are not hard OS guarantees",
+    "fixture refill/recovery tests are not production history",
+    "no historical large search or Lean rerun",
+    "no PDAC source or runtime state changes authorised by this review",
+    "any executable change invalidates this manifest binding"
+  ],
+  "mechanism": "collaboration.spawn_agent; inherited model; no CLI model invocation",
+  "model": "gpt-6-astra",
+  "optimized_tests_passed": true,
+  "proof_document_sha256": "35b82c396fdb094aa064c2f6925d3de768938169ca8919ac4f85d7c77fe41ba9",
+  "reasoning_lane": "paused; no verified subscription-reserve allocation, no unattended model call accepted",
+  "remaining_operational_gates": [
+    "exact source publication",
+    "snapshot cutover with existing pauses preserved",
+    "observed valid live dispatch and independent verification"
+  ],
+  "repaired_findings": [
+    "queued source provenance cutover refusal",
+    "peer lock inheritance across parent exit",
+    "persistent stale process-group ownership",
+    "compact evidence-backed reasoning request",
+    "commissioning overhead charge",
+    "status-probe group cleanup",
+    "coprime hypothesis wording",
+    "verified scientific status with integrity checks"
+  ],
+  "review_document_sha256": "dfc774a0ba0f3aedeb6d20a39f823727b6711bfd95e0a85e75cac0d8631a2abe",
+  "reviewer": "/root/independent_review",
+  "schema": 1,
+  "scientific_boundary": {
+    "all_member_power_three": "open",
+    "full_conjecture": "open",
+    "new_lean_statement": false,
+    "universal_carry_deadline": "open",
+    "unrestricted_two_five": "open",
+    "whole_length_endpoint_inclusive": 1000002000000
+  },
+  "test_counts": {
+    "optimized_continuation": 19,
+    "ordinary": 44
+  },
+  "test_execution": "root monitored maintenance harness; separate reviewer inspected code and retained receipts, no duplicate execution",
+  "tests_passed": true,
+  "threshold_review": {
+    "finite_remainder_count": 255,
+    "previous_sufficient_start": 1585,
+    "scope": "unchanged conditional q^61<=L^20 denominator corollary; historical1585 proof and receipts retained",
+    "status": "independently_reviewed_ordinary_proof",
+    "sufficient_start": 1561
+  }
+}

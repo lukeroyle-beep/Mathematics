@@ -1,0 +1,92 @@
+{
+  "attempt": {
+    "id": 8,
+    "job": "increment-1609",
+    "started": 1796201089.0075462,
+    "ended": 1796201478.875318,
+    "charged_seconds": 389.87069900054485,
+    "outcome": "closed",
+    "process_group": 77092
+  },
+  "coordination": [
+    {
+      "id": 1,
+      "started": 1796199836.953727,
+      "ended": 1796199845.2570891,
+      "charged_seconds": 8.303438624367118,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 2,
+      "started": 1796199956.111265,
+      "ended": 1796199966.423305,
+      "charged_seconds": 10.312134500592947,
+      "outcome": "maintenance:model-probe:0"
+    },
+    {
+      "id": 3,
+      "started": 1796200130.566853,
+      "ended": 1796200131.674989,
+      "charged_seconds": 1.1081527089700103,
+      "outcome": "maintenance:optimized-tests:0"
+    },
+    {
+      "id": 4,
+      "started": 1796200225.095328,
+      "ended": 1796200233.383641,
+      "charged_seconds": 8.288390125147998,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 5,
+      "started": 1796200308.092552,
+      "ended": 1796200317.383519,
+      "charged_seconds": 9.291052999906242,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 6,
+      "started": 1796200402.948645,
+      "ended": 1796200412.298143,
+      "charged_seconds": 9.349584416486323,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 7,
+      "started": 1796200532.083036,
+      "ended": 1796200541.43932,
+      "charged_seconds": 9.39214766677469,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 8,
+      "started": 1796200583.1727202,
+      "ended": 1796200585.347091,
+      "charged_seconds": 2.2080782083794475,
+      "outcome": "maintenance:optimized-tests:0"
+    },
+    {
+      "id": 9,
+      "started": 1796200785.340787,
+      "ended": 1796200794.691446,
+      "charged_seconds": 9.38441454153508,
+      "outcome": "maintenance:tests:0"
+    },
+    {
+      "id": 10,
+      "started": 1796200835.854711,
+      "ended": 1796200838.028434,
+      "charged_seconds": 2.208843084052205,
+      "outcome": "maintenance:optimized-tests:0"
+    },
+    {
+      "id": 11,
+      "started": 1796201088.7869198,
+      "ended": 1796201478.875746,
+      "charged_seconds": 0.5961927492171526,
+      "outcome": "closed"
+    }
+  ],
+  "rolling_charge_seconds": 460.31312862597406,
+  "observed": "2026-12-02 08:53:06 GMT"
+}

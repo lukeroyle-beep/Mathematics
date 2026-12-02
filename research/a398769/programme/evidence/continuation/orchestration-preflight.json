@@ -1,0 +1,159 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "explicit",
+    "mode": "execute",
+    "reason": "requested_mode"
+  },
+  "dependency_status": {
+    "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "Six-batch evidence reconciled without changing original startup evidence",
+      "Exact named inventory and1603 exclusion verified;1585 retained unless independently reviewed",
+      "Persistent refill/dedup/model guard tested normally and -O",
+      "Exclusive ownership, household limits, pauses and counters preserved",
+      "Independent review bound to exact executable hashes",
+      "Published dedicated branch and one unmerged draft PR",
+      "Observe actual dispatch or report specific gate blocker"
+    ],
+    "affected_systems": [
+      "A398769 programme source",
+      "Existing mathematics runtime and single LaunchAgent"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": "higher-authority-source-unavailable",
+      "fallback_used": true,
+      "selected": {
+        "authority": "conversation_context",
+        "available": true,
+        "source": "Luke direct continuation mandate2December2026",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "explicit",
+    "constraints": [
+      "No PDAC changes or overlap",
+      "No merge/force-push/main changes",
+      "No paid services",
+      "one worker;8h/24h;30m/chunk;4GB RSS;30GB free;2GB output",
+      "4model/7d;2/24h;1active;20min;one review reserved;20percent subscription reserve"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "Immutable runtime snapshot",
+      "Consolidated draft PR",
+      "Reproduction evidence",
+      "Status and precise capability blockers"
+    ],
+    "non_goals": [
+      "Full conjecture resolution by finite testing",
+      "PDAC descendant repair",
+      "Re-run historical expensive searches"
+    ],
+    "objective": "Implement, review, publish and operate the bounded continuing A398769 research campaign under the 2 December standing mandate",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": null,
+      "architecture_files": [],
+      "branch": "research/a398769-continuing-campaign",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "bd164ed (HEAD -> research/a398769-continuing-campaign, origin/main, origin/HEAD) Merge pull request #32 from lukeroyle-beep/research/a398769-bounded-programme",
+        "7dc3b5c (origin/research/a398769-bounded-programme, research/a398769-bounded-programme) Record accepted LaunchAgent startup and research handover",
+        "3ae2d30 Record monitored pilot and independent verification evidence",
+        "2f9bb49 Implement bounded A398769 research queues and independent verification",
+        "613f34c Merge pull request #31 from lukeroyle-beep/research/a398769-power-three-carry"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Mathematics.git (fetch)",
+        "origin\thttps://github.com/lukeroyle-beep/Mathematics.git (push)"
+      ],
+      "requested": "/Users/lukesmacminim41/Documents/ChatGPT/Mathematics/a398769-campaign",
+      "resolution_source": "explicit",
+      "root": "/Users/lukesmacminim41/Documents/ChatGPT/Mathematics/a398769-campaign",
+      "status": "resolved",
+      "status_lines": [
+        " M research/a398769/programme/FAILED_APPROACHES.md",
+        " M research/a398769/programme/LEDGER.md",
+        " M research/a398769/programme/PLAN.md",
+        " M research/a398769/programme/README.md",
+        " M research/a398769/programme/common.py",
+        " M research/a398769/programme/experiments.py",
+        " M research/a398769/programme/runner.py",
+        " M research/a398769/programme/verifiers.py",
+        " M research/a398769/programme/worker.py",
+        "?? research/a398769/programme/CONTINUATION.md",
+        "?? research/a398769/programme/HANDOVER.md",
+        "?? research/a398769/programme/THRESHOLD_AUDIT.md",
+        "?? research/a398769/programme/activate.py",
+        "?? research/a398769/programme/campaign.py",
+        "?? research/a398769/programme/evidence/continuation/",
+        "?? research/a398769/programme/exclusive.py",
+        "?? research/a398769/programme/maintenance.py",
+        "?? research/a398769/programme/model_route.py",
+        "?? research/a398769/programme/test_campaign.py"
+      ],
+      "test_paths": []
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "A398769 Mathematics",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [
+      "Retain old snapshots and config/launcher journal",
+      "Never reset budget DB",
+      "Block new template jobs before reverting to old code"
+    ],
+    "task_mode": "execute",
+    "test_plan": [
+      "Inherited programme tests plus targeted continuation tests",
+      "Independent distinct arithmetic and controls",
+      "Normal and optimized Python",
+      "Live dispatch and status readback"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

@@ -1,0 +1,723 @@
+{
+  "acceptance_audit": {
+    "acceptance_summary": "7 of 7 mandatory requirements passed; 0 failed or were partial and 0 remain blocked or unverified. Completion is allowed.",
+    "all_findings": [],
+    "audit_id": "AUDIT-70FB2C6BA979342E",
+    "audit_kind": "INDEPENDENT_AUDIT",
+    "audit_scope": {
+      "excluded": [
+        "Production activation and real worker recovery",
+        "Actual native scheduled turn and result-return observation",
+        "Private Site save/deploy and audience readback",
+        "New mathematical claims or theorem completion"
+      ],
+      "included": [
+        "Frozen runtime executable source, focused offline regression, migration policy and Site producer contract"
+      ]
+    },
+    "audit_target": {
+      "description": "Independent pre-activation acceptance of autonomous runtime code and operational instructions",
+      "self_audit": false,
+      "target_id": "a398769-autonomous-runtime-code-20261202",
+      "type": "source-change"
+    },
+    "blockers": [],
+    "cleanup_state": {
+      "evidence_ids": [],
+      "required": false,
+      "status": "NOT APPLICABLE",
+      "summary": "Read-only production review; isolated tests only."
+    },
+    "completion_allowed": true,
+    "confidence": "HIGH",
+    "delivery_state": {
+      "evidence_ids": [],
+      "required": false,
+      "status": "NOT APPLICABLE",
+      "summary": "Branch publication follows source acceptance."
+    },
+    "deployment_state": {
+      "evidence_ids": [],
+      "required": false,
+      "status": "NOT APPLICABLE",
+      "summary": "Native Site deployment is separately verified by root."
+    },
+    "dimension_assessment": {
+      "acceptance_criteria": "PASS",
+      "cleanup_state": "NOT APPLICABLE",
+      "delivery_state": "NOT APPLICABLE",
+      "deployment_state": "NOT APPLICABLE",
+      "documentation_state": "PASS",
+      "evidence_sufficiency": "PASS",
+      "functional_verification": "PASS",
+      "operational_state": "NOT APPLICABLE",
+      "regression_verification": "PASS",
+      "residual_work": "PASS",
+      "scope_completion": "PASS"
+    },
+    "documentation_state": {
+      "evidence_ids": [
+        "E-docs"
+      ],
+      "required": true,
+      "status": "COMPLETE",
+      "summary": "Frozen mandate and Site guide reviewed."
+    },
+    "evidence_gaps": [],
+    "evidence_summary": {
+      "directly_observed": 7,
+      "fresh": 7,
+      "inferred": 0,
+      "reported": 0,
+      "stale": 0,
+      "total": 7,
+      "unbound": 0
+    },
+    "execution_envelope": {
+      "architecture_version": "1.0.0",
+      "authority": "conversation_context",
+      "dependency_status": {
+        "skill_runtime": "available"
+      },
+      "engine": "acceptance-auditor-deterministic-v1",
+      "execution_surface": "local read-only source review and isolated Python tests",
+      "fallback_reason": null,
+      "fallback_used": false,
+      "observation_kind": "actual",
+      "platform": "macOS",
+      "runtime_version": "1.5.0",
+      "schema_version": "1.0.0",
+      "skill": "acceptance-completion-auditor",
+      "skill_version": "1.0.0",
+      "source": "structured-audit-invocation",
+      "validation_result": "accepted",
+      "warnings": [],
+      "write_back_allowed": false,
+      "write_back_performed": false
+    },
+    "final_state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+    "implementation_sha256": "db0f6c82cb2e8c3fc19d035632c58c58d10ea3f28f09e236186c576dfdbc0bb0",
+    "major_findings": [],
+    "mandatory_requirements_failed": 0,
+    "mandatory_requirements_passed": 7,
+    "mandatory_requirements_total": 7,
+    "mandatory_requirements_unverified": 0,
+    "minor_findings": [],
+    "observations": [],
+    "operational_state": {
+      "evidence_ids": [],
+      "required": false,
+      "status": "NOT APPLICABLE",
+      "summary": "This receipt accepts source readiness only; live activation and natural recurrence are outside scope."
+    },
+    "orphan_implementation": [],
+    "re_audit": {
+      "current_final_state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+      "current_verdict": "ACCEPTED",
+      "new_findings": [],
+      "new_requirements": [
+        "R-contract",
+        "R-custody",
+        "R-docs",
+        "R-health",
+        "R-migration",
+        "R-policy",
+        "R-publication"
+      ],
+      "previous_final_state_identifier": null,
+      "previous_verdict": null,
+      "remaining_findings": [],
+      "removed_requirements": [],
+      "resolved_findings": []
+    },
+    "recommended_action": "No further action required.",
+    "requirement_traceability_matrix": [
+      {
+        "category": "functional",
+        "evidence": [
+          {
+            "evidence_id": "E-policy",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "supports_requirement_ids": [
+              "R-policy"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-policy"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "campaign.py,model_route.py,supervisor.py",
+            "implementation_id": "I-policy",
+            "requirement_ids": [
+              "R-policy"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-policy"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Twice-daily native supervision replaces the former four-per-week cap, preserves the zero reserve waiver and subscription-only route.",
+        "requirement_id": "R-policy",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-policy"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-policy"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "verification_id": "V-policy"
+          }
+        ],
+        "verification_refs": [
+          "V-policy"
+        ]
+      },
+      {
+        "category": "functional",
+        "evidence": [
+          {
+            "evidence_id": "E-health",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "supports_requirement_ids": [
+              "R-health"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-health"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "runner.py,monitor.py,test_autonomous_health.py",
+            "implementation_id": "I-health",
+            "requirement_ids": [
+              "R-health"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-health"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Recoverable health deferrals require fresh observations and never release operator, integrity, failed-certificate or unproved-cleanup holds; checkpoints and charged attempts survive.",
+        "requirement_id": "R-health",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-health"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-health"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "verification_id": "V-health"
+          }
+        ],
+        "verification_refs": [
+          "V-health"
+        ]
+      },
+      {
+        "category": "regression",
+        "evidence": [
+          {
+            "evidence_id": "E-migration",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Read-only actual retained f3bb predecessor manifest and scientific-policy AST validation passed.",
+            "supports_requirement_ids": [
+              "R-migration"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-migration"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "activate.py,test_policy_activation.py",
+            "implementation_id": "I-migration",
+            "requirement_ids": [
+              "R-migration"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-migration"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Only the exact retained predecessor and never-started generated pairs may be rebound; arithmetic and completed evidence remain unchanged, with backup and failure journal.",
+        "requirement_id": "R-migration",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-migration"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-migration"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Read-only actual retained f3bb predecessor manifest and scientific-policy AST validation passed.",
+            "verification_id": "V-migration"
+          }
+        ],
+        "verification_refs": [
+          "V-migration"
+        ]
+      },
+      {
+        "category": "functional",
+        "evidence": [
+          {
+            "evidence_id": "E-custody",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "supports_requirement_ids": [
+              "R-custody"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-custody"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "supervisor.py,test_supervisor.py",
+            "implementation_id": "I-custody",
+            "requirement_ids": [
+              "R-custody"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-custody"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "One native controller and one review remain recorded; elapsed time alone cannot transfer ownership; finish retains publication ownership until explicit reconciliation.",
+        "requirement_id": "R-custody",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-custody"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-custody"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "verification_id": "V-custody"
+          }
+        ],
+        "verification_refs": [
+          "V-custody"
+        ]
+      },
+      {
+        "category": "functional",
+        "evidence": [
+          {
+            "evidence_id": "E-publication",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "supports_requirement_ids": [
+              "R-publication"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-publication"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "supervisor.py,test_supervisor.py",
+            "implementation_id": "I-publication",
+            "requirement_ids": [
+              "R-publication"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-publication"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Publication identifies exact Site, data revision and content digest, retains pending and failed outcomes, and does not refresh research observation time.",
+        "requirement_id": "R-publication",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-publication"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-publication"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+            "verification_id": "V-publication"
+          }
+        ],
+        "verification_refs": [
+          "V-publication"
+        ]
+      },
+      {
+        "category": "functional",
+        "evidence": [
+          {
+            "evidence_id": "E-contract",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Thirteen independent cross-module boundary cases passed; Site sanitizer patch independently checked in 12 normal and 12 optimized tests plus 17 subtests each.",
+            "supports_requirement_ids": [
+              "R-contract"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-contract"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "supervisor.py and Site importer integration",
+            "implementation_id": "I-contract",
+            "requirement_ids": [
+              "R-contract"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-contract"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Producer findings satisfy the sanitized Site contract; model findings cannot self-promote finite verification or theorem milestones.",
+        "requirement_id": "R-contract",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-contract"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-contract"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Thirteen independent cross-module boundary cases passed; Site sanitizer patch independently checked in 12 normal and 12 optimized tests plus 17 subtests each.",
+            "verification_id": "V-contract"
+          }
+        ],
+        "verification_refs": [
+          "V-contract"
+        ]
+      },
+      {
+        "category": "documentation",
+        "evidence": [
+          {
+            "evidence_id": "E-docs",
+            "freshness": "fresh",
+            "kind": "source-and-verification",
+            "observed_at": "2026-12-02T12:11:36.761630Z",
+            "provenance": "directly_observed",
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "summary": "Direct review of frozen mandate and current Site instructions; publication ownership lifecycle agrees with implementation.",
+            "supports_requirement_ids": [
+              "R-docs"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "E-docs"
+        ],
+        "implementation": [
+          {
+            "artifact_identifiers": [
+              "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832"
+            ],
+            "description": "AUTONOMOUS.md and AUTOMATIC_UPDATES.md",
+            "implementation_id": "I-docs",
+            "requirement_ids": [
+              "R-docs"
+            ],
+            "state": "complete"
+          }
+        ],
+        "implementation_refs": [
+          "I-docs"
+        ],
+        "inferred_requirement": false,
+        "mandatory": true,
+        "notes": "",
+        "requirement": "Standing mandate and Site instructions agree on 08:00/20:00 London supervision, retained 900-second numerical dispatch, publication ownership and scientific limits.",
+        "requirement_id": "R-docs",
+        "source_ids": [
+          "standing-authority"
+        ],
+        "status": "PASS",
+        "verification": [
+          {
+            "evidence_ids": [
+              "E-docs"
+            ],
+            "method": "source review, isolated tests and contract probes",
+            "observation_kind": "actual",
+            "performed_at": "2026-12-02T12:11:36.761630Z",
+            "requirement_ids": [
+              "R-docs"
+            ],
+            "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+            "status": "PASS",
+            "summary": "Direct review of frozen mandate and current Site instructions; publication ownership lifecycle agrees with implementation.",
+            "verification_id": "V-docs"
+          }
+        ],
+        "verification_refs": [
+          "V-docs"
+        ]
+      }
+    ],
+    "requirements_source": [
+      {
+        "authority": "conversation_context",
+        "description": "Latest root-relayed user authority: full unattended research and owner-private Site updates twice daily at 08:00 and 20:00 Europe/London, reserve waived, mathematical integrity and existing worker bounds retained. AUTONOMOUS.md records exact scope.",
+        "observed_at": "2026-12-02T12:11:36.761630Z",
+        "precedence": 1,
+        "source_id": "standing-authority",
+        "source_type": "user instructions and mandate"
+      }
+    ],
+    "residual_work": [],
+    "schema_version": "1.0.0",
+    "tests_performed": [
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+        "verification_id": "V-policy"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+        "verification_id": "V-health"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Read-only actual retained f3bb predecessor manifest and scientific-policy AST validation passed.",
+        "verification_id": "V-migration"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+        "verification_id": "V-custody"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest.",
+        "verification_id": "V-publication"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct source review and independent focused normal/optimized tests on frozen executable manifest. Thirteen independent cross-module boundary cases passed; Site sanitizer patch independently checked in 12 normal and 12 optimized tests plus 17 subtests each.",
+        "verification_id": "V-contract"
+      },
+      {
+        "method": "source review, isolated tests and contract probes",
+        "observation_kind": "actual",
+        "state_identifier": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+        "status": "PASS",
+        "summary": "Direct review of frozen mandate and current Site instructions; publication ownership lifecycle agrees with implementation.",
+        "verification_id": "V-docs"
+      }
+    ],
+    "unsupported_completion_claims": [],
+    "verdict": "ACCEPTED"
+  },
+  "accepted": true,
+  "documentation_sha256": {
+    "AUTONOMOUS.md": "f6a73e6722836d36d8996c2855d4ec6acfaa8cc5ee7463516c3d027a20a56b37"
+  },
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "7c2ac16e1d9f5af815bb8e6626bf2c30a89f5d057c1244bd31aa867d1f9ed29c",
+    "campaign.py": "ff7575990970eb4ac952d789b46c9a1b71123d4a2bdc2daf4ab5f73da65b732b",
+    "common.py": "d8d5a850e0d1a4c32eda2ef5641039c90eccbdd1214ee9308842065d83feb905",
+    "exclusive.py": "ff45d5db59f474b42f6a3e7cb6dcc497c9f2bf65a6db3a59711eade1cff7ffd8",
+    "experiments.py": "18a749ad31e0d9e75d36621745b259781e5fb9d2ff876aad92fd0aaea6ca238b",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "maintenance.py": "02cefb60b418e35f1efa4410717ee7cbcf6b0bfedfac03f402520fa7c062f06f",
+    "model_route.py": "8fabcfed79c5c96a528663ab828eed4c58f9a3d4f28a8a7f2765dcf5b4eff0da",
+    "monitor.py": "b70128801d248cbf9e34cf84b3dd27af691d6b44472a401a66ebc38ecafda9bb",
+    "runner.py": "6ab17754af161fb9d05380d4405424fea6a5aa0df01736fafd64b269842b48c7",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "supervisor.py": "0f98a69b6323f00557ab1885f2a853deaf3cc67ec81681e96a42174a3258ed31",
+    "test_autonomous_health.py": "128f65bcf7833e955b41e2e7805235bc74284af481b24608a275135468697638",
+    "test_campaign.py": "9aa295818359a84a59344707072832f3ead28bc70206f7f844e7a49b21f900af",
+    "test_policy_activation.py": "4e950b9e0f6053ebaabff35dd912957c17a0711550af5861f29f08096950eda6",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "test_supervisor.py": "425859d4321bf47a14300835dcbb9f55648dbcf98b6d2a27b636d27f554e3e94",
+    "verifiers.py": "ba792ab29131e239d289f51f85c0bdc36e886a7b42b6febfe0d3926e78fbebd8",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "executable_manifest_sha256": "64a36ebbba1c6867fc578fd8535ff5158319f7a68914616a76d0eadb2cb66832",
+  "independent": true,
+  "observations": [
+    "Native parent hard runtime termination is not enforced or claimed.",
+    "The receipt does not prove a natural scheduled cycle, production worker health, Site deployment or mathematical progress."
+  ],
+  "observed_at": "2026-12-02T12:11:36.761630Z",
+  "optimized_tests_passed": true,
+  "resolved_findings": [
+    "Publication identity now binds both data revision and content SHA-256, including legacy uniqueness compatibility",
+    "Producer/importer finding limits, pinned evidence and private-text guards agree",
+    "Expired controller leases require originating native ended-turn evidence; elapsed time is insufficient",
+    "Separate publication claim acquired atomically at finish prevents controller overlap through import/save/deploy",
+    "Narrow Site path sanitizer patch rejects colon-prefixed and general filesystem paths; independent acceptance limited to that patch"
+  ],
+  "review_scope": "Independent runtime source readiness; no runtime files authored in this implementation turn. Deployment, live worker recovery and natural native recurrence require separate evidence.",
+  "reviewer": "root-policy-review",
+  "site_integration_sha256": {
+    "import-snapshot.py": "b62617245c45c9fea336e1c7a9ea049c34d2903c942c3767054e418bfb3453a5"
+  },
+  "tests": {
+    "independently_executed": [
+      "96 focused tests in test_autonomous_health.py, test_policy_activation.py and test_supervisor.py: normal PASS (1.61 seconds)",
+      "Same 96 tests with -O: PASS (1.64 seconds); checks use require(), not disabled bare asserts",
+      "13 cross-module producer/importer boundary cases: PASS",
+      "validate_policy_source against installed f3bb snapshot: PASS",
+      "git diff --check: PASS"
+    ],
+    "reported_by_root": [
+      "Integrated full 140 tests normal: PASS (9.65 seconds); root owns final optimized full-suite evidence"
+    ]
+  },
+  "tests_passed": true
+}

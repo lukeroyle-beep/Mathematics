@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-02-controller-research-decision",
+  "title": "Continue the bounded increment test; keep the universal deadline open",
+  "status": "reviewed",
+  "summary": "Retained independently verified computations do not close the universal lift deadline. Continue the existing coprime-increment experiment within its reviewed exponent domain 1609 to 1801 in steps of 6. Stop and reassess on actual depth-five agreement, twelve verified batches without a new obstruction signature, or the domain boundary. Do not extend the range or depth by default. At that stop, compare a new same-position argument for the actual ternary increment against the failed fixed-depth and denominator-bound approaches, and require independent review before a replacement method runs. This is a reviewed research decision, not a new proof or whole-length exclusion.",
+  "source_revision": "51180ccc02392af3ea6bce010d17e7cd631fb4bd",
+  "evidence": [
+    {
+      "label": "Scientific obligations and unchanged open domains",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/51180ccc02392af3ea6bce010d17e7cd631fb4bd/research/a398769/programme/LEDGER.md"
+    },
+    {
+      "label": "Reviewed increment template and stopping criteria",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/51180ccc02392af3ea6bce010d17e7cd631fb4bd/research/a398769/programme/CONTINUATION.md"
+    },
+    {
+      "label": "Failed approaches and first missing implications",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/51180ccc02392af3ea6bce010d17e7cd631fb4bd/research/a398769/programme/FAILED_APPROACHES.md"
+    }
+  ]
+}

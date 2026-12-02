@@ -1,0 +1,2669 @@
+{
+  "actual_positions": 178,
+  "class_misses": 85,
+  "count": 263,
+  "exact_exponents": [
+    31,
+    37,
+    43,
+    49,
+    55,
+    61,
+    67,
+    73,
+    79,
+    85,
+    91,
+    97,
+    103,
+    109,
+    115,
+    121,
+    127,
+    133,
+    139,
+    145,
+    151,
+    157,
+    163,
+    169,
+    175,
+    181,
+    187,
+    193,
+    199,
+    205,
+    211,
+    217,
+    223,
+    229,
+    235,
+    241,
+    247,
+    253,
+    259,
+    265,
+    271,
+    277,
+    283,
+    289,
+    295,
+    301,
+    307,
+    313,
+    319,
+    325,
+    331,
+    337,
+    343,
+    349,
+    355,
+    361,
+    367,
+    373,
+    379,
+    385,
+    391,
+    397,
+    403,
+    409,
+    415,
+    421,
+    427,
+    433,
+    439,
+    445,
+    451,
+    457,
+    463,
+    469,
+    475,
+    481,
+    487,
+    493,
+    499,
+    505,
+    511,
+    517,
+    523,
+    529,
+    535,
+    541,
+    547,
+    553,
+    559,
+    565,
+    571,
+    577,
+    583,
+    589,
+    595,
+    601,
+    607,
+    613,
+    619,
+    625,
+    631,
+    637,
+    643,
+    649,
+    655,
+    661,
+    667,
+    673,
+    679,
+    685,
+    691,
+    697,
+    703,
+    709,
+    715,
+    721,
+    727,
+    733,
+    739,
+    745,
+    751,
+    757,
+    763,
+    769,
+    775,
+    781,
+    787,
+    793,
+    799,
+    805,
+    811,
+    817,
+    823,
+    829,
+    835,
+    841,
+    847,
+    853,
+    859,
+    865,
+    871,
+    877,
+    883,
+    889,
+    895,
+    901,
+    907,
+    913,
+    919,
+    925,
+    931,
+    937,
+    943,
+    949,
+    955,
+    961,
+    967,
+    973,
+    979,
+    985,
+    991,
+    997,
+    1003,
+    1009,
+    1015,
+    1021,
+    1027,
+    1033,
+    1039,
+    1045,
+    1051,
+    1057,
+    1063,
+    1069,
+    1075,
+    1081,
+    1087,
+    1093,
+    1099,
+    1105,
+    1111,
+    1117,
+    1123,
+    1129,
+    1135,
+    1141,
+    1147,
+    1153,
+    1159,
+    1165,
+    1171,
+    1177,
+    1183,
+    1189,
+    1195,
+    1201,
+    1207,
+    1213,
+    1219,
+    1225,
+    1231,
+    1237,
+    1243,
+    1249,
+    1255,
+    1261,
+    1267,
+    1273,
+    1279,
+    1285,
+    1291,
+    1297,
+    1303,
+    1309,
+    1315,
+    1321,
+    1327,
+    1333,
+    1339,
+    1345,
+    1351,
+    1357,
+    1363,
+    1369,
+    1375,
+    1381,
+    1387,
+    1393,
+    1399,
+    1405,
+    1411,
+    1417,
+    1423,
+    1429,
+    1435,
+    1441,
+    1447,
+    1453,
+    1459,
+    1465,
+    1471,
+    1477,
+    1483,
+    1489,
+    1495,
+    1501,
+    1507,
+    1513,
+    1519,
+    1525,
+    1531,
+    1537,
+    1543,
+    1549,
+    1555,
+    1561,
+    1567,
+    1573,
+    1579,
+    1585,
+    1591,
+    1597,
+    1603
+  ],
+  "family": "a=31+6u, u>=0",
+  "members": [
+    {
+      "a": 31,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 37,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 43,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 49,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 55,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 61,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 67,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 73,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 79,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 85,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 91,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 97,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 3
+    },
+    {
+      "a": 103,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 109,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 115,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 121,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 127,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 133,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 139,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 145,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 151,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 157,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 163,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 169,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 175,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 181,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 187,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 193,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 199,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 205,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 211,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 217,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 223,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 229,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 235,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 241,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 247,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 253,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 259,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 265,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 271,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 277,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 283,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 289,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 295,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 301,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 307,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 313,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 319,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 325,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 331,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 337,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 343,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 349,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 355,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 361,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 367,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 373,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 379,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 385,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 391,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 397,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 403,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 409,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 415,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 421,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 427,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 433,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 439,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 445,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 451,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 457,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 463,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 469,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 475,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 481,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 487,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 493,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 499,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 505,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 511,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 517,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 523,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 529,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 535,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 541,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 547,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 553,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 559,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 565,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 571,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 577,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 583,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 589,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 595,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 601,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 607,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 613,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 619,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 625,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 631,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 637,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 643,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 649,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 655,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 661,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 667,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 673,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 679,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 685,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 691,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 697,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 703,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 709,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 715,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 721,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 727,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 733,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 739,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 745,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 751,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 757,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 3
+    },
+    {
+      "a": 763,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 769,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 775,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 781,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 787,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 793,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 799,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 805,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 811,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 817,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 823,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 829,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 835,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 841,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 847,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 853,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 859,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 865,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 871,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 877,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 883,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 889,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 895,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 901,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 907,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 913,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 919,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 925,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 931,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 937,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 943,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 949,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 955,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 961,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 967,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 973,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 979,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 985,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 991,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 997,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1003,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1009,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1015,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1021,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1027,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1033,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1039,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1045,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1051,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1057,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1063,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1069,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1075,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1081,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1087,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1093,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1099,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1105,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1111,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1117,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1123,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1129,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1135,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1141,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1147,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1153,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1159,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1165,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1171,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1177,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1183,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1189,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1195,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1201,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1207,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1213,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1219,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1225,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1231,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json",
+        "power-three-individual/independent_decimal.json",
+        "power-three-carry/certificates.json",
+        "programme/evidence/continuation/six-batch/results/carry-frontier.json"
+      ],
+      "valuation": 4
+    },
+    {
+      "a": 1237,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1243,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1249,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1255,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1261,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1267,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1273,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1279,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1285,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1291,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1297,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1303,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1309,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1315,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1321,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1327,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1333,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1339,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1345,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1351,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1357,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1363,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1369,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1375,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1381,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1387,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1393,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 3
+    },
+    {
+      "a": 1399,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1405,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1411,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1417,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1423,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1429,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1435,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1441,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1447,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1453,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1459,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1465,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1471,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1477,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1483,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1489,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1495,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1501,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1507,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1513,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1519,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1525,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1531,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1537,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1543,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1549,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1555,
+      "actual": false,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1561,
+      "actual": true,
+      "sources": [
+        "power-three/individuals.json",
+        "power-three/individuals-independent.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1567,
+      "actual": true,
+      "sources": [
+        "power-three-pair/individual.json",
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1573,
+      "actual": false,
+      "sources": [
+        "power-three-individual/independent_decimal.json"
+      ],
+      "valuation": null
+    },
+    {
+      "a": 1579,
+      "actual": true,
+      "sources": [
+        "power-three-individual/independent_decimal.json",
+        "power-three-carry/certificates.json",
+        "programme/evidence/continuation/six-batch/results/carry-frontier.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1585,
+      "actual": true,
+      "sources": [
+        "power-three-carry/certificates.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1591,
+      "actual": true,
+      "sources": [
+        "power-three-carry/certificates.json"
+      ],
+      "valuation": 1
+    },
+    {
+      "a": 1597,
+      "actual": true,
+      "sources": [
+        "power-three-carry/certificates.json",
+        "programme/evidence/continuation/six-batch/results/carry-frontier.json"
+      ],
+      "valuation": 2
+    },
+    {
+      "a": 1603,
+      "actual": true,
+      "sources": [
+        "programme/evidence/continuation/six-batch/results/carry-frontier.json"
+      ],
+      "valuation": 1
+    }
+  ],
+  "next_unchecked_family_member": 1609,
+  "positive_control_a25_outside_main_family": true,
+  "scope": "Explicit union of retained individual-member certificate rows; not whole-length coverage",
+  "source_sha256": {
+    "power-three-carry/certificates.json": "68c5aecbd071f38ff96286f7fbbc7e4ccb831d4ec51ae568ad1932b789dbdaa8",
+    "power-three-individual/independent_decimal.json": "8a601cf0162b14e414f0995e1c8f061ed0f0e24f92e021979404e8df1039ce9a",
+    "power-three-pair/individual.json": "f8b2eae468577740117b09950e2a374fb66dfcebad04cd314d8d8f1417fc4593",
+    "power-three/individuals-independent.json": "0369324190c7fc2dc6a7df390a4c6d62783e56673c1940e5a122a2dd41ccc48c",
+    "power-three/individuals.json": "2f4a35adfad0d5285402a31e6c65c71d35266a77cb97badef156ee72ed16ad71"
+  },
+  "valuation_histogram": {
+    "1": 155,
+    "2": 19,
+    "3": 3,
+    "4": 1
+  },
+  "whole_length_endpoint_inclusive_unchanged": 1000002000000
+}

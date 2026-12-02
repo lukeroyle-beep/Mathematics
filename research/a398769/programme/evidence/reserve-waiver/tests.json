@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "scope": "20 percent reserve waiver; no HA policy or research activation change",
+  "ordinary_existing_suite": {
+    "passed": 44,
+    "seconds": 8.17
+  },
+  "optimized_existing_suite": {
+    "passed": 44,
+    "seconds": 8.11
+  },
+  "ordinary_migration_suite": {
+    "passed": 20,
+    "seconds": 0.52
+  },
+  "optimized_migration_suite": {
+    "passed": 20,
+    "seconds": 0.41
+  },
+  "environment_note": "Initial sandbox run had 39 passes and 5 PermissionError failures because /bin/ps was denied; elevated isolated rerun passed. Optimized pytest emits the expected warning; required guards use explicit exceptions.",
+  "live_research_runs": 0,
+  "model_probe_runs": 0,
+  "tests_kind": "isolated fixtures; not proof of live migration or scientific progress"
+}

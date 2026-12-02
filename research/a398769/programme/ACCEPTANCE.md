@@ -132,3 +132,41 @@ This acceptance is for the bounded programme. The individual infinite
 power-three family, unrestricted{5,7} subclass and full conjecture remain
 open. New arguments still need mathematical review; no Lean theorem was
 added or freshly checked.
+
+## Continuing campaign gates — 2 December 2026
+
+The historical acceptance/startup sections above remain unchanged. Current
+scope and authority are in CONTINUATION.md; six-batch reconciliation is in
+HANDOVER.md. New code is reviewed in evidence/continuation/independent-review.md
+and its exact executable-manifest receipt. The final commissioning runs passed
+**44 ordinary tests and19 optimized-Python tests**. The expected pytest warning
+about disabled Python assertions does not disable our essential explicit
+`require`/exception checks.
+
+New checks cover successive refill and restart deduplication, orphan spec reuse,
+verification dependencies, forged/rehashed false certificates, scientific-status
+integrity, novelty/domain retirement, unchanged-event reasoning deduplication,
+persistent compute/model reservations, daily/weekly/review-slot model ceilings,
+refusal without allowance and under pauses, exact activation review hashes,
+queued-source cutover refusal, peer lock inheritance after actual parent exit,
+retained descendant ownership after explicit resume, and interrupted status-probe
+cleanup. Original predicate, factor-nine/separate-divisor traps and nonzero
+controls remain; new deep/root controls reuse the separately certified1231/1579
+representatives while checking the new modular root calculations independently.
+
+Tests used the existing worker allowance and exclusive locks. Final ordinary
+run measured9.385s including supervision, peak sampled214.6MB; optimized run
+2.209s,88.6MB. Pre/post Home Assistant and collector checks passed. Receipts and
+logs9/10 are retained under evidence/continuation. Earlier reviewed failures and
+repairs are described in the independent review; no failing test was promoted.
+
+The live read-only account probe completed with ChatGPT login, three advertised
+CLI model identifiers and89% weekly remaining. This does NOT establish a bounded
+subscription allocation; unattended reasoning is paused. Two separately counted
+interactive delegations under this mandate are recorded with actual model and
+elapsed times. No further model session may start in the same rolling24 hours.
+
+Synthetic refill/retirement/recovery tests are separate from production dispatch.
+See the subsequent ACTIVATION.md and runtime status for observed activation,
+actual generated jobs and independent verification. No scheduling configuration,
+process exit or hash alone constitutes mathematical or live-operation acceptance.

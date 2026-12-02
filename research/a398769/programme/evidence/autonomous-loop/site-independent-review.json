@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "accepted": true,
+  "verdict": "ACCEPTED",
+  "scope": "Site source implementation only; deployment and natural recurring operation excluded",
+  "independent": true,
+  "signed_by": "/root/trace_feedback",
+  "signed_at": "2026-12-02T12:19:24.844194+00:00",
+  "signature_type": "named reviewer attestation with SHA-256 content binding; not a cryptographic identity signature",
+  "source_fingerprint": "e6514e052b2ac4fac0132d4bc52f1aabb85aafb6ab1fec38cb4e4a5e07281f42",
+  "source_manifest": {
+    ".gitignore": "1fac7a04c83500c98f3de78453f52b0768f426d849956b3e86308e2a963d0d14",
+    "DATA.md": "1a067688340e2d86a6dfdac4ea2a619e46226a3a1d4fbdbb27f5320cced8ca09",
+    "README.md": "e9bf9641e0c1b94041f4ffd812db25a183a401c235a15c8dbbd73b2c2be44e4e",
+    "AUTOMATIC_UPDATES.md": "0c5f6f1904ca9793ada6625e936d53b09cdde2c05dbf79680b993fddd5ccc40d",
+    "scripts/import-snapshot.py": "b62617245c45c9fea336e1c7a9ea049c34d2903c942c3767054e418bfb3453a5",
+    "scripts/register-runtime.py": "f8c117d4b5ee4ca77d07f8024007c0b553dd2b5b7dfd4215141c1f1cb0269ae0",
+    "scripts/prepare-update.py": "c4989e00894f5a3cca7a667de9177e24c95ace77e1c5f77ce0b04dfaa39a8aec",
+    "dist/app.js": "f988d377e9ce4e3744d65d69d2a20b89cf08aee62293087e829026c9c2e5a339",
+    "dist/core.js": "2db7b0121d6b81979d051cbf291a89af839d8510165ca4eb52d9c2e8da04b43f",
+    "dist/index.html": "6421cc523c95bac3192efe194c79645b167dfa2c08b901a6c8de738278574235",
+    "tests/core.test.mjs": "31c40b14241d757b15944fedc00c868f4caf8cf277341e4e1362067c04265bac",
+    "tests/test_autonomy_import.py": "55781997bddbcbd46a7e1fcca516970974e82bffa576e14c193c03435b9a46d1",
+    "tests/test_import_snapshot.py": "84fcd44727476ae3a419b319e74f1f854c49d4b10f074d6255e250df48e529fc",
+    "research-audit.json": "6839b4fff9ca1fa47f01a24868b52a38bc858fd5833260c9d9ea4dd9254ce9e3"
+  },
+  "registry_sha256_at_review": "b17b9589fcda0974d818fbb3bafdc44514d26320036039e378117c5d3eb06372",
+  "registry_update_boundary": "New reviewed runtime entries and imported dist/data/evidence are dynamic data excluded from source fingerprint; each later generation must pass reviewed registration/import/tests before publication.",
+  "tests_passed": true,
+  "tests": {
+    "python_unittest": {
+      "passed": 23,
+      "failed": 0
+    },
+    "node": {
+      "passed": 16,
+      "failed": 0
+    },
+    "live_read_only_import": {
+      "passed": true,
+      "runtime_revision": "f3bb051cc44f6fd129fd66ecce26737a1755ac1c",
+      "verified_batches": 9,
+      "evidence_objects": 19
+    },
+    "cross_contract_direct": {
+      "passed": true,
+      "accepted": "80-character ID, ordinary math ratios and pinned research blob",
+      "rejected": [
+        "colon ID",
+        "81-character ID",
+        "local paths",
+        "13 evidence references"
+      ]
+    },
+    "render_label_cases": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "independence_coverage": {
+    "majority": "policy_review authored Site implementation; trace_feedback independently inspected and tested it",
+    "sanitizer_repair": "trace_feedback authored only FILESYSTEM_PATH/safe_text patch and focused test after finding SITE-001; policy_review independently accepted final exact importer/test hashes",
+    "patch_review_hashes": {
+      "scripts/import-snapshot.py": "b62617245c45c9fea336e1c7a9ea049c34d2903c942c3767054e418bfb3453a5",
+      "tests/test_autonomy_import.py": "55781997bddbcbd46a7e1fcca516970974e82bffa576e14c193c03435b9a46d1"
+    },
+    "peer_boundary_check": "policy_review additionally reported13 producer/importer contract cases passed, including DEL and evidence/count boundaries",
+    "render_label_repair": "Root authored one heading expression; trace_feedback independently verified exact prior hash by reversal and tested missing, mixed and present completion times."
+  },
+  "resolved_findings": [
+    "SITE-001 local-path export gap",
+    "Publication ownership wording reconciled with separate ownership retained after research finish"
+  ],
+  "blockers": [],
+  "observations": [
+    "Registrar rejects supplied-review tampering against trusted installed config and exact executable manifest; it does not authenticate reviewer identity cryptographically.",
+    "Findings never mutate research-audit.json milestones or verified-batch counts.",
+    "45-minute compute freshness remains separate from twice-daily publication;30-minute running-supervisor freshness remains enforced."
+  ],
+  "native_automation_evidence": {
+    "id": "a398769-autonomous-research-and-site-updates",
+    "observed_status": "ACTIVE",
+    "schedule": "08:00 and20:00 Europe/London",
+    "target_thread_id": "01a23677-0769-7910-82fb-f58670e604fd",
+    "local_record_sha256": "5221b2d87783099c008125f24280fad3b1b123de296f60ec0ada649c3b36851d",
+    "native_view": "automation_update(mode=view) returned rendered card without error",
+    "proves": "configuration and registration readback only",
+    "natural_recurrence_observed": false
+  },
+  "operational_completion_allowed": false,
+  "source_completion_allowed": true,
+  "audit_result": "site-audit-result.json",
+  "prior_failed_review": "site-independent-review-initial.json",
+  "documentation_reaudit": {
+    "accepted": true,
+    "previous_source_fingerprint": "dd5c54edbb0b7f36d78e514ba615bc98491a15b2cfae047b1c0d147ccc35dd93",
+    "changed_file": "AUTOMATIC_UPDATES.md",
+    "scope": "Step8 now accurately retains full native response/source commit in local receipt and stores digest/data/content/version/deployment in supervisor ledger.",
+    "tests_repeated": false,
+    "test_evidence_unaffected": "All executable and test hashes match previously accepted source; only accurate documentation wording changed."
+  },
+  "attestation_sha256": "0e96fbf83892606eea1d769d974d1523f997eedfc85abd14a389864c4287312a",
+  "render_label_reaudit": {
+    "accepted": true,
+    "previous_source_fingerprint": "88a4245b39542f8b47e552a670cab5331e7218e632324a7942314c190ea8fc85",
+    "changed_file": "dist/app.js",
+    "scope": "Single heading expression uses Completed results when a displayed completed job has no completion timestamp. It does not infer a completion time or change ordering, data, or research scope.",
+    "exact_delta_verified": true,
+    "tests": {
+      "node_passed": 16,
+      "direct_missing_mixed_present_timestamp_label_cases_passed": 3
+    },
+    "prior_test_evidence_unaffected": "Importer, core, sanitizer, data-schema and all test hashes unchanged. App change independently inspected and narrow cases executed."
+  }
+}

@@ -1,0 +1,70 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-12-02 08:44:50
+  Workflow ID: 39a3f6d1-b84b-4abf-b01f-66584ef53e03
+  Platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+  Host: Lukes-Mac-mini.local
+  User: lukesmacminim41
+  Snakemake version: 9.27.2
+  Python version: 3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)]
+  Command: /Users/lukesmacminim41/Research/environments/phase1/bin/snakemake --snakefile /Users/lukesmacminim41/Research/runs/a398769/snapshots/26705f52e33bf0f5883342468c7faf6fc8f0ccee/Snakefile --directory /Users/lukesmacminim41/Research/runs/a398769/workflow --cores 1 --scheduler greedy --rerun-incomplete --rerun-triggers mtime --config runtime=/Users/lukesmacminim41/Research/runs/a398769 source=/Users/lukesmacminim41/Research/runs/a398769/snapshots/26705f52e33bf0f5883342468c7faf6fc8f0ccee python=/Users/lukesmacminim41/Research/environments/phase1/bin/python job=increment-1609
+  Snakefile: /Users/lukesmacminim41/Research/runs/a398769/snapshots/26705f52e33bf0f5883342468c7faf6fc8f0ccee/Snakefile
+  Base directory: /Users/lukesmacminim41/Research/runs/a398769/snapshots/26705f52e33bf0f5883342468c7faf6fc8f0ccee
+  Run directory: /Users/lukesmacminim41/Research/runs/a398769/workflow
+  Working directory: /Users/lukesmacminim41/Research/runs/a398769/workflow
+  Config file(s): []
+  Config MD5: e300011895b1c7cf8837f43119cbd961
+
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job        count
+-------  -------
+compute        1
+verify         1
+all            1
+total          3
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed Dec  2 08:44:50 2026]
+localrule compute:
+    output: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609.json
+    jobid: 2
+    reason: Missing output files: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609.json
+    resources: tmpdir=/var/folders/w_/s0c_49mj31dcfg_5vzw3r8v00000gn/T, mem_mb=512, mem=512 MB, mem_mib=489
+[Wed Dec  2 08:51:10 2026]
+Finished jobid: 2 (Rule: compute)
+1 of 3 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed Dec  2 08:51:10 2026]
+localrule verify:
+    input: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609.json
+    output: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609-verify.json
+    jobid: 1
+    reason: Missing output files: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609-verify.json; Input files updated by another job: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609.json
+    resources: tmpdir=/var/folders/w_/s0c_49mj31dcfg_5vzw3r8v00000gn/T, mem_mb=512, mem=512 MB, mem_mib=489
+[Wed Dec  2 08:51:14 2026]
+Finished jobid: 1 (Rule: verify)
+2 of 3 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed Dec  2 08:51:14 2026]
+localrule all:
+    input: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609-verify.json
+    jobid: 0
+    reason: Input files updated by another job: /Users/lukesmacminim41/Research/runs/a398769/results/increment-1609-verify.json
+    resources: tmpdir=/var/folders/w_/s0c_49mj31dcfg_5vzw3r8v00000gn/T
+[Wed Dec  2 08:51:14 2026]
+Finished jobid: 0 (Rule: all)
+3 of 3 steps (100%) done
+Complete log(s): /Users/lukesmacminim41/Research/runs/a398769/workflow/.snakemake/log/2026-12-02T084450.603480.snakemake.log
+Elapsed time: 0:06:24.271469

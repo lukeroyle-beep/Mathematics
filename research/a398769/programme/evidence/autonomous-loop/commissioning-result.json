@@ -1,0 +1,88 @@
+{
+  "observed_at": "2026-12-02T12:22:15.003285+00:00",
+  "implementation": "installed and commissioned",
+  "runtime_revision": "51180ccc02392af3ea6bce010d17e7cd631fb4bd",
+  "review_receipt_sha256": "2d6291943eed8d8a1e001d6f10f27b43fc91d4f53344656b1a644d8159aa75ec",
+  "migration": "1796213536527023000",
+  "compute_schedule_seconds": 900,
+  "native_schedule": {
+    "automation_id": "a398769-autonomous-research-and-site-updates",
+    "status": "ACTIVE",
+    "times": [
+      "08:00",
+      "20:00"
+    ],
+    "timezone": "Europe/London",
+    "next_review": "2026-12-02T20:00:00Z",
+    "natural_recurrence_observed": false
+  },
+  "commissioning": {
+    "cycle_id": "controller-cfad6b8ef224413599fb59210804b4fb",
+    "state": "completed",
+    "independent_review": "completed",
+    "reviewed_findings": 1,
+    "publication_state": "succeeded",
+    "unresolved_reviews": 0,
+    "publication_owners": 0,
+    "research_observed_at": "2026-12-02T12:16:21.881646Z"
+  },
+  "preservation": {
+    "verified_compute_batches": 9,
+    "result_files": 18,
+    "prior_accounting": "unchanged",
+    "new_worker_execution": "observed increment-1627 with one consumer after fresh healthy recovery"
+  },
+  "site": {
+    "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+    "data_revision": "74f5639d14822763a0e8443a095dcbf7718336ae306564a6a799b2656c0f9a74",
+    "content_sha256": "b0a73a9a896ab798c6e01bbc1d1bffaefa89522469b565f3c41e8113e49380ac",
+    "deployment_id": "appgdep_6b100cf26cac81918006efd07a899fe1",
+    "url": "https://a398769-research.luke-royle.chatgpt.site",
+    "status": "succeeded",
+    "source_commit": "ee8fa60f914b2b9e66550e4a5bd07437245fe0ea",
+    "native_response": {
+      "id": "appgdep_6b100cf26cac81918006efd07a899fe1",
+      "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+      "title": "A398769 Research",
+      "version_id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_7e2f9d7ee4d8819186a25b4d820d348e",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://a398769-research.luke-royle.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6b0fe770e7e88191a66cee2a4705693b",
+      "failure_message": null,
+      "env_set_revision": 0,
+      "updated_at": "2026-12-02T12:20:13.138239+00:00"
+    },
+    "version": 2,
+    "saved_version": {
+      "id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_7e2f9d7ee4d8819186a25b4d820d348e",
+      "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+      "version_number": 2,
+      "source": {
+        "commit_sha": "ee8fa60f914b2b9e66550e4a5bd07437245fe0ea"
+      },
+      "archive_storage": {
+        "archive_format": "tar",
+        "sediment_file_id": "file_00000000af10824398b22411d9f6c23e",
+        "content_hash": "sha256:04a84cf60535394a5f0dcb703415605384b2033acc0573eef03f08a857f16337",
+        "size_bytes": 645120,
+        "file_count": 46
+      },
+      "screenshot_url": null,
+      "deployment_id": "appgdep_6b100cf26cac81918006efd07a899fe1"
+    }
+  },
+  "tests": {
+    "runtime_normal": 140,
+    "runtime_optimized": 140,
+    "site_python": 23,
+    "site_node": 16
+  },
+  "limits": [
+    "Next natural twice-daily Codex run has not yet occurred",
+    "Hosted browser showed the owner sign-in gate; local preview and native deployment were verified",
+    "No new universal proof, whole-length endpoint or mathematical milestone promoted"
+  ]
+}

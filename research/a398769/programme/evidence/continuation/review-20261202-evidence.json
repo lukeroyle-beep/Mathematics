@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-02T07:52:22.738455+00:00",
+  "final_state_identifier": "2f9bb49467d1ee936d96878e695b530b1f07b8da:e925abe3f5bc8e02b94e615dc33a3878966338d0b7b31ad07b914738a625e057",
+  "revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+  "result_hashes": {
+    "carry-frontier-verify.json": "859e961fd353410e2df431ad972ed8c247d840c206a2917f721efbe292ba1ae0",
+    "carry-frontier.json": "da9cd6bb0d9a654fd30300d90d25571d4983633e8cd6cbb94a70a6631bbdf640",
+    "carry-reproduction-verify.json": "e60e0120b1be3842fa54e4245f49ba3e1eb55624aed9de940ee7dcb498748b48",
+    "carry-reproduction.json": "b3f3ea7d13e7a2d6220e4751ae2db6e0a48ce3bfc8e1e64107b5988bdef7783d",
+    "denominator-table-verify.json": "98f4f0002c5155835cc3467b02983db7a33c2ab82a348a7d89fabf9063cd5612",
+    "denominator-table.json": "f5ef07f7ce7770e84741d09e0c4bb0b8391f941a4889b503cd0c6f36f332edfd",
+    "mixed-suffix-verify.json": "5b7a1d982ddb92f15304b610d960a46f4695ffa18a35ffd17c50607fd3d05836",
+    "mixed-suffix.json": "8980f609ea4ef670d4bb2668a590a8d6129df748a9a2d0bdb1d21188f7dd6cf2",
+    "overlap-nine-verify.json": "999c06cc14ab2da5cb0fdec7fc728dffc40f90592396db524e41d9992c762b2d",
+    "overlap-nine.json": "da66bb7ced1bd64c46ee90f5de1c43bf7bd009333268e6e83f663da5930650d4",
+    "overlap-small-verify.json": "7714a6035487b130630343f2e28ef33708460e9af0dd405c4b06667a57e50796",
+    "overlap-small.json": "4d0e39c6b80c422b5bb066fb99b2a913374d65fc22b302252a590dbcce0025f6"
+  },
+  "source_manifest": "35240297fbfeec6bae8aee0a3b6008aae986e709012dea8179edd88114806759",
+  "registered_specs_match": true,
+  "spec_errors": [],
+  "queue": "exhausted_or_requires_reasoning",
+  "last_dispatch": "2026-12-02 07:51:11 GMT",
+  "job_states": {
+    "denominator-table": "verified",
+    "denominator-table-verify": "verified",
+    "overlap-small": "verified",
+    "overlap-small-verify": "verified",
+    "overlap-nine": "verified",
+    "overlap-nine-verify": "verified",
+    "carry-reproduction": "verified",
+    "carry-reproduction-verify": "verified",
+    "carry-frontier": "verified",
+    "carry-frontier-verify": "verified",
+    "mixed-suffix": "verified",
+    "mixed-suffix-verify": "verified"
+  },
+  "last_health_at": "2026-11-29T14:34:07.051824+00:00",
+  "health_scope": "Historical final-batch reading, not current host health"
+}

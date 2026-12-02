@@ -108,3 +108,40 @@ def suffix(width, tick=lambda: None):
 
 
 REGISTERED = {"bound": bound, "overlap": overlap, "carry": carry, "suffix": suffix}
+
+
+def increment(a, tick=lambda: None):
+    """Test the stronger depth-five obstruction, not the universal deadline."""
+    require(type(a) is int and 37 <= a <= 1801 and (a-31) % 6 == 0, "increment domain")
+    total = 3**a
+    length = (total + 4)//7
+    s, previous = representative(a, tick), representative(a-6, tick)
+    d = 3**(a-8)
+    k, remainder = divmod(s-previous, 2*d)
+    cap = (length-1-previous)//(2*d)
+    require(remainder == 0 and 0 <= k <= 728 and 0 <= cap <= 468, "increment bounds")
+    root, period, modulus = 0, 1, 7
+    roots, children = [0], []
+    for depth in range(1,5):
+        tick()
+        residues = [fmod(length,previous+2*d*(root+c*period),modulus*7)//modulus for c in range(7)]
+        require(all(fmod(length,previous+2*d*(root+c*period),modulus*7) % modulus == 0 for c in range(7)), "nonintegral lift")
+        require(residues == [(residues[0]+2*c)%7 for c in range(7)], "lift coefficient")
+        root += residues.index(0)*period
+        roots.append(root); children.append(residues)
+        modulus *= 7; period *= 7
+    actual = 3 <= s < length
+    require(actual == (k <= cap) and s % 6 == 3 and fmod(length,s,9*total) == 0, "same actual position")
+    if actual:
+        require(fmod(length,s,225*total) == 0, "full non-seven condition")
+    failure = next((m for m in range(1,6) if fmod(length,s,7**m)), None) if actual else None
+    obstruction = ("class_miss" if not actual else "root_outside" if root > cap else
+                   "wrong_increment" if root != k else "depth_five_agreement")
+    return {"a":a,"L":length,"s":s,"previous":previous,"k":k,"K":cap,
+            "actual":actual,"coprime":math.gcd(length,s)==1,"roots":roots,"children":children,
+            "root5":root,"obstruction":obstruction,"first_failed_depth":failure,
+            "outcome":"unresolved_depth_cap" if actual and failure is None else
+                      "excluded" if actual and failure <= length-2 else "class_miss"}
+
+
+REGISTERED["increment"] = increment

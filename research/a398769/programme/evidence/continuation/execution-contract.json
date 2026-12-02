@@ -1,0 +1,76 @@
+{
+  "objective": "Implement, review, publish and operate the bounded continuing A398769 research campaign under the 2 December standing mandate",
+  "mode": "execute",
+  "project": "A398769 Mathematics",
+  "repository": "/Users/lukesmacminim41/Documents/ChatGPT/Mathematics/a398769-campaign",
+  "complexity": "material",
+  "plan_confirmed": true,
+  "acceptance_criteria": [
+    "Six-batch evidence reconciled without changing original startup evidence",
+    "Exact named inventory and1603 exclusion verified;1585 retained unless independently reviewed",
+    "Persistent refill/dedup/model guard tested normally and -O",
+    "Exclusive ownership, household limits, pauses and counters preserved",
+    "Independent review bound to exact executable hashes",
+    "Published dedicated branch and one unmerged draft PR",
+    "Observe actual dispatch or report specific gate blocker"
+  ],
+  "constraints": [
+    "No PDAC changes or overlap",
+    "No merge/force-push/main changes",
+    "No paid services",
+    "one worker;8h/24h;30m/chunk;4GB RSS;30GB free;2GB output",
+    "4model/7d;2/24h;1active;20min;one review reserved;20percent subscription reserve"
+  ],
+  "non_goals": [
+    "Full conjecture resolution by finite testing",
+    "PDAC descendant repair",
+    "Re-run historical expensive searches"
+  ],
+  "requested_outputs": [
+    "Immutable runtime snapshot",
+    "Consolidated draft PR",
+    "Reproduction evidence",
+    "Status and precise capability blockers"
+  ],
+  "test_plan": [
+    "Inherited programme tests plus targeted continuation tests",
+    "Independent distinct arithmetic and controls",
+    "Normal and optimized Python",
+    "Live dispatch and status readback"
+  ],
+  "affected_systems": [
+    "A398769 programme source",
+    "Existing mathematics runtime and single LaunchAgent"
+  ],
+  "rollback_considerations": [
+    "Retain old snapshots and config/launcher journal",
+    "Never reset budget DB",
+    "Block new template jobs before reverting to old code"
+  ],
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "approved": true,
+      "action_class": "external_reversible",
+      "scope": "isolated Mathematics campaign, reviewed activation and draft publication",
+      "source": "Luke direct instruction2 December2026",
+      "authorized": true
+    }
+  },
+  "context_candidates": [
+    {
+      "source": "Luke direct continuation mandate2December2026",
+      "authority": "conversation_context",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false
+    },
+    {
+      "source": "Fetched main bd164ed and retained runtime evidence",
+      "authority": "repository_documentation",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false
+    }
+  ]
+}

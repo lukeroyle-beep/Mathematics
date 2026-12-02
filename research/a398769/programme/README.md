@@ -1,3 +1,16 @@
+> Current authority: [AUTONOMOUS.md](AUTONOMOUS.md), 2 December 2026. Twice-daily native Codex supervision and Site publication supersede the manual reasoning gates and old model-call ceilings below. Mathematical obligations and evidence remain unchanged.
+
+# Current mandate: 2 December 2026
+
+[CONTINUATION.md](CONTINUATION.md) is the current standing mandate and operating contract.
+[HANDOVER.md](HANDOVER.md) reconciles all six verified original batches.
+[ACTIVATION.md](ACTIVATION.md) records the observed continuing run and lane states. The
+29 November text below is preserved as historical instructions; its six-batch,
+no-replenishment and mandatory-new-session restrictions are specifically
+superseded by the dated mandate. All other protections remain in force.
+
+---
+
 # Operate the A398769 programme
 
 Read [PLAN.md](PLAN.md), [LEDGER.md](LEDGER.md), [BASELINE.md](BASELINE.md),

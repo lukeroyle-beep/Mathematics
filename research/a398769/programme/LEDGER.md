@@ -1,3 +1,5 @@
+> Current autonomous authority: [AUTONOMOUS.md](AUTONOMOUS.md). Native Codex may maintain this record and choose reviewed follow-up work; the deterministic numerical worker remains limited to registered templates. Mathematical obligations below are unchanged.
+
 # Proof-obligation ledger
 
 Baseline for every inherited reference below:
@@ -22,3 +24,30 @@ Ordinary proofs referenced here were read for the relevant reductions and
 initial experiments. Their historical independent reviews are inherited.
 No fresh kernel build, whole-trillion archive rerun or 75-digit search is
 claimed. Lean toolchain availability is not theorem verification.
+
+## 2 December continuing campaign
+
+All six original batches are independently verified finite computations; see
+[HANDOVER.md](HANDOVER.md) and its exact 263-member inventory. The isolated
+1603 exclusion does not change B=1,000,002,000,000 inclusive. O0/O1/O2/O3
+remain open in their full domains. The independently reviewed dated
+[threshold addendum](THRESHOLD_AUDIT.md) improves the conditional denominator
+corollary sufficient start to1561; the historical1585 proof remains unchanged.
+
+The versioned coprime-increment-v1 experiment tests the stronger hypothesis H:
+every actual coprime family position has j5 != k. It independently compares
+the actual ternary increment with all seven lift children and an exhaustive
+residue-class verifier. It may falsify H; finite negatives never prove H and
+H is never used for pruning. Any actual depth-five agreement stops the template
+as unresolved, even if gcd(L,s)>1. The approved domain is1609..1801 step6;
+novelty plateau12 and the domain boundary require campaign assessment, not
+an automatic endpoint increase. See CONTINUATION.md for decision outcomes.
+
+### Observed first generated result, 2 December08:51GMT
+
+The first generated member1609 was independently verified: actual coprime
+position, k100,K468,j5=1395,first failed depth3 andv7(F)=2. This is one
+additional individual exclusion with an already known obstruction signature.
+The exact named union is now264 entries31..1609 step6; the frozen six-batch
+base inventory remains263 entries and is linked by the addition manifest.
+No whole-length endpoint or universal obligation changed. See ACTIVATION.md.
