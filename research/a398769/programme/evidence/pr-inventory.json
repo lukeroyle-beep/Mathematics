@@ -1,0 +1,493 @@
+{
+  "observed": "2026-11-29 Europe/London (GMT)",
+  "default_branch": "main",
+  "baseline": "613f34cc6d801e84a293ae6da26279765602b353",
+  "later_prs_found": false,
+  "prs": [
+    {
+      "number": 1,
+      "title": "A398769: reproduce the published baseline and check all integers below 10\u00b2\u2070",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T14:05:58Z",
+      "merge_commit": "6f67bb8db338d8877b8d9f601e49384e39043eaa",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/1",
+      "research_files": [
+        "research/a398769/README.md",
+        "research/a398769/stage3/README.md"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "A398769: exclude 21-digit counterexamples and record the 10\u00b2\u00b2 bound",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T14:05:20Z",
+      "merge_commit": "3b1b12426162668317ee14a84d6ded052ec65c81",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/2",
+      "research_files": [
+        "research/a398769/stage3/README.md"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Prove the A398769 reduction for decimal digits 3 and 9 in Lean",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T19:02:04Z",
+      "merge_commit": "ccd5e71fdc184a997447a57e3782be1eda6501fd",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/3",
+      "research_files": [
+        "A398769.lean",
+        "A398769/Stage4.lean",
+        "README.md",
+        "research/a398769/stage4/README.md"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Exclude A398769 witnesses over digits 3 and 9 through length 75",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T19:43:16Z",
+      "merge_commit": "854d69fbe5f9a812c4802206d754bdeb0eeaa0af",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/4",
+      "research_files": [
+        "research/a398769/stage4/search/README.md",
+        "research/a398769/stage4/search/RESULTS.md",
+        "research/a398769/stage4/search/REVIEW.md"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Reconstruct the Stage 2 Lean proof of the A398769 counterexample restrictions",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T19:50:23Z",
+      "merge_commit": "0c13017980679832e6f03b31e6a304da7749dc4f",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/5",
+      "research_files": [
+        "A398769.lean",
+        "A398769/Stage2.lean",
+        "README.md",
+        "research/a398769/stage2/README.md"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Stage 5: prove the no-7 reduction and exclude counterexamples below 10^24",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T20:12:52Z",
+      "merge_commit": "214cd49e660f31aaee0aaecd48d36a8ec3624653",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/6",
+      "research_files": [
+        "A398769.lean",
+        "A398769/Stage5.lean",
+        "README.md",
+        "research/a398769/stage5/README.md",
+        "research/a398769/stage5/REVIEW.md"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Audit the all-length i=3 exclusion and finiteness of two-five candidates",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T20:38:03Z",
+      "merge_commit": "66f9135254ec4f4dc58acfc6287170fff23e098a",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/7",
+      "research_files": [
+        "A398769.lean",
+        "A398769/FiveSeven.lean",
+        "README.md",
+        "research/a398769/five-seven/FINITE_PAIRS.md",
+        "research/a398769/five-seven/FIXED_POSITION.md",
+        "research/a398769/five-seven/README.md",
+        "research/a398769/five-seven/REVIEW.md",
+        "research/a398769/five-seven/prior-notes/FiveSeven.lean",
+        "research/a398769/five-seven/prior-notes/README.md",
+        "research/a398769/five-seven/prior-notes/REVIEW.md"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Certify two-five exclusion through ten million digits and all-length edge bounds",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-24T21:02:46Z",
+      "merge_commit": "7b0151105c481b227b26c6198186500ba63a2bd9",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/8",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/README.md",
+        "research/a398769/five-seven/settlement/EDGE_BOUNDS.md",
+        "research/a398769/five-seven/settlement/FULL_DIVISOR.md",
+        "research/a398769/five-seven/settlement/OBSTRUCTION.md",
+        "research/a398769/five-seven/settlement/README.md",
+        "research/a398769/five-seven/settlement/REVIEW.md"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Verify global five-seven reductions and record the remaining proof gap",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T08:06:57Z",
+      "merge_commit": "4dc97536a57d1b216f79e4856c333ea2c8e6d1ae",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/9",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/global/FIXED_MODULUS.md",
+        "research/a398769/five-seven/global/GROWING_POWER.md",
+        "research/a398769/five-seven/global/README.md",
+        "research/a398769/five-seven/global/REVIEW.md",
+        "research/a398769/five-seven/global/TWO_QUOTIENTS.md"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Prove a five-seven midpoint valuation bound and central-strip exclusion",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T13:29:31Z",
+      "merge_commit": "2aea8ff77232225a68f5ebe694b812bc3a9438b8",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/10",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/effective/CUTOFF.md",
+        "research/a398769/five-seven/effective/QUALITATIVE.md",
+        "research/a398769/five-seven/effective/README.md",
+        "research/a398769/five-seven/effective/REVIEW.md",
+        "research/a398769/five-seven/effective/ROUTE_A.md",
+        "research/a398769/five-seven/effective/ROUTE_B.md"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Verify proportional exclusions and identify the rational-centre coverage gap",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T14:12:41Z",
+      "merge_commit": "5f262828091f50039da1605f660a98b85c121f5c",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/11",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/proportional/AUDIT.md",
+        "research/a398769/five-seven/proportional/COVERAGE.md",
+        "research/a398769/five-seven/proportional/README.md",
+        "research/a398769/five-seven/proportional/REVIEW.md"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Audit full digit-sum families and bounded seven-adic depth",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T14:50:52Z",
+      "merge_commit": "2505f83c98fff9d11971c83f6a833740f7afadf6",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/12",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/depth/BOUNDED_DEPTH.md",
+        "research/a398769/five-seven/depth/FAMILY.md",
+        "research/a398769/five-seven/depth/PRIME_FILTERS.md",
+        "research/a398769/five-seven/depth/README.md",
+        "research/a398769/five-seven/depth/REVIEW.md"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Verify arbitrary fixed seven-adic depth existence",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T15:38:55Z",
+      "merge_commit": "022e8120d0af98030b60bdda117b45fbfdba0543",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/13",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/fixed-depth/PROOF.md",
+        "research/a398769/five-seven/fixed-depth/README.md",
+        "research/a398769/five-seven/fixed-depth/REVIEW.md"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Audit whole-length exclusions and exact maximum-depth families",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T16:10:32Z",
+      "merge_commit": "b6db8703afd3d32211fd75de9ce1e34440dddfe8",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/14",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/whole-length/PROOF.md",
+        "research/a398769/five-seven/whole-length/README.md",
+        "research/a398769/five-seven/whole-length/REVIEW.md"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Investigate the single high-depth position; subclass remains open",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T16:58:04Z",
+      "merge_commit": "de64c6da6d616455b69eb9bcf33646ce4e798279",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/15",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/high-depth/COMPUTATION.md",
+        "research/a398769/five-seven/high-depth/PROOF.md",
+        "research/a398769/five-seven/high-depth/README.md",
+        "research/a398769/five-seven/high-depth/REVIEW.md",
+        "research/a398769/five-seven/high-depth/ROUTES.md"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Audit finite early rejection through 9,999,999; all-length statement remains open",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T18:57:45Z",
+      "merge_commit": "43da3bfcd17f53dc26925b00175042c8d16db78d",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/16",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/early-rejection/ADVERSARIAL_REVIEW.md",
+        "research/a398769/five-seven/early-rejection/COMPUTATION.md",
+        "research/a398769/five-seven/early-rejection/COMPUTATIONAL_REVIEW_A.md",
+        "research/a398769/five-seven/early-rejection/COMPUTATIONAL_REVIEW_B.md",
+        "research/a398769/five-seven/early-rejection/PROOF.md",
+        "research/a398769/five-seven/early-rejection/README.md",
+        "research/a398769/five-seven/early-rejection/REVIEW.md",
+        "research/a398769/five-seven/early-rejection/ROUTES.md"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Audit A398769 prime-factor obstruction and exact line exclusion",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T19:29:38Z",
+      "merge_commit": "b7659c9c25ef6b339ee3c1de17b1938429b9af9e",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/17",
+      "research_files": [
+        "research/a398769/five-seven/early-rejection/README.md",
+        "research/a398769/five-seven/prime-factor-audit/COMPUTATION.md",
+        "research/a398769/five-seven/prime-factor-audit/PROOF.md",
+        "research/a398769/five-seven/prime-factor-audit/README.md",
+        "research/a398769/five-seven/prime-factor-audit/REVIEW.md"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Audit five-twelfths strip and unconditional exact-line exclusion",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T20:19:43Z",
+      "merge_commit": "8677446ad39f3a8d72f3a2123c6012c012f2d271",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/18",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/strip-audit/COMPUTATION.md",
+        "research/a398769/five-seven/strip-audit/PROOF.md",
+        "research/a398769/five-seven/strip-audit/README.md",
+        "research/a398769/five-seven/strip-audit/REVIEW.md"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Audit depth-44 exception, seven-twelfths strip and opposite line",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-25T20:55:02Z",
+      "merge_commit": "ecac4f73be7c19daff5ac931f0b7b9e2cd78b119",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/19",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/three-deductions-audit/DEPTH.md",
+        "research/a398769/five-seven/three-deductions-audit/OPPOSITE.md",
+        "research/a398769/five-seven/three-deductions-audit/README.md",
+        "research/a398769/five-seven/three-deductions-audit/REVIEW.md",
+        "research/a398769/five-seven/three-deductions-audit/SEVEN_TWELFTHS.md"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Investigate uniform A398769 valuation bounds and analytic obstructions",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T06:06:28Z",
+      "merge_commit": "0c8a8f2dd1c8340cc6fb7c2485ad206cba72bdd7",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/20",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/uniform-bound/ANALYTIC.md",
+        "research/a398769/five-seven/uniform-bound/BASELINE.md",
+        "research/a398769/five-seven/uniform-bound/COMPUTATION.md",
+        "research/a398769/five-seven/uniform-bound/LIFTS.md",
+        "research/a398769/five-seven/uniform-bound/README.md",
+        "research/a398769/five-seven/uniform-bound/REVIEW.md",
+        "research/a398769/five-seven/uniform-bound/SOURCES.md"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Investigate A398769 witnesses above a trillion digits with independent finite certificates",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T06:57:29Z",
+      "merge_commit": "b991c97a3d3e91b8339e25c8932ae8072f8c4a09",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/21",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/trillion-witness/README.md",
+        "research/a398769/five-seven/trillion-witness/STRUCTURE.md",
+        "research/a398769/five-seven/trillion-witness/families/README.md",
+        "research/a398769/five-seven/trillion-witness/independent/DESIGN.md",
+        "research/a398769/five-seven/trillion-witness/independent/README.md"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Audit A398769 prime-sum densities and certify trillion-length evidence",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T09:05:33Z",
+      "merge_commit": "aab83fc4ed706cd4aca4d51dc6e533d60cb87477",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/22",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/prime-sum/ARCHIVE_AUDIT.md",
+        "research/a398769/five-seven/prime-sum/BASELINE.md",
+        "research/a398769/five-seven/prime-sum/GLOBAL.md",
+        "research/a398769/five-seven/prime-sum/PRIME_DENSITY.md",
+        "research/a398769/five-seven/prime-sum/README.md",
+        "research/a398769/five-seven/prime-sum/REVIEW.md",
+        "research/a398769/five-seven/prime-sum/evidence/space-report.md"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Investigate A398769 decimal-height inequality and exact lift obstruction",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T13:13:13Z",
+      "merge_commit": "f1d41e3a52a414bae76362abda2275828a7ccd74",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/23",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/decimal-height/PROOF.md",
+        "research/a398769/five-seven/decimal-height/README.md",
+        "research/a398769/five-seven/decimal-height/REVIEW.md"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Audit global A398769 length bounds and prove explicit subfamily cutoffs",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T14:41:19Z",
+      "merge_commit": "81dce203b1eecc61ec9fda36bc812095e2c89724",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/24",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/explicit-length/ARCHIVE.md",
+        "research/a398769/five-seven/explicit-length/MOVING_CENTRES.md",
+        "research/a398769/five-seven/explicit-length/README.md",
+        "research/a398769/five-seven/explicit-length/REVIEW.md",
+        "research/a398769/five-seven/explicit-length/ROUTE1.md",
+        "research/a398769/five-seven/explicit-length/ROUTE2.md"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Certify all-length exclusion of A398769 reduced K\u00b2-centre subfamily",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T15:25:00Z",
+      "merge_commit": "0e4dbdf9244c6b7f743d7e90ce04c91ea3d38675",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/25",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/rational-centres/ANALYTIC.md",
+        "research/a398769/five-seven/rational-centres/README.md",
+        "research/a398769/five-seven/rational-centres/REVIEW.md",
+        "research/a398769/five-seven/rational-centres/SEARCH.md"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Exclude all A398769 five-seven witnesses with q0 \u2264 L^35",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T16:03:01Z",
+      "merge_commit": "9d958f86fc81188de68af97909614e23a186df9f",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/26",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/five-adic-quotient/OBSTRUCTION.md",
+        "research/a398769/five-seven/five-adic-quotient/PROOF.md",
+        "research/a398769/five-seven/five-adic-quotient/README.md",
+        "research/a398769/five-seven/five-adic-quotient/REVIEW.md"
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Audit actual digit-sum escape and exclude 128 power-of-three lengths",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-26T17:00:05Z",
+      "merge_commit": "0a47180b889b392c2323bc1614a473af51f38d78",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/27",
+      "research_files": [
+        "research/a398769/five-seven/sum-position-escape/INHERITED.md",
+        "research/a398769/five-seven/sum-position-escape/MATH_REVIEW.md",
+        "research/a398769/five-seven/sum-position-escape/README.md",
+        "research/a398769/five-seven/sum-position-escape/REVIEW.md"
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Prove a three-length obstruction for S=3^a and audit individual members",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-27T12:56:43Z",
+      "merge_commit": "42e6a151c5279905a3e02b859c6fae737178fd7d",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/28",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/power-three/INDIVIDUAL.md",
+        "research/a398769/five-seven/power-three/README.md",
+        "research/a398769/five-seven/power-three/REVIEW.md",
+        "research/a398769/five-seven/power-three/THREE_LENGTH.md"
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Prove adjacent S=3^a members cannot both be witnesses",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-27T13:52:45Z",
+      "merge_commit": "a9edeb0a96bd56d55f3c96767f5154e69cb8ceda",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/29",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/power-three-pair/ELIMINANT_REVIEW.md",
+        "research/a398769/five-seven/power-three-pair/INDIVIDUAL.md",
+        "research/a398769/five-seven/power-three-pair/LOGARITHMS.md",
+        "research/a398769/five-seven/power-three-pair/PAIR.md",
+        "research/a398769/five-seven/power-three-pair/README.md",
+        "research/a398769/five-seven/power-three-pair/REVIEW.md",
+        "research/a398769/five-seven/power-three-pair/SOURCES.md"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Exclude large common-factor positions for isolated S=3^a witnesses",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-28T06:29:21Z",
+      "merge_commit": "61a6fdfd7f4093b77be36ed0a55fbd3ebf798b7c",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/30",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/power-three-individual/COMMON_FACTOR.md",
+        "research/a398769/five-seven/power-three-individual/COMPUTATIONAL_REVIEW.md",
+        "research/a398769/five-seven/power-three-individual/INDIVIDUAL.md",
+        "research/a398769/five-seven/power-three-individual/MATH_REVIEW.md",
+        "research/a398769/five-seven/power-three-individual/MOVING_POSITION.md",
+        "research/a398769/five-seven/power-three-individual/README.md",
+        "research/a398769/five-seven/power-three-individual/SOURCES.md"
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Prove one-step power-three test and strengthen denominator exclusion",
+      "state": "MERGED",
+      "merged_at_utc": "2026-11-28T07:53:51Z",
+      "merge_commit": "613f34cc6d801e84a293ae6da26279765602b353",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/pull/31",
+      "research_files": [
+        "README.md",
+        "research/a398769/five-seven/power-three-carry/COROLLARY.md",
+        "research/a398769/five-seven/power-three-carry/EXACT_CERTIFICATES.md",
+        "research/a398769/five-seven/power-three-carry/MOVING_BOUND.md",
+        "research/a398769/five-seven/power-three-carry/ONE_STEP.md",
+        "research/a398769/five-seven/power-three-carry/README.md",
+        "research/a398769/five-seven/power-three-carry/REVIEW.md",
+        "research/a398769/five-seven/power-three-carry/SOURCES.md"
+      ]
+    }
+  ]
+}

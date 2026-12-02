@@ -1,0 +1,21 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-29 13:24:19
+  Workflow ID: 81b578c3-89c9-4799-bd00-330c4ebbb94c
+  Platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+  Host: Lukes-Mac-mini.local
+  User: lukesmacminim41
+  Snakemake version: 9.27.2
+  Python version: 3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)]
+  Command: /Users/lukesmacminim41/Research/environments/phase1/bin/snakemake --snakefile /Users/lukesmacminim41/Research/runs/a398769/snapshots/2f9bb49467d1ee936d96878e695b530b1f07b8da/Snakefile --directory /Users/lukesmacminim41/Research/runs/a398769/workflow --cores 1 --scheduler greedy --rerun-incomplete --rerun-triggers mtime --config runtime=/Users/lukesmacminim41/Research/runs/a398769 source=/Users/lukesmacminim41/Research/runs/a398769/snapshots/2f9bb49467d1ee936d96878e695b530b1f07b8da python=/Users/lukesmacminim41/Research/environments/phase1/bin/python job=denominator-table
+  Snakefile: /Users/lukesmacminim41/Research/runs/a398769/snapshots/2f9bb49467d1ee936d96878e695b530b1f07b8da/Snakefile
+  Base directory: /Users/lukesmacminim41/Research/runs/a398769/snapshots/2f9bb49467d1ee936d96878e695b530b1f07b8da
+  Run directory: /Users/lukesmacminim41/Documents/ChatGPT/Mathematics
+  Working directory: /Users/lukesmacminim41/Research/runs/a398769/workflow
+  Config file(s): []
+  Config MD5: 7d1a89e668751a9ee8b2ef93fb436d79
+
+Building DAG of jobs...
+Nothing to be done (all requested files are present and up to date).

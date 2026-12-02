@@ -1,0 +1,77 @@
+gui/501/uk.lukeroyle.a398769.programme = {
+	active count = 0
+	path = /Users/lukesmacminim41/Library/LaunchAgents/uk.lukeroyle.a398769.programme.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /Users/lukesmacminim41/Research/environments/phase1/bin/python
+	arguments = {
+		/Users/lukesmacminim41/Research/environments/phase1/bin/python
+		-B
+		/Users/lukesmacminim41/Research/runs/a398769/snapshots/2f9bb49467d1ee936d96878e695b530b1f07b8da/runner.py
+		--runtime
+		/Users/lukesmacminim41/Research/runs/a398769
+		dispatch
+	}
+
+	working directory = /Users/lukesmacminim41/Research/runs/a398769
+
+	stdout path = /Users/lukesmacminim41/Research/runs/a398769/launchd.stdout.log
+	stderr path = /Users/lukesmacminim41/Research/runs/a398769/launchd.stderr.log
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.wyPd35srYe/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		OMP_NUM_THREADS => 1
+		MKL_NUM_THREADS => 1
+		BLIS_NUM_THREADS => 1
+		PYTHONDONTWRITEBYTECODE => 1
+		VECLIB_MAXIMUM_THREADS => 1
+		PYTHONNOUSERSITE => 1
+		OPENBLAS_NUM_THREADS => 1
+		NUMEXPR_NUM_THREADS => 1
+		XPC_SERVICE_NAME => uk.lukeroyle.a398769.programme
+	}
+
+	domain = gui/501 [100018]
+	umask = 77
+	asid = 100018
+	minimum runtime = 900
+	exit timeout = 5
+	nice = 10
+	runs = 1
+	last exit code = 0
+
+	resource coalition = {
+		ID = 415476
+		type = resource
+		state = active
+		active count = 1
+		name = uk.lukeroyle.a398769.programme
+	}
+
+	jetsam coalition = {
+		ID = 415477
+		type = jetsam
+		state = active
+		active count = 1
+		name = uk.lukeroyle.a398769.programme
+	}
+
+	spawn type = background (5)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	run interval = 900 seconds
+
+	properties = runatload | low priority i/o | inferred program
+}

@@ -1,0 +1,33 @@
+from pathlib import Path
+import sys
+
+ROOT = Path(config["runtime"])
+SOURCE = Path(config["source"])
+PYTHON = config["python"]
+JOB = config["job"]
+
+rule all:
+    input:
+        str(ROOT / "results" / (JOB + "-verify.json"))
+
+rule compute:
+    output:
+        str(ROOT / "results" / (JOB + ".json"))
+    threads: 1
+    resources:
+        mem_mb=512
+    shell:
+        "{PYTHON:q} -B {SOURCE:q}/worker.py --runtime {ROOT:q} --job {JOB:q} --mode compute"
+
+rule verify:
+    input:
+        str(ROOT / "results" / (JOB + ".json"))
+    output:
+        str(ROOT / "results" / (JOB + "-verify.json"))
+    threads: 1
+    resources:
+        mem_mb=512
+    params:
+        verifier=JOB + "-verify"
+    shell:
+        "{PYTHON:q} -B {SOURCE:q}/worker.py --runtime {ROOT:q} --job {params.verifier:q} --mode verify"

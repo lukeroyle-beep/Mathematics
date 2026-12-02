@@ -1,0 +1,266 @@
+{
+  "observed_london": "2026-11-29 13:27:06 GMT",
+  "code_revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+  "pr": "https://github.com/lukeroyle-beep/Mathematics/pull/32",
+  "publication_head": "3ae2d30385a554a763cdfd04996db855c93a3489",
+  "service": "uk.lukeroyle.a398769.programme",
+  "launch_observed_exit0": true,
+  "status": {
+    "dispatch_schedule": "user LaunchAgent every 900 seconds; actual next launchd time is not exposed",
+    "jobs": [
+      {
+        "attempts": 1,
+        "error": null,
+        "id": "denominator-table",
+        "role": "compute",
+        "state": "verified"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "denominator-table-verify",
+        "role": "verify",
+        "state": "verified"
+      },
+      {
+        "attempts": 1,
+        "error": null,
+        "id": "overlap-small",
+        "role": "compute",
+        "state": "verified"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "overlap-small-verify",
+        "role": "verify",
+        "state": "verified"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "overlap-nine",
+        "role": "compute",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "overlap-nine-verify",
+        "role": "verify",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "carry-reproduction",
+        "role": "compute",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "carry-reproduction-verify",
+        "role": "verify",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "carry-frontier",
+        "role": "compute",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "carry-frontier-verify",
+        "role": "verify",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "mixed-suffix",
+        "role": "compute",
+        "state": "queued"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "id": "mixed-suffix-verify",
+        "role": "verify",
+        "state": "queued"
+      }
+    ],
+    "last_dispatch": "2026-11-29 13:26:00 GMT",
+    "latest_health": {
+      "peak_rss_bytes": 120487936,
+      "resources": {
+        "available_percent": 41,
+        "free_bytes": 43693207552,
+        "output_bytes": 668431,
+        "pressure": 2,
+        "research_pids": [
+          17605,
+          17633
+        ],
+        "rss_bytes": 34799616,
+        "time": 1795958767.105289
+      },
+      "services": {
+        "collector_age_seconds": 21.130831956863403,
+        "collector_ok": true,
+        "ha_body_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+        "ha_marker": true,
+        "healthy": true,
+        "time": 1795958767.1913228,
+        "vm_running": true
+      }
+    },
+    "limits": {
+      "available_percent_min": 35,
+      "chunk_seconds": 1800,
+      "collector_max_age_seconds": 180,
+      "free_bytes": 30000000000,
+      "output_bytes": 2000000000,
+      "poll_seconds": 2,
+      "rss_bytes": 4000000000,
+      "service_poll_seconds": 60,
+      "worker_seconds_24h": 28800,
+      "workers": 1
+    },
+    "observed": "2026-11-29 13:26:13 GMT",
+    "paused": false,
+    "published_revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+    "queue": "actionable",
+    "reason": "batch independently verified; waiting for next dispatch",
+    "revision": "2f9bb49467d1ee936d96878e695b530b1f07b8da",
+    "runtime": "/Users/lukesmacminim41/Research/runs/a398769",
+    "worker_seconds_charged_in_24h": 610.8318485412747
+  },
+  "service_fingerprints_unchanged": {
+    "/Users/lukesmacminim41/Library/Application Support/HomeGreenhouseCollector/config.json": true,
+    "/Users/lukesmacminim41/Library/LaunchAgents/ai.home-assistant-after-login.plist": true,
+    "/Users/lukesmacminim41/Library/LaunchAgents/com.homegreenhouse.collector.plist": true,
+    "/Users/lukesmacminim41/Library/LaunchAgents/com.homegreenhouse.controls.plist": true
+  },
+  "fresh_host": {
+    "resources": {
+      "time": 1795958826.759538,
+      "free_bytes": 43688407040,
+      "pressure": 2,
+      "available_percent": 41,
+      "rss_bytes": 24444928,
+      "research_pids": [
+        17796,
+        17815
+      ],
+      "output_bytes": 569711
+    },
+    "services": {
+      "time": 1795958826.8036249,
+      "ha_marker": true,
+      "ha_body_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+      "vm_running": true,
+      "collector_ok": true,
+      "collector_age_seconds": 17.804311990737915,
+      "healthy": true
+    }
+  },
+  "certificate_manifest": {
+    "config.json": {
+      "bytes": 4576,
+      "sha256": "8bf3d75a04394eabd987f0edb763311999d6780c3ffe1877da8cccfc7196a2b3"
+    },
+    "results/denominator-table.json": {
+      "bytes": 199468,
+      "sha256": "f5ef07f7ce7770e84741d09e0c4bb0b8391f941a4889b503cd0c6f36f332edfd"
+    },
+    "results/denominator-table-verify.json": {
+      "bytes": 762,
+      "sha256": "98f4f0002c5155835cc3467b02983db7a33c2ab82a348a7d89fabf9063cd5612"
+    },
+    "results/overlap-small.json": {
+      "bytes": 1098,
+      "sha256": "4d0e39c6b80c422b5bb066fb99b2a913374d65fc22b302252a590dbcce0025f6"
+    },
+    "results/overlap-small-verify.json": {
+      "bytes": 760,
+      "sha256": "7714a6035487b130630343f2e28ef33708460e9af0dd405c4b06667a57e50796"
+    },
+    "logs/3.log": {
+      "bytes": 3468,
+      "sha256": "53757dc8d42693541a1ff6c372f208edba7d7baaa10122b3932bde52ee3a32e0"
+    },
+    "uk.lukeroyle.a398769.programme.plist": {
+      "bytes": 1746,
+      "sha256": "303f98809c8bb6b860e912a8dab62dde2abb8246963d954c212439d0a431b723"
+    }
+  },
+  "source_files_match_snapshot": {
+    "Snakefile": true,
+    "common.py": true,
+    "experiments.py": true,
+    "install.py": true,
+    "monitor.py": true,
+    "runner.py": true,
+    "specs.json": true,
+    "test_programme.py": true,
+    "verifiers.py": true,
+    "worker.py": true
+  },
+  "overlap_small": [
+    {
+      "first_spurious": 3,
+      "full": 0,
+      "length": 1,
+      "missing_factors": {
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "9": 1
+      },
+      "separate": 4,
+      "spurious": 4,
+      "three_nine": 2,
+      "three_nine_full": 0,
+      "words": 4
+    },
+    {
+      "first_spurious": 735,
+      "full": 0,
+      "length": 3,
+      "missing_factors": {
+        "15": 1
+      },
+      "separate": 1,
+      "spurious": 1,
+      "three_nine": 8,
+      "three_nine_full": 0,
+      "words": 64
+    },
+    {
+      "first_spurious": null,
+      "full": 0,
+      "length": 5,
+      "missing_factors": {},
+      "separate": 0,
+      "spurious": 0,
+      "three_nine": 32,
+      "three_nine_full": 0,
+      "words": 1024
+    },
+    {
+      "first_spurious": null,
+      "full": 0,
+      "length": 7,
+      "missing_factors": {},
+      "separate": 0,
+      "spurious": 0,
+      "three_nine": 128,
+      "three_nine_full": 0,
+      "words": 16384
+    }
+  ]
+}

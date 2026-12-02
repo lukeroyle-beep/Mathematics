@@ -1,0 +1,983 @@
+{
+  "acceptance_summary": "10 of 10 mandatory requirements passed; 0 failed or were partial and 0 remain blocked or unverified. Completion is allowed.",
+  "all_findings": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O3",
+      "requirement_ids": [
+        "R10"
+      ],
+      "severity": "MINOR",
+      "status": "open",
+      "summary": "Parent is to update ACCEPTANCE.md pending-startup wording and commit final startup/review evidence before its handover; no executable source change is needed"
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O1",
+      "requirement_ids": [
+        "R6"
+      ],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "Thresholds are polling safeguards; existing pressure2 is recorded with41percent available indicator; no hard OS memory guarantee"
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O2",
+      "requirement_ids": [
+        "R2"
+      ],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "All infinite mathematical problems remain open; inherited proofs were not comprehensively re-audited and no new Lean check occurred"
+    }
+  ],
+  "audit_id": "AUDIT-B807CB58BD10E29A",
+  "audit_kind": "INDEPENDENT_AUDIT",
+  "audit_scope": {
+    "excluded": [
+      "fresh audit of all historical proofs/computations",
+      "proof of any open conjecture",
+      "new Lean theorem",
+      "parent final prose and evidence-only closeout commit"
+    ],
+    "included": [
+      "all executable programme source and mathematical scope",
+      "25test receipt and representative live arithmetic",
+      "persistent runtime/provenance/health",
+      "live LaunchAgent and draft PR readback"
+    ]
+  },
+  "audit_target": {
+    "description": "Independent read-only acceptance of bounded zero-model A398769 programme",
+    "self_audit": false,
+    "target_id": "a398769-programme-20261129",
+    "type": "implementation-and-startup-acceptance"
+  },
+  "blockers": [],
+  "cleanup_state": {
+    "evidence_ids": [
+      "ER9",
+      "ER10"
+    ],
+    "required": true,
+    "status": "COMPLETE",
+    "summary": "Scoped implementation/startup acceptance passed; final parent evidence-only closeout remains outside this audit state"
+  },
+  "completion_allowed": true,
+  "confidence": "HIGH",
+  "delivery_state": {
+    "evidence_ids": [
+      "ER9",
+      "ER10"
+    ],
+    "required": true,
+    "status": "COMPLETE",
+    "summary": "Scoped implementation/startup acceptance passed; final parent evidence-only closeout remains outside this audit state"
+  },
+  "deployment_state": {
+    "evidence_ids": [
+      "ER9",
+      "ER10"
+    ],
+    "required": true,
+    "status": "COMPLETE",
+    "summary": "Scoped implementation/startup acceptance passed; final parent evidence-only closeout remains outside this audit state"
+  },
+  "dimension_assessment": {
+    "acceptance_criteria": "PASS",
+    "cleanup_state": "PASS",
+    "delivery_state": "PASS",
+    "deployment_state": "PASS",
+    "documentation_state": "PASS",
+    "evidence_sufficiency": "PASS",
+    "functional_verification": "PASS",
+    "operational_state": "PASS",
+    "regression_verification": "PASS",
+    "residual_work": "PASS",
+    "scope_completion": "PASS"
+  },
+  "documentation_state": {
+    "evidence_ids": [
+      "ER9",
+      "ER10"
+    ],
+    "required": true,
+    "status": "COMPLETE",
+    "summary": "Scoped implementation/startup acceptance passed; final parent evidence-only closeout remains outside this audit state"
+  },
+  "evidence_gaps": [],
+  "evidence_summary": {
+    "directly_observed": 10,
+    "fresh": 10,
+    "inferred": 0,
+    "reported": 0,
+    "stale": 0,
+    "total": 10,
+    "unbound": 0
+  },
+  "execution_envelope": {
+    "architecture_version": "1.0.0",
+    "authority": "conversation_context",
+    "dependency_status": {
+      "skill_runtime": "available"
+    },
+    "engine": "acceptance-auditor-deterministic-v1",
+    "execution_surface": "independent-agent read-only review",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "observation_kind": "actual",
+    "platform": "macOS26.6.2arm64",
+    "runtime_version": "1.5.0",
+    "schema_version": "1.0.0",
+    "skill": "acceptance-completion-auditor",
+    "skill_version": "1.0.0",
+    "source": "structured-audit-invocation",
+    "validation_result": "accepted_with_observations",
+    "warnings": [],
+    "write_back_allowed": false,
+    "write_back_performed": false
+  },
+  "final_state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+  "implementation_sha256": "db0f6c82cb2e8c3fc19d035632c58c58d10ea3f28f09e236186c576dfdbc0bb0",
+  "major_findings": [],
+  "mandatory_requirements_failed": 0,
+  "mandatory_requirements_passed": 10,
+  "mandatory_requirements_total": 10,
+  "mandatory_requirements_unverified": 0,
+  "minor_findings": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O3",
+      "requirement_ids": [
+        "R10"
+      ],
+      "severity": "MINOR",
+      "status": "open",
+      "summary": "Parent is to update ACCEPTANCE.md pending-startup wording and commit final startup/review evidence before its handover; no executable source change is needed"
+    }
+  ],
+  "observations": [
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O1",
+      "requirement_ids": [
+        "R6"
+      ],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "Thresholds are polling safeguards; existing pressure2 is recorded with41percent available indicator; no hard OS memory guarantee"
+    },
+    {
+      "classification": "observation",
+      "evidence_ids": [],
+      "finding_id": "O2",
+      "requirement_ids": [
+        "R2"
+      ],
+      "severity": "OBSERVATION",
+      "status": "open",
+      "summary": "All infinite mathematical problems remain open; inherited proofs were not comprehensively re-audited and no new Lean check occurred"
+    }
+  ],
+  "operational_state": {
+    "evidence_ids": [
+      "ER9",
+      "ER10"
+    ],
+    "required": true,
+    "status": "COMPLETE",
+    "summary": "Scoped implementation/startup acceptance passed; final parent evidence-only closeout remains outside this audit state"
+  },
+  "orphan_implementation": [],
+  "re_audit": {
+    "current_final_state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+    "current_verdict": "ACCEPTED WITH OBSERVATIONS",
+    "new_findings": [
+      "O1",
+      "O2",
+      "O3"
+    ],
+    "new_requirements": [
+      "R1",
+      "R10",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+    ],
+    "previous_final_state_identifier": null,
+    "previous_verdict": null,
+    "remaining_findings": [],
+    "removed_requirements": [],
+    "resolved_findings": []
+  },
+  "recommended_action": "No further action required.",
+  "requirement_traceability_matrix": [
+    {
+      "category": "scope",
+      "evidence": [
+        {
+          "evidence_id": "ER1",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "BASELINE.md; evidence/host-before.json; evidence/pr-inventory.json",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Inspected baseline, package/interpreter/lock hashes and canonical default commit; no dependency-install path in programme",
+          "supports_requirement_ids": [
+            "R1"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER1"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "BASELINE.md; evidence/host-before.json; evidence/pr-inventory.json"
+          ],
+          "description": "BASELINE.md; evidence/host-before.json; evidence/pr-inventory.json",
+          "implementation_id": "IR1",
+          "requirement_ids": [
+            "R1"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR1"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Reuse validated Phase1 environment and recover actual repository baseline",
+      "requirement_id": "R1",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER1"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R1"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Inspected baseline, package/interpreter/lock hashes and canonical default commit; no dependency-install path in programme",
+          "verification_id": "VR1"
+        }
+      ],
+      "verification_refs": [
+        "VR1"
+      ]
+    },
+    {
+      "category": "functional",
+      "evidence": [
+        {
+          "evidence_id": "ER2",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "experiments.py; verifiers.py; PLAN.md; LEDGER.md",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Reviewed sparse/decimal formulations and exact failure depth<=L-2; manually checked all296 denominator cube endpoints from live certificate",
+          "supports_requirement_ids": [
+            "R2"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER2"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "experiments.py; verifiers.py; PLAN.md; LEDGER.md"
+          ],
+          "description": "experiments.py; verifiers.py; PLAN.md; LEDGER.md",
+          "implementation_id": "IR2",
+          "requirement_ids": [
+            "R2"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR2"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Retain original full divisibility and same-position domain, equality endpoint and unresolved status",
+      "requirement_id": "R2",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER2"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R2"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Reviewed sparse/decimal formulations and exact failure depth<=L-2; manually checked all296 denominator cube endpoints from live certificate",
+          "verification_id": "VR2"
+        }
+      ],
+      "verification_refs": [
+        "VR2"
+      ]
+    },
+    {
+      "category": "scope",
+      "evidence": [
+        {
+          "evidence_id": "ER3",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "PLAN.md; specs.json; FAILED_APPROACHES.md; LEDGER.md",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "All five mandates and six fixed-domain batches present; finite tables and cap64 cannot promote theorem status",
+          "supports_requirement_ids": [
+            "R3"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER3"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "PLAN.md; specs.json; FAILED_APPROACHES.md; LEDGER.md"
+          ],
+          "description": "PLAN.md; specs.json; FAILED_APPROACHES.md; LEDGER.md",
+          "implementation_id": "IR3",
+          "requirement_ids": [
+            "R3"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR3"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Five focused mandates and six predetermined bounded specifications with separate verification",
+      "requirement_id": "R3",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER3"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R3"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "All five mandates and six fixed-domain batches present; finite tables and cap64 cannot promote theorem status",
+          "verification_id": "VR3"
+        }
+      ],
+      "verification_refs": [
+        "VR3"
+      ]
+    },
+    {
+      "category": "functional",
+      "evidence": [
+        {
+          "evidence_id": "ER4",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "runner.py; worker.py; common.py; install.py; runtime/config.json",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Recomputed complete installed snapshot hashes and certificate/receipt envelope hashes; exact code revision matches published ancestor",
+          "supports_requirement_ids": [
+            "R4"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER4"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "runner.py; worker.py; common.py; install.py; runtime/config.json"
+          ],
+          "description": "runner.py; worker.py; common.py; install.py; runtime/config.json",
+          "implementation_id": "IR4",
+          "requirement_ids": [
+            "R4"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR4"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Stable code and input/environment provenance; atomic output; no autonomous code updates",
+      "requirement_id": "R4",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER4"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R4"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Recomputed complete installed snapshot hashes and certificate/receipt envelope hashes; exact code revision matches published ancestor",
+          "verification_id": "VR4"
+        }
+      ],
+      "verification_refs": [
+        "VR4"
+      ]
+    },
+    {
+      "category": "functional",
+      "evidence": [
+        {
+          "evidence_id": "ER5",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "runner.py; worker.py; test_programme.py; evidence/pytest.xml",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Reviewed repaired source and targeted regressions: saved rows cannot be recomputed; orphan descendant killed; cleanup monitoring failure pauses and retains reservation; UUID leases",
+          "supports_requirement_ids": [
+            "R5"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER5"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "runner.py; worker.py; test_programme.py; evidence/pytest.xml"
+          ],
+          "description": "runner.py; worker.py; test_programme.py; evidence/pytest.xml",
+          "implementation_id": "IR5",
+          "requirement_ids": [
+            "R5"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR5"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Transactional claim, one dispatcher, true checkpoint reuse, safe group cleanup and persistent recovery",
+      "requirement_id": "R5",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER5"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R5"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Reviewed repaired source and targeted regressions: saved rows cannot be recomputed; orphan descendant killed; cleanup monitoring failure pauses and retains reservation; UUID leases",
+          "verification_id": "VR5"
+        }
+      ],
+      "verification_refs": [
+        "VR5"
+      ]
+    },
+    {
+      "category": "operational",
+      "evidence": [
+        {
+          "evidence_id": "ER6",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "monitor.py; runner.py; install.py; runtime/state.sqlite3; runtime/status.json",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Read-only SQLite integrity OK;610.8318485412747seconds charged with600second commissioning reserve, no active job; fixed one worker; code has only HA network probe and no model/solver installs",
+          "supports_requirement_ids": [
+            "R6"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER6"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "monitor.py; runner.py; install.py; runtime/state.sqlite3; runtime/status.json"
+          ],
+          "description": "monitor.py; runner.py; install.py; runtime/state.sqlite3; runtime/status.json",
+          "implementation_id": "IR6",
+          "requirement_ids": [
+            "R6"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR6"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Shared conservative resource/daily budgets, host service monitoring, zero autonomous models or additional spending",
+      "requirement_id": "R6",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER6"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R6"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Read-only SQLite integrity OK;610.8318485412747seconds charged with600second commissioning reserve, no active job; fixed one worker; code has only HA network probe and no model/solver installs",
+          "verification_id": "VR6"
+        }
+      ],
+      "verification_refs": [
+        "VR6"
+      ]
+    },
+    {
+      "category": "regression",
+      "evidence": [
+        {
+          "evidence_id": "ER7",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "test_programme.py; evidence/pytest.xml; evidence/pilot.json; evidence/snakemake-noop.log",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Inspected25passing-test XML and test bodies, real recovery/no-recompute test, controls and -O rejection; observed actual Snakemake pilot/no-op artifacts",
+          "supports_requirement_ids": [
+            "R7"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER7"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "test_programme.py; evidence/pytest.xml; evidence/pilot.json; evidence/snakemake-noop.log"
+          ],
+          "description": "test_programme.py; evidence/pytest.xml; evidence/pilot.json; evidence/snakemake-noop.log",
+          "implementation_id": "IR7",
+          "requirement_ids": [
+            "R7"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR7"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Meaningful acceptance with independent arithmetic, positive/negative controls, corruption rejection under optimization and fault tests",
+      "requirement_id": "R7",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER7"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R7"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Inspected25passing-test XML and test bodies, real recovery/no-recompute test, controls and -O rejection; observed actual Snakemake pilot/no-op artifacts",
+          "verification_id": "VR7"
+        }
+      ],
+      "verification_refs": [
+        "VR7"
+      ]
+    },
+    {
+      "category": "functional",
+      "evidence": [
+        {
+          "evidence_id": "ER8",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "runtime/results/denominator-table*.json; runtime/results/overlap-small*.json; runtime/logs/2.log; runtime/logs/3.log",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "296ordered denominator rows checked by reviewer endpoint arithmetic;17476short words covered in launched overlap batch; producer and materially different verifier receipts match hashes",
+          "supports_requirement_ids": [
+            "R8"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER8"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "runtime/results/denominator-table*.json; runtime/results/overlap-small*.json; runtime/logs/2.log; runtime/logs/3.log"
+          ],
+          "description": "runtime/results/denominator-table*.json; runtime/results/overlap-small*.json; runtime/logs/2.log; runtime/logs/3.log",
+          "implementation_id": "IR8",
+          "requirement_ids": [
+            "R8"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR8"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Actual research computation and independent verification; preserve finite scope",
+      "requirement_id": "R8",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER8"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R8"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "296ordered denominator rows checked by reviewer endpoint arithmetic;17476short words covered in launched overlap batch; producer and materially different verifier receipts match hashes",
+          "verification_id": "VR8"
+        }
+      ],
+      "verification_refs": [
+        "VR8"
+      ]
+    },
+    {
+      "category": "operational",
+      "evidence": [
+        {
+          "evidence_id": "ER9",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "runtime/config.json; Library/LaunchAgents/uk.lukeroyle.a398769.programme.plist; runtime/health.json",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Auditor live launchctl print confirms correct pinned paths, interval900, runs1,last exit0; log3 and database confirm overlap-small completed and verified; HA hash/VM/collector healthy,43.693GB free, pressure2/41percent",
+          "supports_requirement_ids": [
+            "R9"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER9"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "runtime/config.json; Library/LaunchAgents/uk.lukeroyle.a398769.programme.plist; runtime/health.json"
+          ],
+          "description": "runtime/config.json; Library/LaunchAgents/uk.lukeroyle.a398769.programme.plist; runtime/health.json",
+          "implementation_id": "IR9",
+          "requirement_ids": [
+            "R9"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR9"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Activate one user-level LaunchAgent and demonstrate actual execution under healthy host conditions",
+      "requirement_id": "R9",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER9"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R9"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Auditor live launchctl print confirms correct pinned paths, interval900, runs1,last exit0; log3 and database confirm overlap-small completed and verified; HA hash/VM/collector healthy,43.693GB free, pressure2/41percent",
+          "verification_id": "VR9"
+        }
+      ],
+      "verification_refs": [
+        "VR9"
+      ]
+    },
+    {
+      "category": "delivery",
+      "evidence": [
+        {
+          "evidence_id": "ER10",
+          "freshness": "fresh",
+          "kind": "source-and-runtime-readback",
+          "observed_at": "2026-11-29T13:29:05.257693+00:00",
+          "provenance": "directly_observed",
+          "source": "README.md; PLAN.md; PR32",
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "summary": "Auditor live gh readback confirms OPEN draftPR32 head3ae2d3 onmain; includes reviewed code2f9bb4; status/pause/resume/stop/disable/removal commands present",
+          "supports_requirement_ids": [
+            "R10"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "ER10"
+      ],
+      "implementation": [
+        {
+          "artifact_identifiers": [
+            "README.md; PLAN.md; PR32"
+          ],
+          "description": "README.md; PLAN.md; PR32",
+          "implementation_id": "IR10",
+          "requirement_ids": [
+            "R10"
+          ],
+          "state": "complete"
+        }
+      ],
+      "implementation_refs": [
+        "IR10"
+      ],
+      "inferred_requirement": false,
+      "mandatory": true,
+      "notes": "",
+      "requirement": "Publish validated source and one unmerged draft PR; usable controls and boundaries documented",
+      "requirement_id": "R10",
+      "source_ids": [
+        "USER"
+      ],
+      "status": "PASS",
+      "verification": [
+        {
+          "evidence_ids": [
+            "ER10"
+          ],
+          "method": "focused independent source, artifact and live state review",
+          "observation_kind": "actual",
+          "performed_at": "2026-11-29T13:29:05.257693+00:00",
+          "requirement_ids": [
+            "R10"
+          ],
+          "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+          "status": "PASS",
+          "summary": "Auditor live gh readback confirms OPEN draftPR32 head3ae2d3 onmain; includes reviewed code2f9bb4; status/pause/resume/stop/disable/removal commands present",
+          "verification_id": "VR10"
+        }
+      ],
+      "verification_refs": [
+        "VR10"
+      ]
+    }
+  ],
+  "requirements_source": [
+    {
+      "authority": "conversation_context",
+      "description": "Luke29November2026bounded autonomous A398769 mission",
+      "observed_at": "2026-11-29T13:29:05.257693+00:00",
+      "precedence": 1,
+      "source_id": "USER",
+      "source_type": "task_prompt"
+    }
+  ],
+  "residual_work": [],
+  "schema_version": "1.0.0",
+  "tests_performed": [
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Inspected baseline, package/interpreter/lock hashes and canonical default commit; no dependency-install path in programme",
+      "verification_id": "VR1"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Reviewed sparse/decimal formulations and exact failure depth<=L-2; manually checked all296 denominator cube endpoints from live certificate",
+      "verification_id": "VR2"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "All five mandates and six fixed-domain batches present; finite tables and cap64 cannot promote theorem status",
+      "verification_id": "VR3"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Recomputed complete installed snapshot hashes and certificate/receipt envelope hashes; exact code revision matches published ancestor",
+      "verification_id": "VR4"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Reviewed repaired source and targeted regressions: saved rows cannot be recomputed; orphan descendant killed; cleanup monitoring failure pauses and retains reservation; UUID leases",
+      "verification_id": "VR5"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Read-only SQLite integrity OK;610.8318485412747seconds charged with600second commissioning reserve, no active job; fixed one worker; code has only HA network probe and no model/solver installs",
+      "verification_id": "VR6"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Inspected25passing-test XML and test bodies, real recovery/no-recompute test, controls and -O rejection; observed actual Snakemake pilot/no-op artifacts",
+      "verification_id": "VR7"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "296ordered denominator rows checked by reviewer endpoint arithmetic;17476short words covered in launched overlap batch; producer and materially different verifier receipts match hashes",
+      "verification_id": "VR8"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Auditor live launchctl print confirms correct pinned paths, interval900, runs1,last exit0; log3 and database confirm overlap-small completed and verified; HA hash/VM/collector healthy,43.693GB free, pressure2/41percent",
+      "verification_id": "VR9"
+    },
+    {
+      "method": "focused independent source, artifact and live state review",
+      "observation_kind": "actual",
+      "state_identifier": "code:2f9bb49467d1ee936d96878e695b530b1f07b8da;runtime:launchd-run1;pr32:3ae2d30385a554a763cdfd04996db855c93a3489",
+      "status": "PASS",
+      "summary": "Auditor live gh readback confirms OPEN draftPR32 head3ae2d3 onmain; includes reviewed code2f9bb4; status/pause/resume/stop/disable/removal commands present",
+      "verification_id": "VR10"
+    }
+  ],
+  "unsupported_completion_claims": [],
+  "verdict": "ACCEPTED WITH OBSERVATIONS"
+}
