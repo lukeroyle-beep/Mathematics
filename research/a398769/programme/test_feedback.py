@@ -212,3 +212,33 @@ def test_reason_requires_fresh_artifact_and_exact_hash(live):
     other=begin(live,now=1007)['cycle_id'];event=s.feedback_action(live,other,'inbox',now=1008)['events'][0]['id'];claim(live,other,event,now=1009)
     value=decision(live,event,'reason',ident='stale-artifact');value['finding']=finding['id'];receipt=review(live,value);receipt['finding_sha256']=digest(finding)
     with pytest.raises(Discrepancy,match='fresh reviewed artifact'):resolve(live,other,value,receipt,now=1010)
+
+
+def test_reconsideration_due_at_next_calendar_review_including_legacy(live):
+    import datetime as dt
+    c=read(live/'config.json');c['autonomy_policy']['cadence_seconds']=43200;atomic(live/'config.json',c)
+    started=dt.datetime(2026,12,3,20,21,tzinfo=dt.timezone.utc).timestamp()
+    cycle=begin(live,now=started)['cycle_id']
+    event=s.feedback_action(live,cycle,'inbox',now=started+1)['events'][0]['id'];claim(live,cycle,event,now=started+2)
+    result=resolve(live,cycle,decision(live,event,'defer'),now=started+3)
+    expected=dt.datetime(2026,12,4,8,tzinfo=dt.timezone.utc).timestamp()
+    require(result['reconsider_at']==expected,'calendar review skipped')
+    db=runner.connect(live)
+    with db:
+        db.execute('update feedback_decisions set reconsider_at=?',(started+43200,))
+        f.sync(live,db,expected)
+    rows=f.pending(db);require(len(rows)==1,'legacy deferred question missed next review')
+    require(__import__('json').loads(rows[0]['payload'])['reconsider_at']==expected,'legacy due time not aligned')
+    db.close()
+
+
+def test_already_captured_legacy_reconsideration_identity_is_preserved(live):
+    cycle=begin(live)['cycle_id'];event=pending(live,cycle)[0]['id'];claim(live,cycle,event)
+    resolve(live,cycle,decision(live,event,'defer'))
+    db=runner.connect(live)
+    payload={'decision':'decision-1','next_question':'Retained legacy question','reconsider_at':9999,'generation':0}
+    with db:ident=f.add(db,'reconsideration','decision-1',payload,9999)
+    with db:f.sync(live,db,10000)
+    row=f.pending(db)[0]
+    require(row['id']==ident and __import__('json').loads(row['payload'])==payload,'captured legacy identity rewritten')
+    db.close()

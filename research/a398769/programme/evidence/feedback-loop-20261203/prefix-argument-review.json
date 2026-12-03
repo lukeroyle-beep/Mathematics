@@ -1,0 +1,56 @@
+{
+  "accepted": true,
+  "classification": "independently reviewed ordinary algebra; not Lean formalization",
+  "document_name": "moving-prefix-lemma.md",
+  "document_sha256": "10c23c26955ddd69922f54139357b94d84dcec72a7afe3e2b9403e03efb8a97a",
+  "independent": true,
+  "independent_controls": {
+    "artifact": "prefix-argument-controls.json",
+    "cases": 28,
+    "coverage": [
+      "a37 with p2 andp21",
+      "a43 with p2 andp27",
+      "a49 with p2,p29 andp33",
+      "k0,1,233,467 for every selected(a,p) pair"
+    ],
+    "evidence_role": "Bounded review controls supplement the general algebra, not proof by finite enumeration and not live scheduled generations.",
+    "method": "Reconstruct theta by modular seventh-root exponent and kappa prefixes by ternary digit lifting, independently enumerate the unique seven-adic t, and verify the entire claimed partial divisor through decimal-block concatenation. No producer implementation imported.",
+    "negative_controls": "All28 corrupted t+1 residues rejected; known a49,p29,k0 andk467 nonzero full-sum residues reproduced.",
+    "positive_control": "Nonzero original-predicate control111 and three literal decimal-block identities passed.",
+    "sha256": "d43e5b8442c23501b9a982a78da62da3107196a7a85933e06ba39e4a3fd29b10"
+  },
+  "limitations": [
+    "No live G1/G2 result, unattended execution, runtime activation or Site deployment is certified by this receipt.",
+    "The constructed words need not use the actual full-precision representative s_a; the remaining ternary precision is unproved.",
+    "Coprimality gcd(L,s)=1 is not established. An argument using that extra condition remains possible.",
+    "Increment468 is not covered; its separate range switch remains intact.",
+    "The seven-adic exponent is fixed at5, not the inclusive witness thresholdL-2. No full PS|n witness, exclusion or universal deadline follows.",
+    "The argument depends on the retained ordinary kappa/logarithm derivation; no new Lean proof or axiom audit is claimed."
+  ],
+  "observations": [
+    "When publishing, describe the constructions as hypothetical in-range decimal words with a partial divisor; avoid presenting them as actual full-sum survivors."
+  ],
+  "proof_checks": [
+    "10^6 generates the order2401 subgroup1+7Z modulo7^5 because v7(10^6-1)=1; the target(7*10^L-25)/(18*1000) is1 modulo7. Thus e exists for every permitted a, independently of any live phase-table result.",
+    "Writing s=3+6(h_r+3^(p-1)t+(D/3)k) gives a linear t congruence with coefficient invertible modulo2401; this proves existence and uniqueness of the least t.",
+    "For p>=2 the odd kappa representative is15 modulo18, including r15 at p2. The strict bound r<2P0 and t<=2400 imply b<4802P0<2D because D/P0>=6561.",
+    "For k<=467, s<2D(k+1)<=936D<L since L=(6561D+4)/7 and6561>6552. Both lower endpoints and parity are retained.",
+    "The added terms are divisible by3^p. The logarithm isometry gives v3(10^s-C)>=p+2; v3(C_L-C)=a>p+2 preserves that lower bound; multiplication by18 and division by9 give3^(p+2)|n.",
+    "The same decimal word ends in75, so25|n. Together with7^5|n these pairwise-coprime factors yield the full claimed partial product.",
+    "At p=a-16 the proven sum factor is3^(a-14), leaving14 digits of required sum precision unestablished. The predecessor gap has8 digits and the increment contributes6; no claim of exact valuation is made."
+  ],
+  "reference_file_sha256": {
+    "five-seven/power-three-carry/ONE_STEP.md": "f29d06108f6ffb4ed760ff580d1894cf371edc8f390fd68b9ea34e7aeea5837c",
+    "five-seven/power-three/INDIVIDUAL.md": "1e73b779f962373edbc07b4c0bc6c05c0a9b0d4ad896f98d4c3ca5e97c56d8ce",
+    "programme/INCREMENT_BOUNDARY.md": "e33d7dc443d72576e3a85e4c07f93bf9ca1e6a96fcb1d885db67db9913a6d658",
+    "programme/LOCAL_INFORMATION.md": "957b589f191dd32d43afcf62691affe8019dfe3b503c9a6437c296d6ec9ffed7"
+  },
+  "reviewed_at": "2026-12-03T20:29:39.233678+00:00",
+  "reviewer": "prefix-argument-review",
+  "scope": {
+    "conclusion": "There is a unique least t modulo2401 giving the stated hypothetical in-range position, prefix congruence and partial divisor25*3^(p+2)*7^5 of the same original decimal n.",
+    "exponents": "a=31+6u, a>=37",
+    "increments": "every integer k in[0,467]",
+    "prefix_precision": "integer2<=p<=a-16"
+  }
+}

@@ -24,8 +24,8 @@ pinned mathematics URLs. Actions are:
 - `reason`: bind a completed independently reviewed finding and its exact hash.
   Retain a concrete next question for automatic reconsideration.
 - `defer`: identify the specific missing implication or operational blocker,
-  with independent review and an explicit next question. It becomes due after
-  one controller cadence; no new user prompt is required.
+  with independent review and an explicit next question. It becomes due at
+  the next scheduled controller review; no new user prompt is required.
 - `wait`: only for a quiet cycle with an existing unfinished feedback assignment.
   It cannot acknowledge new evidence. It requires no new model review.
 

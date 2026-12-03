@@ -1,0 +1,81 @@
+{
+  "accepted": true,
+  "changed_executable_files": [
+    "feedback.py",
+    "test_feedback.py"
+  ],
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "10106991ebe26c4f8b8e104203ec068a10c38b99bd8e6a7e40e389e4557934f6",
+    "campaign.py": "ac1f50f1d75f2f4c388babd82b75d11c157bbfb084a08917d76a001c3b99e52e",
+    "common.py": "2f4a8709d81c56b9b8bcee5de8f1830bbcca5d58acab3355102262004405a9b7",
+    "exclusive.py": "ff45d5db59f474b42f6a3e7cb6dcc497c9f2bf65a6db3a59711eade1cff7ffd8",
+    "experiments.py": "445e359c6dfbe82a15bf151dcde22104c9c8e45f11cc74f1207a1d62f49dee17",
+    "feedback.py": "3cb446821f2e74525e401643c4fdc6b9e2e2dfeb26bea4ee5d85347dd0a515ce",
+    "health_decoupling.py": "7065cc187dfa35a5aa17043e4c69168aa4f9ebeff8c52e6f409818212534d586",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "local_information.py": "85b33fbd5b01ae83ceafd09b67b428df532c0945eab118fd71cfe95627e0fea8",
+    "local_information_verifier.py": "03a8e30fbad7930b5aa51d3941a0231dc046dbea4be14a995fe9bf0e9b3bfdf0",
+    "maintenance.py": "c1e8de83a90bb9ff21921f3531a152fb9cfe074a96f80da8fe37de1d07c70558",
+    "model_route.py": "8fabcfed79c5c96a528663ab828eed4c58f9a3d4f28a8a7f2765dcf5b4eff0da",
+    "monitor.py": "32b16466ae93307f91bc83f17ec777d6e017de478a9c5e47e62d2554f7f77742",
+    "runner.py": "218ae95195ccc7d28bd894d37847fcec523d335076a2cc79299afa1687f3302f",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "supervisor.py": "fdbd292df148997931c6f58a059a4fe1f39c9f797125a913a50c98cadc394a16",
+    "test_autonomous_health.py": "128f65bcf7833e955b41e2e7805235bc74284af481b24608a275135468697638",
+    "test_campaign.py": "9aa295818359a84a59344707072832f3ead28bc70206f7f844e7a49b21f900af",
+    "test_feedback.py": "b2e004793d78a80d6adbcc0a618cd62825c6ba7cca2ef8dd6106e5704b1d7108",
+    "test_health_decoupling.py": "1a7a75daee0c442e74db0cc292eb50ed4fb39b222de2f324a2a9648fa01f1ae8",
+    "test_local_information.py": "74e861e9f2dac0e57d5f1a949339e2ca5d5e89f92de3a2b704039d0594657c34",
+    "test_policy_activation.py": "4e950b9e0f6053ebaabff35dd912957c17a0711550af5861f29f08096950eda6",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "test_supervisor.py": "425859d4321bf47a14300835dcbb9f55648dbcf98b6d2a27b636d27f554e3e94",
+    "verifiers.py": "64d2744ca601c62d3dd4bb66049b703218aa80817f00046b144c5163a069e8fe",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "independent": true,
+  "limitations": [
+    "Source acceptance only; no live activation is certified by this receipt.",
+    "Activate only after existing b7e2dc9-source work reaches an allowed terminal state under the ordinary immutable cutover rules.",
+    "The predecessor runtime/source acceptance remains a separate retained receipt.",
+    "No new mathematical result, source-bound live decision, unattended generation or Site deployment is accepted here."
+  ],
+  "optimized_tests_passed": true,
+  "predecessor_review_sha256": "565c88a367abba76d395593d4350b43526380eb0ac76145eb34f1ece8ea5022a",
+  "resolved_findings": [
+    "A20:21 decision is due at08:00 next morning rather than08:21 after the scheduled review.",
+    "Captured legacy reconsideration identity is not recomputed under the corrected calendar policy."
+  ],
+  "review_event": "controller-fadebc6bb5c04e4abe9aa4921dc47867:review-4",
+  "reviewed_at": "2026-12-03T20:26:40.935015+00:00",
+  "reviewed_document_hashes": {
+    "AUTONOMOUS.md": "6319b2a73ee6a72d2c220ac2d05970189a3642fe8341907832ef5ff239eb95d0",
+    "FEEDBACK.md": "d3c59961a34ad1afb18b7ed83c1af8f1e254541dfbc5220af841261c99123594",
+    "LOCAL_INFORMATION.md": "957b589f191dd32d43afcf62691affe8019dfe3b503c9a6437c296d6ec9ffed7"
+  },
+  "reviewer": "feedback-code-review",
+  "scope": [
+    "New deferred/reasoning decisions become due at the next actual Europe/London controller review using the existing next_review function.",
+    "Uncaptured legacy reconsiderations use the earlier of the retained deadline and next scheduled review, without rewriting the stored decision or timer.",
+    "Already captured reconsideration events preserve their exact payload and event identity, including pending or resolved historical records.",
+    "Assignment provenance, worker queue, attempt history and mathematical algorithms remain unchanged."
+  ],
+  "snapshot_manifest_sha256": "2d78767df25431fd3cba64a0965200e93cc33f3cab02b7c625647354d1812efe",
+  "tests": {
+    "independent_targeted": {
+      "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest -q research/a398769/programme/test_feedback.py -k 'calendar or legacy or reconsider'",
+      "observation": "Executed independently against the candidate; four tests passed.",
+      "passed": 4,
+      "selection": "calendar or legacy or reconsider"
+    },
+    "normal": {
+      "passed": 188,
+      "report_sha256": "a411f525270b249d82ac6de2a0160124f2aa14aa0b5a4a4dbf356d5883f4eaa1"
+    },
+    "optimized": {
+      "passed": 188,
+      "report_sha256": "e65008e56f323e854a528a645a30248a8f17b63ba446cb86ffd6efb30f7676ea"
+    }
+  },
+  "tests_passed": true
+}

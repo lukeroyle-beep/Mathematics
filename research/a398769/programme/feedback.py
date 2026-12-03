@@ -64,11 +64,16 @@ def sync(root,db,now):
             add(db,'verified_result',r['job'],payload,now)
         elif r['state'] in ('failed','blocked'):
             add(db,'failed_result',r['job']+':'+r['state']+':'+str(r['attempts']),{'job':r['job'],'state':r['state'],'attempts':r['attempts'],'parent_decision':r['decision'],'generation':r['generation']},now)
-    for r in db.execute('select * from feedback_decisions where reconsider_at<=?',(now,)).fetchall():
+    from supervisor import next_review,policy
+    schedule=policy(root)
+    for r in db.execute('select * from feedback_decisions where reconsider_at is not null').fetchall():
+        if db.execute("select 1 from feedback_events where kind='reconsideration' and source_key=?",(r['id'],)).fetchone():continue
+        due=min(r['reconsider_at'],next_review(r['created'],schedule))
+        if due>now:continue
         value=json.loads(r['payload'])
         origin=db.execute('select payload from feedback_events where id=?',(r['event'],)).fetchone()
         generation=json.loads(origin[0]).get('generation',0)
-        add(db,'reconsideration',r['id'],{'decision':r['id'],'next_question':value['next_question'],'reconsider_at':r['reconsider_at'],'generation':generation},now)
+        add(db,'reconsideration',r['id'],{'decision':r['id'],'next_question':value['next_question'],'reconsider_at':due,'generation':generation},now)
 
 
 def pending(db):
@@ -195,7 +200,8 @@ def resolve(root,db,cycle,value,review,now,p):
         path=Path(root)/'specs'/(spec['id']+'.json')
         if path.exists():require(read(path)==spec,'orphan successor specification drift')
         else:atomic(path,spec)
-    reconsider=now+p['cadence_seconds'] if action in ('reason','defer') else None
+    from supervisor import next_review
+    reconsider=next_review(now,p) if action in ('reason','defer') else None
     db.execute('insert into feedback_decisions values (?,?,?,?,?,?,?)',(value['id'],value['event'],cycle,json.dumps(value,sort_keys=True),digest(review) if review else None,now,reconsider))
     if action=='assign':
         for role in ('compute','verify'):
