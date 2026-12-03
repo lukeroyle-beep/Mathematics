@@ -1,0 +1,25 @@
+{
+  "evidence": [
+    {
+      "label": "Two actual verified generations and decision lineage",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/lineage.json"
+    },
+    {
+      "label": "Independent second-generation verifier receipt",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-compat-343-verify.json"
+    },
+    {
+      "label": "Reviewed moving-prefix argument and remaining precision",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/MOVING_PREFIX.md"
+    },
+    {
+      "label": "Independent ordinary-argument review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-argument-review.json"
+    }
+  ],
+  "id": "2026-12-03-local-information-conclusion",
+  "source_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "status": "reviewed",
+  "summary": "The exact seven-adic phase map has 343 verified affine-bijection rows. Its returned result justified the different fixed-prefix compatibility assignment, which has now verified all 343 phases and 468 safe increments per phase: 160,524 partial completions satisfying 25*3^31*7^5 dividing the original number. The required controls at a=49, k=0 and k=467 fail the full sum condition. Thus this local information alone cannot force a mismatch. The independently reviewed moving-prefix argument strengthens the obstruction to using any prefix through p=a-16, while still leaving 14 sum digits missing. These are hypothetical completions; actual full-precision membership and coprimality are unproved. The k=468 boundary lies outside this argument. Neither the computations nor the ordinary argument establish a full witness, a new exclusion or the universal carry deadline. The whole-length endpoint remains 1,000,002,000,000 inclusive. Retain the retired scan and uncomputed 1687 gap with its three attempts. Continue with an argument using the missing moving precision, coprimality or a justified global bound; do not launch a third finite scan by default.",
+  "title": "Two verified methods reject the limited-prefix route"
+}

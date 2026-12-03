@@ -1,0 +1,44 @@
+{
+  "accepted_live_evidence": true,
+  "attempts": [
+    {
+      "charged_seconds": 84.78187649976462,
+      "ended": 1796332810.535003,
+      "job": "prefix-compat-343",
+      "outcome": "closed",
+      "started": 1796332725.7504551
+    }
+  ],
+  "completions_per_row": 468,
+  "generation": 2,
+  "independent_decimal_block_replay": "passed for all343 rows and160524 partial completions",
+  "limitations": [
+    "Partial divisor25*3^31*7^5 only; no actual full-moving-precision representative or coprimality asserted.",
+    "This review replays the verifier on live retained evidence; it does not create a third scheduled numerical job.",
+    "Live producer provenance remains b7e even if the controller later activates a repaired source snapshot."
+  ],
+  "lineage_parent_event": "0e765307d563eca568e974697a2dc33153f79382317a6d495a57de62cd56c70d",
+  "lineage_parent_job": "phase-map-343",
+  "mandatory_full_sum_negative_controls": [
+    {
+      "F_mod9S": 1253085659096396249881215,
+      "k": 0,
+      "t": 240
+    },
+    {
+      "F_mod9S": 1972453762591316712930906,
+      "k": 467,
+      "t": 1460
+    }
+  ],
+  "observed_at": "2026-12-03T21:21:17.059046+00:00",
+  "original_predicate_controls": "passed",
+  "producer_revision": "b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74",
+  "producer_sha256": "da8d22c73dc3824e76130393af4761dca4e6e89c502b58ecae155a4735b4ca53",
+  "rows": 343,
+  "source_manifest_sha256": "e9f7f227a655544ca9cb5fd6b5466e0a2196bd7bc816742cdf26bb940bdc37fe",
+  "specification_sha256": "79b44cd36794b854e0d8645e179e7b5ec849981d6322ba4fd2cdabbe8a352a6b",
+  "successor_decision": "2026-12-03-prefix-compatibility-assignment",
+  "total_partial_completions": 160524,
+  "verifier_sha256": "a8d8a447abdb491555c370bd84a5ca9ac2c13a5e19cd1872cabcf0495a51bd6e"
+}
