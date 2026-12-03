@@ -242,3 +242,38 @@ def test_already_captured_legacy_reconsideration_identity_is_preserved(live):
     row=f.pending(db)[0]
     require(row['id']==ident and __import__('json').loads(row['payload'])==payload,'captured legacy identity rewritten')
     db.close()
+
+
+def test_reason_closes_input_and_next_cycle_carries_question(live):
+    from test_supervisor import find,review as finding_review
+    cycle=begin(live)['cycle_id'];event=pending(live,cycle)[0]['id'];claim(live,cycle,event)
+    finding=find('reviewed');s.record_finding(live,cycle,finding,finding_review(finding),now=1003)
+    value=decision(live,event,'reason');value['finding']=finding['id'];receipt=review(live,value);receipt['finding_sha256']=digest(finding)
+    result=resolve(live,cycle,value,receipt,now=1004);require(result['reconsider_at'] is None,'completed reasoning made a recurring task')
+    s.finish(live,cycle,'Completed argument',now=1005);defer_publication(live,cycle,now=1006)
+    db=runner.connect(live)
+    with db:db.execute('update feedback_decisions set reconsider_at=4604')
+    db.close()
+    other=begin(live,now=4605)['cycle_id'];events=s.feedback_action(live,other,'inbox',now=4606)['events']
+    require(len(events)==1 and events[0]['kind']=='cycle_review','legacy completed reasoning reopened')
+    payload=__import__('json').loads(events[0]['payload'])
+    require(payload['next_question']==value['next_question'] and payload['previous_decision']==value['id'],'next scientific goal lost')
+
+
+@pytest.mark.parametrize('tamper',[False,True])
+def test_quiet_cycle_preserves_verified_reason_ancestor(live,tamper):
+    from test_supervisor import find,review as finding_review
+    cycle=begin(live)['cycle_id'];event=pending(live,cycle)[0]['id'];claim(live,cycle,event)
+    resolve(live,cycle,decision(live,event));verified(live,'phase-map-343')
+    event=s.feedback_action(live,cycle,'inbox',now=1004)['events'][0]['id'];claim(live,cycle,event,now=1005)
+    finding=find('reviewed');s.record_finding(live,cycle,finding,finding_review(finding),now=1006)
+    value=decision(live,event,'reason',ident='phase-reason');value['finding']=finding['id'];receipt=review(live,value);receipt['finding_sha256']=digest(finding)
+    resolve(live,cycle,value,receipt,now=1007);s.finish(live,cycle,'Reasoned from verified phase map',now=1008);defer_publication(live,cycle,now=1009)
+    other=begin(live,now=1010)['cycle_id'];event=s.feedback_action(live,other,'inbox',now=1011)['events'][0]['id'];claim(live,other,event,now=1012)
+    value=decision(live,event,ident='next-cycle-prefix',kind='prefix-compat')
+    if tamper:
+        atomic(live/'results'/'phase-map-343.json',envelope({'tampered':True}))
+        with pytest.raises(Discrepancy,match='hash drift'):resolve(live,other,value,now=1013)
+    else:
+        resolve(live,other,value,now=1013)
+        require(s.status(live)['feedback']['assignments'][-1]['generation']==2,'quiet-cycle successor lost generation')

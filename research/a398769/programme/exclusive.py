@@ -53,5 +53,9 @@ def peer_guard(base=PDAC):
                         yield None
                         return
                     inherited.append(stream.fileno())
-        require(not peer_processes(base), "PDAC process/descendant ownership unresolved; exclusive dispatch refused")
+        # A known live peer remains exclusive even if it has released its locks.
+        # Defer until it exits; an observation failure still raises and holds.
+        if peer_processes(base):
+            yield None
+            return
         yield tuple(inherited)

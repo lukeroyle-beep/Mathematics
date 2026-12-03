@@ -170,7 +170,14 @@ def test_peer_lock_and_orphan_ownership(tmp_path,monkeypatch):
         fcntl.flock(held,fcntl.LOCK_EX|fcntl.LOCK_NB)
         with exclusive.peer_guard(base) as available:require(not available,"peer lock ignored")
     monkeypatch.setattr(exclusive,"peer_processes",lambda base:[12345])
-    with pytest.raises(Discrepancy,match="descendant"):
+    with exclusive.peer_guard(base) as available:
+        require(available is None,"live peer process admitted work")
+    monkeypatch.setattr(exclusive,"peer_processes",lambda base:[])
+    with exclusive.peer_guard(base) as available:
+        require(bool(available),"exited peer prevented later admission")
+    def unknown(base):raise Discrepancy("unmeasurable same-user process ownership")
+    monkeypatch.setattr(exclusive,"peer_processes",unknown)
+    with pytest.raises(Discrepancy,match="unmeasurable"):
         with exclusive.peer_guard(base):pass
 
 

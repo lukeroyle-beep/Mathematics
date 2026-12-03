@@ -22,7 +22,8 @@ pinned mathematics URLs. Actions are:
   generation link commit together. Files written before a crash are reusable
   only if identical. Existing jobs and scientific identities cannot be reset.
 - `reason`: bind a completed independently reviewed finding and its exact hash.
-  Retain a concrete next question for automatic reconsideration.
+  Close that input and retain a concrete next question for the next quiet
+  controller cycle. A completed reasoning step is not repeatedly reopened.
 - `defer`: identify the specific missing implication or operational blocker,
   with independent review and an explicit next question. It becomes due at
   the next scheduled controller review; no new user prompt is required.

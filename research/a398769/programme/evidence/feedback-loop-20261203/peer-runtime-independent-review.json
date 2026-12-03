@@ -1,0 +1,83 @@
+{
+  "accepted": true,
+  "changed_executable_files": [
+    "exclusive.py",
+    "test_campaign.py"
+  ],
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "10106991ebe26c4f8b8e104203ec068a10c38b99bd8e6a7e40e389e4557934f6",
+    "campaign.py": "ac1f50f1d75f2f4c388babd82b75d11c157bbfb084a08917d76a001c3b99e52e",
+    "common.py": "2f4a8709d81c56b9b8bcee5de8f1830bbcca5d58acab3355102262004405a9b7",
+    "exclusive.py": "fd2e2567afa4887a5bb003eeafaceeb303590285b4086971d0953b132939af92",
+    "experiments.py": "445e359c6dfbe82a15bf151dcde22104c9c8e45f11cc74f1207a1d62f49dee17",
+    "feedback.py": "0c630f55c892c4be6604cfc020cc3e06a87cec5a329eeee04cc80a7679ace608",
+    "health_decoupling.py": "7065cc187dfa35a5aa17043e4c69168aa4f9ebeff8c52e6f409818212534d586",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "local_information.py": "85b33fbd5b01ae83ceafd09b67b428df532c0945eab118fd71cfe95627e0fea8",
+    "local_information_verifier.py": "03a8e30fbad7930b5aa51d3941a0231dc046dbea4be14a995fe9bf0e9b3bfdf0",
+    "maintenance.py": "c1e8de83a90bb9ff21921f3531a152fb9cfe074a96f80da8fe37de1d07c70558",
+    "model_route.py": "8fabcfed79c5c96a528663ab828eed4c58f9a3d4f28a8a7f2765dcf5b4eff0da",
+    "monitor.py": "32b16466ae93307f91bc83f17ec777d6e017de478a9c5e47e62d2554f7f77742",
+    "runner.py": "218ae95195ccc7d28bd894d37847fcec523d335076a2cc79299afa1687f3302f",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "supervisor.py": "fdbd292df148997931c6f58a059a4fe1f39c9f797125a913a50c98cadc394a16",
+    "test_autonomous_health.py": "128f65bcf7833e955b41e2e7805235bc74284af481b24608a275135468697638",
+    "test_campaign.py": "cb5d4851b843ddd3b391d6d93131872156f6ed246190c17c4c5136ff1533886a",
+    "test_feedback.py": "59e687c92f3b4107bbf5a79374553d5f11c2cdbd751e4dc532ac33293fdf5dcf",
+    "test_health_decoupling.py": "1a7a75daee0c442e74db0cc292eb50ed4fb39b222de2f324a2a9648fa01f1ae8",
+    "test_local_information.py": "74e861e9f2dac0e57d5f1a949339e2ca5d5e89f92de3a2b704039d0594657c34",
+    "test_policy_activation.py": "4e950b9e0f6053ebaabff35dd912957c17a0711550af5861f29f08096950eda6",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "test_supervisor.py": "425859d4321bf47a14300835dcbb9f55648dbcf98b6d2a27b636d27f554e3e94",
+    "verifiers.py": "64d2744ca601c62d3dd4bb66049b703218aa80817f00046b144c5163a069e8fe",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "independent": true,
+  "limitations": [
+    "Source acceptance only; this does not certify immutable activation or a successful second-generation run.",
+    "The one-time recovery script is separately accepted by its exact hash; this receipt does not authorize broader clearing of integrity or operator holds.",
+    "Known peer processes continue to forbid all computation until absent.",
+    "Ordinary no-unfinished-work activation requirements still apply."
+  ],
+  "optimized_tests_passed": true,
+  "prior_review_references": {
+    "calendar-independent-review.json": "b352213658d30e3edc93b8d050226fccd9adf725e23eca7b6ae17e3b589ef606",
+    "final-runtime-independent-review.json": "dedc633dd06e280b80c7bf7500535b3fe743dfebfcfda4c69b140f47667aa8b2",
+    "peer-recovery-review.json": "50396e5aa0840aa6bf7a5dcf5643b969728a07cba18e1c9a4493677290c99e6d",
+    "prefix-argument-review.json": "7c29dbd344377752b2b9341de3b9d8f1802a94209954e472cb9d445caa3ebbdb",
+    "runtime-independent-review.json": "565c88a367abba76d395593d4350b43526380eb0ac76145eb34f1ece8ea5022a"
+  },
+  "review_event": "controller-fadebc6bb5c04e4abe9aa4921dc47867:review-7",
+  "reviewed_at": "2026-12-03T21:14:31.389387+00:00",
+  "reviewed_document_hashes": {
+    "AUTONOMOUS.md": "6319b2a73ee6a72d2c220ac2d05970189a3642fe8341907832ef5ff239eb95d0",
+    "FEEDBACK.md": "ce81d1dfdcdbe970b62ebad6f5297849353fd412efe94329baf42d9763148723",
+    "LOCAL_INFORMATION.md": "957b589f191dd32d43afcf62691affe8019dfe3b503c9a6437c296d6ec9ffed7",
+    "MOVING_PREFIX.md": "10c23c26955ddd69922f54139357b94d84dcec72a7afe3e2b9403e03efb8a97a"
+  },
+  "reviewer": "feedback-code-review",
+  "scope": [
+    "A positively observed live peer now yields the same non-admitting busy outcome as a held peer lock.",
+    "The existing dispatcher retries normal peer-busy conditions at its next scheduled wake, before numerical attempt/coordination reservation.",
+    "Peer ownership uncertainty, AccessDenied for same-user ownership and missing required paths/locks remain exceptions; no uncertainty is converted into permission.",
+    "Lock acquisition, inherited lock descriptors, orphan-peer exclusion, mathematical algorithms, provenance, worker limits and attempts are unchanged."
+  ],
+  "snapshot_manifest_sha256": "7bfd194602f1068d2465ede2cc0fb710e4c62ac350b7875b1397c0d1150f8f7c",
+  "tests": {
+    "independent_targeted": {
+      "cases": "Held lock refuses; known live peer refuses; absent peer admits; unmeasurable ownership raises.",
+      "passed": 1,
+      "selection": "test_peer_lock_and_orphan_ownership"
+    },
+    "normal": {
+      "passed": 191,
+      "report_sha256": "828b8a94bf903ef72b1d8b6970b9ca798751bf9188815e28786e0313f83c406f"
+    },
+    "optimized": {
+      "passed": 191,
+      "report_sha256": "1aaf3a4808c168c478f007074e5d5380e32b8d2a082e57bf5f9262d55fdce071"
+    }
+  },
+  "tests_passed": true
+}

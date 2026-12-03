@@ -67,6 +67,9 @@ def sync(root,db,now):
     from supervisor import next_review,policy
     schedule=policy(root)
     for r in db.execute('select * from feedback_decisions where reconsider_at is not null').fetchall():
+        # A completed reasoning step closes its input. Its next question is the
+        # quiet-cycle cursor, not an endless duplicate reconsideration task.
+        if json.loads(r['payload'])['action']!='defer':continue
         if db.execute("select 1 from feedback_events where kind='reconsideration' and source_key=?",(r['id'],)).fetchone():continue
         due=min(r['reconsider_at'],next_review(r['created'],schedule))
         if due>now:continue
@@ -84,7 +87,15 @@ def inbox(root,db,cycle,now):
     sync(root,db,now)
     # A quiet cycle still needs an accountable continuation, wait, or blocker.
     if not pending(db) and not db.execute('select 1 from feedback_decisions where cycle=?',(cycle,)).fetchone():
-        add(db,'cycle_review',cycle,{'cycle':cycle},now)
+        payload={'cycle':cycle}
+        previous=db.execute('select * from feedback_decisions order by created desc,rowid desc limit 1').fetchone()
+        if previous:
+            value=json.loads(previous['payload'])
+            origin=db.execute('select payload from feedback_events where id=?',(previous['event'],)).fetchone()
+            assignment=db.execute('select generation from feedback_assignments where decision=?',(previous['id'],)).fetchone()
+            payload.update(previous_decision=previous['id'],next_question=value['next_question'],
+                           generation=assignment[0] if assignment else json.loads(origin[0]).get('generation',0))
+        add(db,'cycle_review',cycle,payload,now)
     return pending(db)
 
 
@@ -132,10 +143,11 @@ def validate_decision(value,review,config,now,p):
 def evidence_ancestor(db,event):
     """Follow retained reconsiderations back to the evidence they deferred."""
     seen=set()
-    while event['kind']=='reconsideration':
+    while event['kind']=='reconsideration' or (event['kind']=='cycle_review' and 'previous_decision' in json.loads(event['payload'])):
         require(event['id'] not in seen and len(seen)<1000,'invalid reconsideration ancestry')
         seen.add(event['id'])
-        parent=json.loads(event['payload'])['decision']
+        payload=json.loads(event['payload'])
+        parent=payload['decision'] if event['kind']=='reconsideration' else payload['previous_decision']
         decision=db.execute('select event from feedback_decisions where id=?',(parent,)).fetchone()
         require(decision is not None,'missing reconsideration decision')
         event=db.execute('select * from feedback_events where id=?',(decision[0],)).fetchone()
@@ -201,7 +213,7 @@ def resolve(root,db,cycle,value,review,now,p):
         if path.exists():require(read(path)==spec,'orphan successor specification drift')
         else:atomic(path,spec)
     from supervisor import next_review
-    reconsider=next_review(now,p) if action in ('reason','defer') else None
+    reconsider=next_review(now,p) if action=='defer' else None
     db.execute('insert into feedback_decisions values (?,?,?,?,?,?,?)',(value['id'],value['event'],cycle,json.dumps(value,sort_keys=True),digest(review) if review else None,now,reconsider))
     if action=='assign':
         for role in ('compute','verify'):
@@ -225,5 +237,5 @@ def finish_guard(root,db,cycle,now,outcome):
 
 def status(db):
     return {'pending':[{'id':r['id'],'kind':r['kind'],'state':r['state'],'owner':r['owner'],'payload':json.loads(r['payload'])} for r in pending(db)],
-            'decisions':[{'id':r['id'],'event':r['event'],'cycle':r['cycle'],'created':r['created'],'reconsider_at':r['reconsider_at'],'decision':json.loads(r['payload'])} for r in db.execute('select * from feedback_decisions order by created desc limit 30')],
+            'decisions':[{'id':r['id'],'event':r['event'],'cycle':r['cycle'],'created':r['created'],'reconsider_at':r['reconsider_at'] if json.loads(r['payload'])['action']=='defer' else None,'decision':json.loads(r['payload'])} for r in db.execute('select * from feedback_decisions order by created desc limit 30')],
             'assignments':[dict(r) for r in db.execute('select a.*,j.state from feedback_assignments a join jobs j on j.id=a.job order by generation,job')]}

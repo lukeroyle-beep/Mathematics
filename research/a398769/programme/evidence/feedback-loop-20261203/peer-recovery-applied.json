@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-03T21:13:54.843295+00:00",
+  "applied": true,
+  "revision": "b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74",
+  "before_control": {
+    "paused": "1",
+    "stop": "1",
+    "pause_kind": "integrity",
+    "reason": "Discrepancy: PDAC process/descendant ownership unresolved; exclusive dispatch refused"
+  },
+  "preserved_tables_sha256": "4aaff1976aa0365c0ba9a02097ffe1d94f5c12316bcd8779d1405d8967767de7",
+  "job": {
+    "id": "prefix-compat-343",
+    "state": "queued",
+    "attempts": 0,
+    "spec_hash": "79b44cd36794b854e0d8645e179e7b5ec849981d6322ba4fd2cdabbe8a352a6b"
+  },
+  "peer_absent_under_locks": true,
+  "no_manual_dispatch": true,
+  "after_control": {
+    "paused": "1",
+    "stop": "0",
+    "pause_kind": "recoverable",
+    "reason": "Reviewed transient peer hold; next scheduled wake must pass health and exclusive admission"
+  }
+}
