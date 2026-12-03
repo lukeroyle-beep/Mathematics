@@ -1,0 +1,29 @@
+{
+  "accepted": true,
+  "independent": true,
+  "limitations": [
+    "Runtime manifest registration and actual live import are pending runtime activation.",
+    "No native Site deployment or browser visual result is certified by this source receipt.",
+    "Arithmetic is independently checked by the research worker verifier; the Site importer validates receipts and does not rerun arithmetic."
+  ],
+  "node_tests_passed": 16,
+  "python_tests_passed": 25,
+  "reviewed_at": "2026-12-03T20:16:41.783434+00:00",
+  "reviewer": "feedback-code-review",
+  "scope": [
+    "Finite allowlist registration for phase-map-343 and prefix-compat-343.",
+    "Producer/verifier hash, specification, source-manifest and input-coverage checks preserved.",
+    "Explicit local-information scope prevents new diagnostics from becoming solution milestones.",
+    "Reviewed pinned source and historical PR wording, plus visible per-result scope."
+  ],
+  "source_manifest": {
+    "AUTOMATIC_UPDATES.md": "0c5f6f1904ca9793ada6625e936d53b09cdde2c05dbf79680b993fddd5ccc40d",
+    "dist/app.js": "a6e9c06df6d53d53fb0fed6831fffbbe826287da399a88581c8cefdc2560f2b1",
+    "dist/core.js": "2db7b0121d6b81979d051cbf291a89af839d8510165ca4eb52d9c2e8da04b43f",
+    "scripts/import-snapshot.py": "4838d50c6f969d03ec8723c4441881f99fd91c4b17ef3a369b9fda7f810aa1cc",
+    "scripts/prepare-update.py": "c4989e00894f5a3cca7a667de9177e24c95ace77e1c5f77ce0b04dfaa39a8aec",
+    "tests/core.test.mjs": "31c40b14241d757b15944fedc00c868f4caf8cf277341e4e1362067c04265bac",
+    "tests/test_import_snapshot.py": "9c4f7b2c8a691939dd433d29fee6ce1fa2ba7dcaf9d9df49190e963fba0fbf00"
+  },
+  "tests_independently_executed": true
+}

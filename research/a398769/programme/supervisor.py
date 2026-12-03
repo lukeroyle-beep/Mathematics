@@ -89,7 +89,7 @@ def policy(root):
     require(isinstance(hours,list) and all(type(x) is int and 0<=x<=23 for x in hours) and hours==sorted(set(hours)), "invalid review hours")
     timezone=p.get("timezone","Europe/London")
     require(timezone=="Europe/London", "unsupported controller timezone")
-    return {"enabled":p.get("enabled") is True,"cadence_seconds":cadence,"lease_seconds":lease,"automation_id":automation,"review_hours_local":hours,"timezone":timezone}
+    return {"enabled":p.get("enabled") is True,"cadence_seconds":cadence,"lease_seconds":lease,"automation_id":automation,"review_hours_local":hours,"timezone":timezone,"feedback_required":config.get("feedback_protocol")==1}
 
 
 def next_review(now,p):
@@ -142,6 +142,8 @@ def schema(db):
         db.execute("alter table controller_publication_claims add column updated real")
         db.execute("update controller_publication_claims set updated=acquired")
     db.execute("create unique index if not exists controller_native_turn on controller_runs(native_thread_id,native_turn_id) where native_thread_id is not null and native_turn_id is not null")
+    import campaign, feedback
+    campaign.schema(db);feedback.schema(db)
     db.commit()
 
 
@@ -325,6 +327,10 @@ def finish(root,cycle,summary,outcome="completed",now=None):
         active_cycle(db,cycle,now,p)
         require(not [r for r in unresolved_reviews(db) if r["cycle"]==cycle or r["event"].startswith(cycle+":")], "cannot finish with an unreconciled review")
         with db:
+            db.execute("begin immediate")
+            if p["feedback_required"]:
+                import feedback
+                feedback.finish_guard(root,db,cycle,now,outcome)
             db.execute("update controller_runs set updated=?,ended=?,state=?,summary=?,next_review=? where id=?",
                        (now,now,outcome,summary,next_review(now,p),cycle))
             db.execute("insert into controller_publication_claims(cycle,acquired,updated) values (?,?,?)",(cycle,now,now))
@@ -491,12 +497,31 @@ def close_publication(root,cycle,outcome,data_revision=None,content_sha256=None,
         return {"unchanged":False,"cycle_id":cycle,"outcome":outcome}
 
 
+def feedback_action(root,cycle,operation,event_id=None,value=None,review=None,now=None):
+    import feedback
+    now=time.time() if now is None else now
+    with session(root) as (db,p):
+        active_cycle(db,cycle,now,p)
+        require(p["feedback_required"],"reviewed feedback protocol is not activated")
+        with db:
+            db.execute("begin immediate")
+            if operation=="inbox":result={"events":feedback.inbox(root,db,cycle,now)}
+            elif operation=="claim":result=feedback.claim(db,cycle,event_id,now)
+            elif operation=="resolve":result=feedback.resolve(root,db,cycle,value,review,now,p)
+            else:raise Discrepancy("unknown feedback operation")
+            db.execute("update controller_runs set updated=? where id=?",(now,cycle))
+            event(db,now,cycle,"feedback_"+operation,{k:v for k,v in result.items() if k not in ("events","payload")})
+        export(root,db,p)
+        return result
+
+
 def status(root):
+    import feedback
     with session(root) as (db,p):
         counts={x[0]:x[1] for x in db.execute("select state,count(*) from controller_runs group by state")}
         pubs=[dict(x) for x in db.execute("select * from controller_publications order by id desc limit 10")]
         return {"autonomy":observation(db,p),"controller_accounting":{"recorded_native_turns":sum(counts.values()),"by_outcome":counts,"hard_runtime_limit_enforced":False},
-                "unresolved_reviews":unresolved_reviews(db),"publications":pubs,"publication_claims":[dict(x) for x in db.execute("select * from controller_publication_claims where released is null")],"active_cycles":[dict(x) for x in db.execute("select id,started,updated,state,native_thread_id,native_turn_id from controller_runs where state='running'")],**job_summary(db)}
+                "feedback_required":p["feedback_required"],"feedback":feedback.status(db),"unresolved_reviews":unresolved_reviews(db),"publications":pubs,"publication_claims":[dict(x) for x in db.execute("select * from controller_publication_claims where released is null")],"active_cycles":[dict(x) for x in db.execute("select id,started,updated,state,native_thread_id,native_turn_id from controller_runs where state='running'")],**job_summary(db)}
 
 
 def configure(root,automation_id,cadence_seconds,now=None):
@@ -527,6 +552,9 @@ def main():
     r=sub.add_parser("recover-cycle");r.add_argument("--cycle",required=True);r.add_argument("--receipt",type=Path,required=True)
     f=sub.add_parser("finish");f.add_argument("--cycle",required=True);f.add_argument("--summary",required=True);f.add_argument("--outcome",choices=sorted(FINISH_STATES),default="completed")
     sub.add_parser("status")
+    q=sub.add_parser("feedback-inbox");q.add_argument("--cycle",required=True)
+    q=sub.add_parser("claim-feedback");q.add_argument("--cycle",required=True);q.add_argument("--event",required=True)
+    q=sub.add_parser("resolve-feedback");q.add_argument("--cycle",required=True);q.add_argument("--decision",type=Path,required=True);q.add_argument("--review",type=Path)
     c=sub.add_parser("configure");c.add_argument("--automation-id",required=True);c.add_argument("--cadence-seconds",type=int,required=True)
     n=sub.add_parser("record-finding");n.add_argument("--cycle",required=True);n.add_argument("--finding",type=Path,required=True);n.add_argument("--review",type=Path)
     q=sub.add_parser("reserve-review");q.add_argument("--cycle",required=True);q.add_argument("--event",required=True);q.add_argument("--model",required=True)
@@ -539,6 +567,9 @@ def main():
     elif a.command=="recover-cycle":result=recover_cycle(a.runtime,a.cycle,bounded_json(a.receipt))
     elif a.command=="finish":result=finish(a.runtime,a.cycle,a.summary,a.outcome)
     elif a.command=="status":result=status(a.runtime)
+    elif a.command=="feedback-inbox":result=feedback_action(a.runtime,a.cycle,"inbox")
+    elif a.command=="claim-feedback":result=feedback_action(a.runtime,a.cycle,"claim",event_id=a.event)
+    elif a.command=="resolve-feedback":result=feedback_action(a.runtime,a.cycle,"resolve",value=bounded_json(a.decision),review=bounded_json(a.review) if a.review else None)
     elif a.command=="configure":result=configure(a.runtime,a.automation_id,a.cadence_seconds)
     elif a.command=="record-finding":result=record_finding(a.runtime,a.cycle,bounded_json(a.finding),bounded_json(a.review) if a.review else None)
     elif a.command=="reserve-review":result=reserve_review(a.runtime,a.cycle,a.event,a.model)

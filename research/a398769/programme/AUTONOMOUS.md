@@ -72,7 +72,13 @@ all reasoning uses the native Codex session and its actual available tools.
    not raw messages. `recover-cycle --cycle ID --receipt FILE` requires matching
    completed/interrupted/failed native status and a real completedAt time. If
    native termination remains unproved, defer takeover and preserve the owner.
-2. Read `control status`, verified certificates, verifier receipts, reasoning
+2. Follow [the durable feedback protocol](FEEDBACK.md): run
+   `supervisor feedback-inbox --cycle ID`, claim each pending event, and resolve
+   it with an exact independently reviewed decision. Run the inbox again after
+   returned computation. Carry out successor work or a concrete reasoning step;
+   retain specific blockers for automatic reconsideration. `finish` enforces
+   this handoff and will reject unresolved evidence or a report-only cycle.
+   Read `control status`, verified certificates, verifier receipts, reasoning
    requests, the proof-obligation ledger and failed approaches. Compare against
    the previous cycle and state the strongest supported finding, unchanged
    evidence, first unproved step, and next useful test or argument.

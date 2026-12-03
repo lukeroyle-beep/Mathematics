@@ -1,0 +1,24 @@
+✔ finite batches never change mathematical progress (0.712791ms)
+✔ milestones counted once and only with evidence (0.059ms)
+✔ accepted independently verified universal proof sets100 (0.046083ms)
+✔ accepted counterexample needs original digit test and independent verification (0.045208ms)
+✔ fresh, stale, disconnected and absent observation are distinct (0.077ms)
+✔ fresh fetch cannot renew old observation (0.599875ms)
+✔ empty queue and proposed question remain separate (0.052625ms)
+✔ finished compute awaiting verification is not counted as verified or idle verifier (0.0765ms)
+✔ stale running observation means current activity unknown (0.049959ms)
+✔ missing queue observation is unknown (0.071667ms)
+✔ snapshot downgrade and malformed schema rejected (0.288917ms)
+✔ London renders GMT and BST (8.9215ms)
+✔ paused computation is distinct from idle and stale (0.046875ms)
+✔ publication cadence does not extend current-computation freshness (0.067042ms)
+✔ supervisor activity and findings never promote solution milestones (0.101167ms)
+✔ twice-daily publication never makes old running supervision current (0.06425ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.73925

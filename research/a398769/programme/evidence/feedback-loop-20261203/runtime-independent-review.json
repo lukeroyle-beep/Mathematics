@@ -1,0 +1,87 @@
+{
+  "accepted": true,
+  "executable_manifest": {
+    "Snakefile": "8ea2163a5d9f45fb7228a8f85ece5d12925314071abf8458f538f3597ebda942",
+    "activate.py": "10106991ebe26c4f8b8e104203ec068a10c38b99bd8e6a7e40e389e4557934f6",
+    "campaign.py": "ac1f50f1d75f2f4c388babd82b75d11c157bbfb084a08917d76a001c3b99e52e",
+    "common.py": "2f4a8709d81c56b9b8bcee5de8f1830bbcca5d58acab3355102262004405a9b7",
+    "exclusive.py": "ff45d5db59f474b42f6a3e7cb6dcc497c9f2bf65a6db3a59711eade1cff7ffd8",
+    "experiments.py": "445e359c6dfbe82a15bf151dcde22104c9c8e45f11cc74f1207a1d62f49dee17",
+    "feedback.py": "2743fc274c7ce07dbb619f60463bc9fa1e9599aaed7f5de394b023a74842dae0",
+    "health_decoupling.py": "7065cc187dfa35a5aa17043e4c69168aa4f9ebeff8c52e6f409818212534d586",
+    "install.py": "d1daaf3abe49df6a14c50856e8ad03b41ba9e27471de4f27ff04d736be39fbdd",
+    "local_information.py": "85b33fbd5b01ae83ceafd09b67b428df532c0945eab118fd71cfe95627e0fea8",
+    "local_information_verifier.py": "03a8e30fbad7930b5aa51d3941a0231dc046dbea4be14a995fe9bf0e9b3bfdf0",
+    "maintenance.py": "c1e8de83a90bb9ff21921f3531a152fb9cfe074a96f80da8fe37de1d07c70558",
+    "model_route.py": "8fabcfed79c5c96a528663ab828eed4c58f9a3d4f28a8a7f2765dcf5b4eff0da",
+    "monitor.py": "32b16466ae93307f91bc83f17ec777d6e017de478a9c5e47e62d2554f7f77742",
+    "runner.py": "218ae95195ccc7d28bd894d37847fcec523d335076a2cc79299afa1687f3302f",
+    "specs.json": "226c4d36dfb51eba1a03e6c6b5bfdde85d5da0b3af975706312c4a7dcb29d996",
+    "supervisor.py": "fdbd292df148997931c6f58a059a4fe1f39c9f797125a913a50c98cadc394a16",
+    "test_autonomous_health.py": "128f65bcf7833e955b41e2e7805235bc74284af481b24608a275135468697638",
+    "test_campaign.py": "9aa295818359a84a59344707072832f3ead28bc70206f7f844e7a49b21f900af",
+    "test_feedback.py": "152f45b118a1dd73d8eab924f453a77b2a101761d1dfc805edbf0d3d0156c847",
+    "test_health_decoupling.py": "1a7a75daee0c442e74db0cc292eb50ed4fb39b222de2f324a2a9648fa01f1ae8",
+    "test_local_information.py": "74e861e9f2dac0e57d5f1a949339e2ca5d5e89f92de3a2b704039d0594657c34",
+    "test_policy_activation.py": "4e950b9e0f6053ebaabff35dd912957c17a0711550af5861f29f08096950eda6",
+    "test_programme.py": "85545e8916975b9cec257ed1688546cb4ba3ff569f0e03cf0d966401aad7f795",
+    "test_supervisor.py": "425859d4321bf47a14300835dcbb9f55648dbcf98b6d2a27b636d27f554e3e94",
+    "verifiers.py": "64d2744ca601c62d3dd4bb66049b703218aa80817f00046b144c5163a069e8fe",
+    "worker.py": "ce82aef1ae527552cb982293317b6835b7f0f716b360afd838d92b5a579c2567"
+  },
+  "independent": true,
+  "limitations": [
+    "This accepts source for activation, not completed unattended operation or private deployment.",
+    "Live decisions need exact independent review bound to the installed source manifest; no such decision is accepted by this receipt.",
+    "Both new experiments are finite local-information diagnostics. They establish no actual full-precision or coprime survivor, exclusion, universal deadline, or new whole-length endpoint.",
+    "Native controller turn hard runtime limit remains unenforced, as previously disclosed."
+  ],
+  "optimized_tests_passed": true,
+  "resolved_findings": [
+    "Conditional second-method prerequisite now enforced.",
+    "Distinct failed and blocked attempt states retain independent immutable events.",
+    "Retired increment scan cannot be restarted through the feedback API.",
+    "Committed exact decision replay precedes current-source validation.",
+    "Reconsideration preserves generation and revalidates its verified evidence ancestor.",
+    "Reasoning requires a fresh cycle-specific reviewed artifact and cannot consume one twice.",
+    "Blocker-only work requires a deferred or attention outcome."
+  ],
+  "retained_tail_evidence": {
+    "certificate_linkage_checked": true,
+    "file_hashes": {
+      "increment-1699-verify.json": "5cbab13ce0cab1e5e68ff7ae63fbb490cfded97d89f27064fdc707400b2d3507",
+      "increment-1699.json": "3355e1262cbdfca1ced92434a1e10161b99380db74cc468daa58e57bcaccbf14",
+      "predecessor-tail-manifest.json": "5321a03d65779d7e6b8388a6fd63080c1a6824a9ee318278c9c80d733e128dfc",
+      "spec-increment-1699.json": "48f6f018c41419c9f340ca3d2341f334585e18dd810eb04d352e0928d7e9d7ec"
+    },
+    "privacy_check": "Only mathematical specification/certificate/verifier/provenance and sanitized predecessor-tail metadata; no local paths, credentials or raw model logs found.",
+    "scope": "1699 historical class miss, not a rerun or new current generation."
+  },
+  "reviewed_at": "2026-12-03T20:16:41.783009+00:00",
+  "reviewed_document_hashes": {
+    "AUTONOMOUS.md": "6319b2a73ee6a72d2c220ac2d05970189a3642fe8341907832ef5ff239eb95d0",
+    "FEEDBACK.md": "9055e047c7ea7a9f03292e9e6df6d8c8be81ed31896c264425555188acea8dcb",
+    "LOCAL_INFORMATION.md": "957b589f191dd32d43afcf62691affe8019dfe3b503c9a6437c296d6ec9ffed7"
+  },
+  "reviewer": "feedback-code-review",
+  "scope": [
+    "Durable research events, exclusive claims, immutable decisions and atomic successor compute/verifier insertion.",
+    "Replay across source upgrades, native-ended owner recovery, operator-stop retention and due reconsideration lineage.",
+    "Conditional phase-map to prefix-compat handoff with exact verified parent revalidation, including deferral ancestry.",
+    "Fresh reviewed reasoning artifacts, prevention of stale artifact reuse, and rejection of report-only or completed-blocker-only cycles.",
+    "Two bounded scientific implementations and independent decimal-block verifiers; exact finite domains and positive/negative controls."
+  ],
+  "snapshot_manifest_sha256": "e9f7f227a655544ca9cb5fd6b5466e0a2196bd7bc816742cdf26bb940bdc37fe",
+  "tests": {
+    "normal": {
+      "passed": 186,
+      "report_sha256": "98725adb4a3230f615a6e386f2a8978b455b84cd49af35eafa5bf2075e4d7eaa"
+    },
+    "optimized": {
+      "passed": 186,
+      "report_sha256": "fd097f126d8aef873f6fab1f75649001ee6bc07d4e5049cd5166ecca88e9384e",
+      "warning": "Pytest warns that ordinary assert statements are removed under -O; critical source and new checks use require."
+    }
+  },
+  "tests_passed": true
+}

@@ -145,3 +145,6 @@ def increment(a, tick=lambda: None):
 
 
 REGISTERED["increment"] = increment
+
+from local_information import phase_map, prefix_compat
+REGISTERED.update({"phase-map":phase_map,"prefix-compat":prefix_compat})

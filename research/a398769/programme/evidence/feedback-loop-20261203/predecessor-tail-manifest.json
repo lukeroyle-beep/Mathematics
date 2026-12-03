@@ -1,0 +1,8 @@
+{
+  "purpose": "Retain the last naturally verified class-miss result of the retired scan; no new exclusion or uncomputed-gap repair claimed.",
+  "files": {
+    "increment-1699.json": "3355e1262cbdfca1ced92434a1e10161b99380db74cc468daa58e57bcaccbf14",
+    "increment-1699-verify.json": "5cbab13ce0cab1e5e68ff7ae63fbb490cfded97d89f27064fdc707400b2d3507",
+    "spec-increment-1699.json": "48f6f018c41419c9f340ca3d2341f334585e18dd810eb04d352e0928d7e9d7ec"
+  }
+}
