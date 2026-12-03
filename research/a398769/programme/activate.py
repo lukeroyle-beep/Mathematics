@@ -190,7 +190,8 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                         autonomy_policy=old.get("autonomy_policy",{"enabled":True,"cadence_seconds":43200,"lease_seconds":7200}),
                         policy_authority="Luke standing autonomous research and Site publication instruction 2026-12-02")
             if decouple_household:
-                config.update(service_fingerprints={},household_dependencies=False,campaign_generation_enabled=False)
+                config.update(service_fingerprints={},household_dependencies=False,campaign_generation_enabled=False,
+                              limits=dict(runner.LIMITS))
                 atomic(backup/"health-retirement-plan.json",health_plan)
             journal={"phase":"prepared","revision":revision,"old_revision":old["revision"],"pause_preserved":before,
                      "unstarted_rebind":[{"id":x["id"],"old_spec_hash":digest(x["before"]),

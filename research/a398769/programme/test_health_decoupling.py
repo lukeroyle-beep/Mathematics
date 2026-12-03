@@ -23,6 +23,7 @@ def retirement(migration, monkeypatch):
         if p.stem != 'increment-1609': p.unlink()
     old['revision'] = h.PREDECESSOR
     old['model_lane'] = 'native_codex_heartbeat'
+    old['limits'] = dict(runner.LIMITS, collector_max_age_seconds=180)
     monkeypatch.setattr(h, 'MANIFEST', digest(old['source_hashes']))
     atomic(root/'config.json', old)
     for a in (1687, 1693, 1699):
@@ -103,6 +104,7 @@ def test_exact_cutover_preserves_history_and_stops(retirement,monkeypatch,kind):
     payload=read(review);payload['health_remediation_plan_sha256']=digest(decision);atomic(review,payload)
     activate.activate(review,models,root,decouple_household=True)
     config=read(root/'config.json')
+    require(config['limits']==runner.LIMITS,'obsolete service limit breaks pinned snapshot admission')
     require(config['campaign_generation_enabled'] is False and config['household_dependencies'] is False and config['service_fingerprints']=={},'decoupling policy missing')
     for name in ('attempts','campaign_assignments','model_invocations','reasoning_requests'):
         require(table(db,name)==before[name],'retained history changed '+name)

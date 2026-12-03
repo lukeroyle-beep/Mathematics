@@ -1,0 +1,1 @@
+{"coordination":42,"hold_preserved":true,"runs":[{"log":"/private/tmp/a398769-heartbeat-20261203-0800/tests.log","optimized":false,"returncode":0},{"log":"/private/tmp/a398769-heartbeat-20261203-0800/optimized-tests.log","optimized":true,"returncode":0}],"seconds":22.706031375564635}
