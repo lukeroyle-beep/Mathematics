@@ -1,6 +1,4 @@
 """Read-only macOS health observations. Fail closed on missing measurements."""
-import datetime as dt
-import json
 import os
 from pathlib import Path
 import re
@@ -8,15 +6,11 @@ import shutil
 import subprocess
 import time
 
-from common import file_hash
 
 LIMITS = {"rss_bytes": 4_000_000_000, "free_bytes": 30_000_000_000,
           "output_bytes": 2_000_000_000, "worker_seconds_24h": 8 * 3600,
           "chunk_seconds": 1800, "workers": 1, "poll_seconds": 2,
-          "service_poll_seconds": 60, "available_percent_min": 35,
-          "collector_max_age_seconds": 180}
-COLLECTOR = Path.home() / "Library/Application Support/HomeGreenhouseCollector/collector.log"
-VBOX = "/Applications/VirtualBox.app/Contents/MacOS/VBoxManage"
+          "service_poll_seconds": 60, "available_percent_min": 35}
 
 
 class HealthObservationError(RuntimeError):
@@ -79,33 +73,13 @@ def resources(root, group=None):
 
 
 def services():
-    html = subprocess.run(["/usr/bin/curl", "--max-time", "8", "--fail", "--silent", "--show-error",
-                           "http://homeassistant.local/"], capture_output=True, timeout=10, check=True).stdout
-    import hashlib
-    marker = b"home-assistant" in html.lower()
-    vms = command([VBOX, "list", "runningvms"])
-    vm = '"Home Assistant" {bed2196f-e139-45aa-8c78-c5885b358106}' in vms
-    with COLLECTOR.open("rb") as stream:
-        stream.seek(max(0, COLLECTOR.stat().st_size - 16384))
-        lines = stream.read().decode().splitlines()
-    # Inspect the latest completed JSON record, not merely an older success.
-    records = []
-    for line in lines:
-        try:
-            value = json.loads(line)
-            if isinstance(value, dict) and "status" in value:
-                records.append(value)
-        except ValueError:
-            continue
-    if not records:
-        raise RuntimeError("collector records unavailable")
-    last = records[-1]
-    age = time.time() - dt.datetime.fromisoformat(last["completedAt"].replace("Z", "+00:00")).timestamp()
-    delivered = (last.get("status") == "completed" and last.get("queuedBatches", 0) > 0
-                 and last.get("deliveredBatches") == last.get("queuedBatches") and 0 <= age <= 180)
-    return {"time": time.time(), "ha_marker": marker, "ha_body_sha256": hashlib.sha256(html).hexdigest(),
-            "vm_running": vm, "collector_ok": delivered, "collector_age_seconds": age,
-            "healthy": marker and vm and delivered}
+    """No external service is an A398769 dependency.
+
+    Host resources are sampled separately; peer_guard owns research exclusion.
+    This is an explicit absence of service requirements, not an HA health claim.
+    """
+    return {"time": time.time(), "required": False,
+            "scope": "research_host_resources_and_peer_exclusion", "healthy": True}
 
 
 def violation(observation):
@@ -121,8 +95,5 @@ def violation(observation):
 
 
 def service_fingerprints():
-    files = [Path.home() / "Library/LaunchAgents/com.homegreenhouse.collector.plist",
-             Path.home() / "Library/LaunchAgents/com.homegreenhouse.controls.plist",
-             Path.home() / "Library/LaunchAgents/ai.home-assistant-after-login.plist",
-             Path.home() / "Library/Application Support/HomeGreenhouseCollector/config.json"]
-    return {str(p): file_hash(p) for p in files if p.is_file()}
+    """Household configuration is outside this research programme's scope."""
+    return {}

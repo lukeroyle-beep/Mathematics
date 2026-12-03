@@ -2,6 +2,12 @@
 
 # Standing mathematics campaign — 2 December 2026 (GMT)
 
+**20:00 amendment:** the household-service interpretation below is superseded
+by [the scheduled review](SCHEDULED_REVIEW_20261202.md). A398769 no longer checks
+Home Assistant, VirtualBox or the household collector. The host resource and
+research exclusion limits remain. The four-call cap and manual model handoff
+limitations below are historical; AUTONOMOUS.md describes the active loop.
+
 ## Subscription policy amendment — 2 December 2026
 
 Luke explicitly instructed: "Please disregard the 20% subscription reserve".

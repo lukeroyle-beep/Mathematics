@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded local A398769 dispatcher. No network except existing HA health probe.
+"""Bounded local A398769 dispatcher. No network or household-service dependencies.
 
 This module never invokes Git, a model, or generated code during dispatch.
 """
@@ -340,7 +340,7 @@ def dispatch(root, selected=None, pilot=False):
                     return report(root, db)
                 obs,svc=observe_resources(root),observe_services()
                 atomic(root/"health.json",{"resources":obs,"services":svc})
-                reason=violation(obs) or (None if svc["healthy"] else "Home Assistant/collector health failure")
+                reason=violation(obs) or (None if svc["healthy"] else "research admission health failure")
                 if reason:
                     pause(db,"recoverable",reason);return report(root,db)
                 require(service_fingerprints()==config["service_fingerprints"],"relevant service configuration changed; review required")
@@ -381,7 +381,7 @@ def dispatch(root, selected=None, pilot=False):
             atomic(root / "health.json", {"resources": obs, "services": svc})
             reason = violation(obs)
             if reason or not svc["healthy"]:
-                pause(db,"recoverable",reason or "Home Assistant/collector health failure")
+                pause(db,"recoverable",reason or "research admission health failure")
                 return report(root, db)
             require(service_fingerprints() == config["service_fingerprints"], "relevant service configuration changed; review required")
             claimed = claim(db, selected)

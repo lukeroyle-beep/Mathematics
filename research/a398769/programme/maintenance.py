@@ -16,9 +16,10 @@ from monitor import resources, services, violation
 def run(action, root=runner.DEFAULT_ROOT):
     start=time.monotonic()
     source=Path(__file__).resolve().parent
+    tests=[str(p) for p in sorted(source.glob("test_*.py"))]
     commands={
-      "tests":[runner.PYTHON,"-B","-m","pytest","-q",str(source/"test_programme.py"),str(source/"test_campaign.py"),"-p","no:cacheprovider"],
-      "optimized-tests":[runner.PYTHON,"-O","-B","-m","pytest","-q",str(source/"test_campaign.py"),"-p","no:cacheprovider"],
+      "tests":[runner.PYTHON,"-B","-m","pytest","-q",*tests,"-p","no:cacheprovider"],
+      "optimized-tests":[runner.PYTHON,"-O","-B","-m","pytest","-q",*tests,"-p","no:cacheprovider"],
       "model-probe":[runner.PYTHON,"-B",str(source/"model_route.py")],
       "controls":[runner.PYTHON,"-B","-c","from verifiers import controls,check_increment; from experiments import increment; controls(); [check_increment(a,increment(a),lambda:None) for a in (37,43)]; print('controls and distinct increment arithmetic passed')"],
     }

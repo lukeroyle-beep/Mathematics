@@ -35,6 +35,12 @@ remediation; this standing authority permits that work, but never false recovery
 or resetting counters. Temporary health/resource problems defer work and retry
 at the next healthy 15-minute wake. Do not change household services.
 
+Home Assistant, its virtual machine and the household collector are not
+A398769 admission dependencies. The reviewed 20:00 cutover removes those
+unrelated probes while retaining host resources and research exclusion; see
+[the scheduled review](SCHEDULED_REVIEW_20261202.md). Historical service
+requirements and observations remain historical, not current authority.
+
 Do not merge PRs or change main, Site audience, credentials, or other projects.
 Keep research changes in the existing draft campaign PR until Luke authorises a
 merge. Tested branch snapshots can run before merge under this standing mandate.

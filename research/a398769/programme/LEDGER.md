@@ -51,3 +51,15 @@ additional individual exclusion with an already known obstruction signature.
 The exact named union is now264 entries31..1609 step6; the frozen six-batch
 base inventory remains263 entries and is linked by the addition manifest.
 No whole-length endpoint or universal obligation changed. See ACTIVATION.md.
+
+### First scheduled review, 2 December 20:00 GMT
+
+Thirteen generated members through1681 now have producer/verifier receipts.
+The ten additions since commissioning contain eight actual coprime individual
+exclusions and two class misses; no new obstruction signature. Member1687 is
+an uncomputed gap after three unrelated service interruptions, not an exclusion.
+Only untouched1693/1699 are retained as the final tail of this experiment;
+automatic refill is disabled by the reviewed cutover. The next autonomous
+objective is an argument linking the fixed-kappa ternary increment to the
+seven-adic carry coefficient. See SCHEDULED_REVIEW_20261202.md for exact scope,
+evidence, retained limits and the first missing implication.
