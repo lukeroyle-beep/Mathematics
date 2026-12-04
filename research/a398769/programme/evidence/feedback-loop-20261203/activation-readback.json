@@ -1,0 +1,19 @@
+{
+  "runtime_revision": "b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74",
+  "source_manifest_sha256": "e9f7f227a655544ca9cb5fd6b5466e0a2196bd7bc816742cdf26bb940bdc37fe",
+  "feedback_protocol": 1,
+  "review_receipt_sha256": "565c88a367abba76d395593d4350b43526380eb0ac76145eb34f1ece8ea5022a",
+  "subscription_reserve_percent": 0,
+  "household_dependencies": false,
+  "campaign_generation_enabled": false,
+  "automation": {
+    "id": "a398769-autonomous-research-and-site-updates",
+    "kind": "heartbeat",
+    "status": "ACTIVE",
+    "schedule": "FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0",
+    "target_thread_id": "01a23677-0769-7910-82fb-f58670e604fd",
+    "prompt_sha256": "2b3aecf1158459fab9697d71243424acc9b3e4ffece416620f52f4c4064d82b4"
+  },
+  "worker_interval_seconds": 900,
+  "observation": "Activated source and configuration read back; numerical generations not yet observed."
+}

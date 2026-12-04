@@ -1,0 +1,29 @@
+{
+  "action": "reason",
+  "event": "866204c33739b352a2bd15d9a051fcc58c4344068ca9a041b548e55075a3064a",
+  "evidence": [
+    {
+      "label": "Two actual verified generations and decision lineage",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/lineage.json"
+    },
+    {
+      "label": "Independent second-generation verifier receipt",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-compat-343-verify.json"
+    },
+    {
+      "label": "Reviewed moving-prefix argument and remaining precision",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/MOVING_PREFIX.md"
+    },
+    {
+      "label": "Independent ordinary-argument review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-argument-review.json"
+    }
+  ],
+  "finding": "2026-12-03-local-information-conclusion",
+  "id": "2026-12-03-close-local-information-route",
+  "next_question": "Derive and independently test a relation between the 14 missing ternary sum digits and the actual seven-adic increment, or show precisely how coprimality or a justified global bound supplies the missing restriction. Preserve the same position and full divisor, treat k=468 separately, and require a substantive reviewed reason before any new computation.",
+  "rationale": "Consume the actual verified second-generation result and the independently reviewed moving-prefix argument. They show why the limited-information route cannot force a mismatch, and identify the missing implication without extending numerical coverage. Close this completed input and carry the concrete next question to the next scheduled review.",
+  "source_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "specification": null,
+  "wait_for": []
+}

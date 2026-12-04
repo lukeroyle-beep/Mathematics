@@ -186,7 +186,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             hashes={p.name:file_hash(p) for p in snapshot.iterdir()};snapshot.chmod(0o555)
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
-                        model_lane="native_codex_heartbeat",subscription_reserve_percent=0,
+                        model_lane="native_codex_heartbeat",subscription_reserve_percent=0,feedback_protocol=1,
                         autonomy_policy=old.get("autonomy_policy",{"enabled":True,"cadence_seconds":43200,"lease_seconds":7200}),
                         policy_authority="Luke standing autonomous research and Site publication instruction 2026-12-02")
             if decouple_household:

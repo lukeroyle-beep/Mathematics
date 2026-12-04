@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "checks": [
+    "Exact installed revision, source snapshot and environment validated.",
+    "Exact integrity hold text and control fields required; any operator stop or different hold is rejected.",
+    "Queued prefix assignment must retain its exact specification digest, source/environment provenance and zero attempts, with no result or checkpoint artifacts.",
+    "No open attempts, coordination, unresolved cleanup, running/failed/incomplete/unverified jobs allowed.",
+    "Database backup precedes the atomic control-only transition; all noncontrol tables and unrelated controls must retain their hashes/values.",
+    "No dispatch, source activation, specification rewrite, counter reset or other-project mutation occurs."
+  ],
+  "independent": true,
+  "limitations": [
+    "This accepts the exact guarded script; it does not certify that application occurred.",
+    "The next natural worker wake must still pass fresh health, budget and exclusive ownership checks.",
+    "Live or unmeasurable peer ownership still prevents recovery under the installed guard."
+  ],
+  "review_event": "controller-fadebc6bb5c04e4abe9aa4921dc47867:review-7",
+  "reviewed_at": "2026-12-03T21:13:36.160580+00:00",
+  "reviewer": "feedback-code-review",
+  "scope": "One-time adoption of the exact diagnosed transient peer-process hold as recoverable, with paused retained and stop cleared only after fresh absence under dispatcher and peer locks.",
+  "script_sha256": "a056a89f1ce45f3f58b509e7b44492c0ac763f9fb878c9544c19844c53efe086"
+}

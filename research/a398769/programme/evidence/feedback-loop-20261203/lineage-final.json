@@ -1,0 +1,164 @@
+{
+  "assignments": [
+    {
+      "attempts": 1,
+      "decision": "2026-12-03-phase-map-assignment",
+      "generation": 1,
+      "job": "phase-map-343",
+      "result_hash": "8493a83ddf15f0beffe0356b0b055c3de7b19296cc62dd66bd4afd3e63931378",
+      "scientific_key": "f781ffafb2d6e20c024c16cbdde00acac77c87ba3a3fb4df0988a5ffbd9c6df6",
+      "spec_hash": "57e9d7d3860bb0a0babf7535d21bcaa66b89d3c9ecafb790c1a91cc53723ed61",
+      "state": "verified"
+    },
+    {
+      "attempts": 1,
+      "decision": "2026-12-03-prefix-compatibility-assignment",
+      "generation": 2,
+      "job": "prefix-compat-343",
+      "result_hash": "da8d22c73dc3824e76130393af4761dca4e6e89c502b58ecae155a4735b4ca53",
+      "scientific_key": "8fe4c2051a2dd4bfe2a3283ce1b42b0135a6a2af8e8203bd31b48a6a3838e49a",
+      "spec_hash": "79b44cd36794b854e0d8645e179e7b5ec849981d6322ba4fd2cdabbe8a352a6b",
+      "state": "verified"
+    }
+  ],
+  "attempts": [
+    {
+      "charged_seconds": 18.419618042185903,
+      "ended": 1796330923.601179,
+      "job": "phase-map-343",
+      "outcome": "closed",
+      "started": 1796330905.181118
+    },
+    {
+      "charged_seconds": 84.78187649976462,
+      "ended": 1796332810.535003,
+      "job": "prefix-compat-343",
+      "outcome": "closed",
+      "started": 1796332725.7504551
+    }
+  ],
+  "control": {
+    "pause_kind": "",
+    "paused": "0",
+    "reason": "approved finite queue exhausted; awaiting reasoning",
+    "stop": "0"
+  },
+  "cycle": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+  "decisions": [
+    {
+      "created": 1796329309.557906,
+      "cycle": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "event": "d7b17c61b446e75a1a72e0847898493f1c47dc3b7094fc361c26ab589314bbb1",
+      "id": "2026-12-03-reconcile-retired-tail",
+      "payload": "{\"action\": \"reason\", \"event\": \"d7b17c61b446e75a1a72e0847898493f1c47dc3b7094fc361c26ab589314bbb1\", \"evidence\": [{\"label\": \"Retained final tail certificate and verifier\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/evidence/feedback-loop-20261203/predecessor-tail-manifest.json\"}, {\"label\": \"Distinct bounded methods and scientific limits\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/LOCAL_INFORMATION.md\"}, {\"label\": \"Reviewed durable feedback protocol\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/FEEDBACK.md\"}], \"finding\": \"2026-12-03-feedback-retirement-review\", \"id\": \"2026-12-03-reconcile-retired-tail\", \"next_question\": \"Use the exact returned phase-map evidence to decide whether fixed-prefix compatibility is justified; preserve moving precision and the inclusive deadline as open.\", \"rationale\": \"Reconcile the obsolete failure request against the retained remediation and final tail receipts. Keep 1687 explicitly uncomputed and the old scan retired; the fresh reviewed finding records this disposition and the distinct research question.\", \"source_revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"specification\": null, \"wait_for\": []}",
+      "reconsider_at": 1796372509.557906,
+      "review_sha256": "85bdf6cf4a0f710298e0cb45d86cd901ba7bc2710b3491f92e2a1dd772f348d8"
+    },
+    {
+      "created": 1796329309.678057,
+      "cycle": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "event": "2bf3cb20f16f6ba3ee9a357c163ad081c7673f0c8729e6e05128a5222709bebd",
+      "id": "2026-12-03-phase-map-assignment",
+      "payload": "{\"action\": \"assign\", \"event\": \"2bf3cb20f16f6ba3ee9a357c163ad081c7673f0c8729e6e05128a5222709bebd\", \"evidence\": [{\"label\": \"Retained final tail certificate and verifier\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/evidence/feedback-loop-20261203/predecessor-tail-manifest.json\"}, {\"label\": \"Distinct bounded methods and scientific limits\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/LOCAL_INFORMATION.md\"}, {\"label\": \"Reviewed durable feedback protocol\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/FEEDBACK.md\"}], \"finding\": null, \"id\": \"2026-12-03-phase-map-assignment\", \"next_question\": \"Use the exact returned phase-map evidence to decide whether fixed-prefix compatibility is justified; preserve moving precision and the inclusive deadline as open.\", \"rationale\": \"The actual-exponent experiment is retired without a new signature. Classifying one exact 343-phase period tests what information the root depends on, using a different finite-state method rather than another actual exponent range. Only a verified affine-bijection result can justify the distinct fixed-prefix CRT follow-up.\", \"source_revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"specification\": {\"decision\": \"If all phases give affine bijections, test fixed-prefix compatibility by a distinct CRT construction; otherwise investigate the exception.\", \"id\": \"phase-map-343\", \"limits\": {\"checkpoint_seconds\": 60, \"seconds\": 1800, \"workers\": 1}, \"obligation\": \"O1/O2\", \"parameters\": {\"values\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342]}, \"provenance\": {\"environment\": \"9cd2d9793a753914887c0b3b5b4562dd532c840dd8948872f4773805e832b5b3\", \"revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"source_manifest\": \"e9f7f227a655544ca9cb5fd6b5466e0a2196bd7bc816742cdf26bb940bdc37fe\", \"template\": \"seven-adic-phase-map-v1\"}, \"question\": \"Does the exact phase root map alone constrain the unknown predecessor residue?\", \"reservation_seconds\": 1800, \"scientific_key\": \"f781ffafb2d6e20c024c16cbdde00acac77c87ba3a3fb4df0988a5ffbd9c6df6\", \"scope\": \"Finite local-information classification only; no actual full-precision representative, exclusion, or universal deadline.\", \"template\": \"seven-adic-phase-map-v1\", \"type\": \"phase-map\"}, \"wait_for\": []}",
+      "reconsider_at": null,
+      "review_sha256": "d98466aaba32f7cb3a1082c335511e14ec54c1aab2c7d159a925036643af2095"
+    },
+    {
+      "created": 1796331081.4964402,
+      "cycle": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "event": "0e765307d563eca568e974697a2dc33153f79382317a6d495a57de62cd56c70d",
+      "id": "2026-12-03-prefix-compatibility-assignment",
+      "payload": "{\"action\": \"assign\", \"event\": \"0e765307d563eca568e974697a2dc33153f79382317a6d495a57de62cd56c70d\", \"evidence\": [{\"label\": \"Exact conditional two-method design\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/LOCAL_INFORMATION.md\"}, {\"label\": \"Durable result and assignment protocol\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74/research/a398769/programme/FEEDBACK.md\"}], \"finding\": null, \"id\": \"2026-12-03-prefix-compatibility-assignment\", \"next_question\": \"If partial-prefix compatibility is verified, assess the reviewed growing-prefix argument and pursue information from full remaining ternary precision or coprimality. Do not create a third finite scan by default.\", \"rationale\": \"The actual first generation has 343 independently verified phase rows. Every phase gives an affine bijection across all 2401 predecessor residue classes, including 468 roots in the safe increment range. Phase alone therefore cannot force a mismatch. The distinct CRT and range construction now tests whether the retained actual base ternary prefix supplies a missing incompatibility. It does not reconstruct actual full-precision positions, prove coprimality, or extend the retired exponent scan.\", \"source_revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"specification\": {\"decision\": \"Compatible partial completions refute this limited-information proof route only; require moving precision or a global estimate, never extend this scan.\", \"id\": \"prefix-compat-343\", \"limits\": {\"checkpoint_seconds\": 60, \"seconds\": 1800, \"workers\": 1}, \"obligation\": \"O1/O2\", \"parameters\": {\"values\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342]}, \"provenance\": {\"environment\": \"9cd2d9793a753914887c0b3b5b4562dd532c840dd8948872f4773805e832b5b3\", \"revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"source_manifest\": \"e9f7f227a655544ca9cb5fd6b5466e0a2196bd7bc816742cdf26bb940bdc37fe\", \"template\": \"fixed-prefix-compatibility-v1\"}, \"question\": \"Can every safe increment match a fixed ternary prefix and the depth-five root while failing the full sum condition?\", \"reservation_seconds\": 1800, \"scientific_key\": \"8fe4c2051a2dd4bfe2a3283ce1b42b0135a6a2af8e8203bd31b48a6a3838e49a\", \"scope\": \"Finite local-information classification only; no actual full-precision representative, exclusion, or universal deadline.\", \"template\": \"fixed-prefix-compatibility-v1\", \"type\": \"prefix-compat\"}, \"wait_for\": []}",
+      "reconsider_at": null,
+      "review_sha256": "e74416ca1ed72511331ef789adf2059ef10c17b87bb79799fa96bae061c22268"
+    },
+    {
+      "created": 1796333049.400048,
+      "cycle": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "event": "866204c33739b352a2bd15d9a051fcc58c4344068ca9a041b548e55075a3064a",
+      "id": "2026-12-03-close-local-information-route",
+      "payload": "{\"action\": \"reason\", \"event\": \"866204c33739b352a2bd15d9a051fcc58c4344068ca9a041b548e55075a3064a\", \"evidence\": [{\"label\": \"Two actual verified generations and decision lineage\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/lineage.json\"}, {\"label\": \"Independent second-generation verifier receipt\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-compat-343-verify.json\"}, {\"label\": \"Reviewed moving-prefix argument and remaining precision\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/MOVING_PREFIX.md\"}, {\"label\": \"Independent ordinary-argument review\", \"url\": \"https://github.com/lukeroyle-beep/Mathematics/blob/4bf01b884fa91cd93b9e6bdddc365fda2ef6023b/research/a398769/programme/evidence/feedback-loop-20261203/prefix-argument-review.json\"}], \"finding\": \"2026-12-03-local-information-conclusion\", \"id\": \"2026-12-03-close-local-information-route\", \"next_question\": \"Derive and independently test a relation between the 14 missing ternary sum digits and the actual seven-adic increment, or show precisely how coprimality or a justified global bound supplies the missing restriction. Preserve the same position and full divisor, treat k=468 separately, and require a substantive reviewed reason before any new computation.\", \"rationale\": \"Consume the actual verified second-generation result and the independently reviewed moving-prefix argument. They show why the limited-information route cannot force a mismatch, and identify the missing implication without extending numerical coverage. Close this completed input and carry the concrete next question to the next scheduled review.\", \"source_revision\": \"4bf01b884fa91cd93b9e6bdddc365fda2ef6023b\", \"specification\": null, \"wait_for\": []}",
+      "reconsider_at": null,
+      "review_sha256": "34a1ce25c5ee6fbcbfff9353673f05d0c8fb13a65a5b2f2b4a9008bf36ce2bb7"
+    }
+  ],
+  "events": [
+    {
+      "created": 1796329119.94049,
+      "id": "2bf3cb20f16f6ba3ee9a357c163ad081c7673f0c8729e6e05128a5222709bebd",
+      "kind": "research_request",
+      "owner": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "payload": "{\"evidence_sha256\": \"bd0a97db781b07ac0eb6ac79463b1f0ab6f0cbc072e3f4ad2f3d382dcf99ce61\", \"question\": \"twelve verified batches without a new obstruction signature; no further scan justified\", \"request\": \"bd0a97db781b07ac0eb6ac79463b1f0ab6f0cbc072e3f4ad2f3d382dcf99ce61\"}",
+      "resolved_by": "2026-12-03-phase-map-assignment",
+      "source_key": "bd0a97db781b07ac0eb6ac79463b1f0ab6f0cbc072e3f4ad2f3d382dcf99ce61",
+      "state": "resolved"
+    },
+    {
+      "created": 1796329119.94049,
+      "id": "d7b17c61b446e75a1a72e0847898493f1c47dc3b7094fc361c26ab589314bbb1",
+      "kind": "research_request",
+      "owner": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "payload": "{\"evidence_sha256\": \"dd62912c483bdd374d0586990e74885d45fdcec24e74298ec66520d7966001da\", \"question\": \"failed assignment requires reviewed remediation\", \"request\": \"dd62912c483bdd374d0586990e74885d45fdcec24e74298ec66520d7966001da\"}",
+      "resolved_by": "2026-12-03-reconcile-retired-tail",
+      "source_key": "dd62912c483bdd374d0586990e74885d45fdcec24e74298ec66520d7966001da",
+      "state": "resolved"
+    },
+    {
+      "created": 1796330964.293664,
+      "id": "0e765307d563eca568e974697a2dc33153f79382317a6d495a57de62cd56c70d",
+      "kind": "verified_result",
+      "owner": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "payload": "{\"certificate_sha256\": \"8493a83ddf15f0beffe0356b0b055c3de7b19296cc62dd66bd4afd3e63931378\", \"generation\": 1, \"job\": \"phase-map-343\", \"parent_decision\": \"2026-12-03-phase-map-assignment\", \"source_revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"specification_sha256\": \"57e9d7d3860bb0a0babf7535d21bcaa66b89d3c9ecafb790c1a91cc53723ed61\", \"verification_sha256\": \"df4c2762ee1fc94c80c303ec1d726ee63c80f5677fb1b4850796d6c344c95729\"}",
+      "resolved_by": "2026-12-03-prefix-compatibility-assignment",
+      "source_key": "phase-map-343",
+      "state": "resolved"
+    },
+    {
+      "created": 1796332835.420396,
+      "id": "866204c33739b352a2bd15d9a051fcc58c4344068ca9a041b548e55075a3064a",
+      "kind": "verified_result",
+      "owner": "controller-fadebc6bb5c04e4abe9aa4921dc47867",
+      "payload": "{\"certificate_sha256\": \"da8d22c73dc3824e76130393af4761dca4e6e89c502b58ecae155a4735b4ca53\", \"generation\": 2, \"job\": \"prefix-compat-343\", \"parent_decision\": \"2026-12-03-prefix-compatibility-assignment\", \"source_revision\": \"b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74\", \"specification_sha256\": \"79b44cd36794b854e0d8645e179e7b5ec849981d6322ba4fd2cdabbe8a352a6b\", \"verification_sha256\": \"a8d8a447abdb491555c370bd84a5ca9ac2c13a5e19cd1872cabcf0495a51bd6e\"}",
+      "resolved_by": "2026-12-03-close-local-information-route",
+      "source_key": "prefix-compat-343",
+      "state": "resolved"
+    }
+  ],
+  "execution_origin": "Existing900-second LaunchAgent; no control dispatch or manual numerical job was invoked in this commissioning turn.",
+  "files": {
+    "phase-map-343-verify.json": "df4c2762ee1fc94c80c303ec1d726ee63c80f5677fb1b4850796d6c344c95729",
+    "phase-map-343.json": "8493a83ddf15f0beffe0356b0b055c3de7b19296cc62dd66bd4afd3e63931378",
+    "prefix-compat-343-verify.json": "a8d8a447abdb491555c370bd84a5ca9ac2c13a5e19cd1872cabcf0495a51bd6e",
+    "prefix-compat-343.json": "da8d22c73dc3824e76130393af4761dca4e6e89c502b58ecae155a4735b4ca53",
+    "spec-phase-map-343.json": "57e9d7d3860bb0a0babf7535d21bcaa66b89d3c9ecafb790c1a91cc53723ed61",
+    "spec-prefix-compat-343.json": "79b44cd36794b854e0d8645e179e7b5ec849981d6322ba4fd2cdabbe8a352a6b"
+  },
+  "last_dispatch": "2026-12-03 21:21:16 GMT",
+  "observed_at": "2026-12-03T21:27:12.947498+00:00",
+  "preserved_1687_attempts": [
+    {
+      "charged_seconds": 256.98239254113287,
+      "ended": 1796229458.975615,
+      "job": "increment-1687",
+      "outcome": "closed",
+      "started": 1796229201.9929879
+    },
+    {
+      "charged_seconds": 319.23878633324057,
+      "ended": 1796230679.478378,
+      "job": "increment-1687",
+      "outcome": "closed",
+      "started": 1796230360.239149
+    },
+    {
+      "charged_seconds": 258.3925594165921,
+      "ended": 1796231839.1580338,
+      "job": "increment-1687",
+      "outcome": "closed",
+      "started": 1796231580.761548
+    }
+  ],
+  "runtime_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "scope": "Live commissioning observations, distinct from isolated test fixtures. Native controller is the user-authorized commissioning turn.",
+  "worker_observed_at": "2026-12-03 21:22:17 GMT"
+}

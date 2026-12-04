@@ -239,3 +239,6 @@ def controls():
     require(decimal_word((3**25 + 4)//7, recover_from_blocks(25, lambda: None), 49) == 0, "nonzero depth-two control")
     return {"positive": [111, 111111111111111117111], "negative": [0, 5, 35, 101, trap],
             "factor_nine_trap": [313, 51], "block_and_full_divisor_checks": "passed"}
+
+from local_information_verifier import check_phase, check_prefix
+CHECKERS.update({"phase-map":check_phase,"prefix-compat":check_prefix})

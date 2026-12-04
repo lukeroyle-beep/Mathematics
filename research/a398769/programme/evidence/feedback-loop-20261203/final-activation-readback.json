@@ -1,0 +1,41 @@
+{
+  "revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "snapshot_matches": true,
+  "household_dependencies": false,
+  "subscription_reserve_percent": 0,
+  "campaign_generation_enabled": false,
+  "feedback_protocol": 1,
+  "worker_interval_seconds": 900,
+  "paused": false,
+  "reason": "approved finite queue exhausted; awaiting reasoning",
+  "feedback_jobs": [
+    {
+      "id": "phase-map-343",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "phase-map-343-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "prefix-compat-343",
+      "role": "compute",
+      "state": "verified",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "id": "prefix-compat-343-verify",
+      "role": "verify",
+      "state": "verified",
+      "attempts": 0,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "F_mod9S": 1741125447450996507,
+      "a": 37,
+      "k": 0,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 699
+    },
+    {
+      "F_mod9S": 2151535486790095830,
+      "a": 37,
+      "k": 1,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 2261
+    },
+    {
+      "F_mod9S": 3715446255347429181,
+      "a": 37,
+      "k": 233,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 2094
+    },
+    {
+      "F_mod9S": 273426963376726827,
+      "a": 37,
+      "k": 467,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 249
+    },
+    {
+      "F_mod9S": 1548401293407674754,
+      "a": 37,
+      "k": 0,
+      "p": 21,
+      "partial_divisor_passed": true,
+      "prefix": 19661902413,
+      "t": 183
+    },
+    {
+      "F_mod9S": 508442643331774326,
+      "a": 37,
+      "k": 1,
+      "p": 21,
+      "partial_divisor_passed": true,
+      "prefix": 19661902413,
+      "t": 825
+    },
+    {
+      "F_mod9S": 3621048010001845227,
+      "a": 37,
+      "k": 233,
+      "p": 21,
+      "partial_divisor_passed": true,
+      "prefix": 19661902413,
+      "t": 907
+    },
+    {
+      "F_mod9S": 601180923501139005,
+      "a": 37,
+      "k": 467,
+      "p": 21,
+      "partial_divisor_passed": true,
+      "prefix": 19661902413,
+      "t": 2273
+    },
+    {
+      "F_mod9S": 2850482776342403157660,
+      "a": 43,
+      "k": 0,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 1343
+    },
+    {
+      "F_mod9S": 90493877707781469228,
+      "a": 43,
+      "k": 1,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 1967
+    },
+    {
+      "F_mod9S": 1377156059543665797480,
+      "a": 43,
+      "k": 233,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 274
+    },
+    {
+      "F_mod9S": 1558528797112692743700,
+      "a": 43,
+      "k": 467,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 2230
+    },
+    {
+      "F_mod9S": 2903066815554739751841,
+      "a": 43,
+      "k": 0,
+      "p": 27,
+      "partial_divisor_passed": true,
+      "prefix": 40582608819,
+      "t": 364
+    },
+    {
+      "F_mod9S": 2144936959649408339829,
+      "a": 43,
+      "k": 1,
+      "p": 27,
+      "partial_divisor_passed": true,
+      "prefix": 40582608819,
+      "t": 1006
+    },
+    {
+      "F_mod9S": 1459713565401056328015,
+      "a": 43,
+      "k": 233,
+      "p": 27,
+      "partial_divisor_passed": true,
+      "prefix": 40582608819,
+      "t": 1088
+    },
+    {
+      "F_mod9S": 2465253117861318994824,
+      "a": 43,
+      "k": 467,
+      "p": 27,
+      "partial_divisor_passed": true,
+      "prefix": 40582608819,
+      "t": 53
+    },
+    {
+      "F_mod9S": 1615110900464975518962369,
+      "a": 49,
+      "k": 0,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 713
+    },
+    {
+      "F_mod9S": 1275920910907333216677864,
+      "a": 49,
+      "k": 1,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 1820
+    },
+    {
+      "F_mod9S": 1816081565819471557568172,
+      "a": 49,
+      "k": 233,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 1737
+    },
+    {
+      "F_mod9S": 546531886196043335215731,
+      "a": 49,
+      "k": 467,
+      "p": 2,
+      "partial_divisor_passed": true,
+      "prefix": 15,
+      "t": 1467
+    },
+    {
+      "F_mod9S": 1253085659096396249881215,
+      "a": 49,
+      "k": 0,
+      "p": 29,
+      "partial_divisor_passed": true,
+      "prefix": 45794167518741,
+      "t": 240
+    },
+    {
+      "F_mod9S": 1067236947370935568934667,
+      "a": 49,
+      "k": 1,
+      "p": 29,
+      "partial_divisor_passed": true,
+      "prefix": 45794167518741,
+      "t": 1821
+    },
+    {
+      "F_mod9S": 1850795350896995092844145,
+      "a": 49,
+      "k": 233,
+      "p": 29,
+      "partial_divisor_passed": true,
+      "prefix": 45794167518741,
+      "t": 1260
+    },
+    {
+      "F_mod9S": 1972453762591316712930906,
+      "a": 49,
+      "k": 467,
+      "p": 29,
+      "partial_divisor_passed": true,
+      "prefix": 45794167518741,
+      "t": 1460
+    },
+    {
+      "F_mod9S": 840607106305737735148194,
+      "a": 49,
+      "k": 0,
+      "p": 33,
+      "partial_divisor_passed": true,
+      "prefix": 9105003979683297,
+      "t": 180
+    },
+    {
+      "F_mod9S": 287930441350751135791446,
+      "a": 49,
+      "k": 1,
+      "p": 33,
+      "partial_divisor_passed": true,
+      "prefix": 9105003979683297,
+      "t": 822
+    },
+    {
+      "F_mod9S": 1942096550019260285489787,
+      "a": 49,
+      "k": 233,
+      "p": 33,
+      "partial_divisor_passed": true,
+      "prefix": 9105003979683297,
+      "t": 904
+    },
+    {
+      "F_mod9S": 337215365702238470163885,
+      "a": 49,
+      "k": 467,
+      "p": 33,
+      "partial_divisor_passed": true,
+      "prefix": 9105003979683297,
+      "t": 2270
+    }
+  ],
+  "corrupt_t_rejected": 28,
+  "kind": "independent bounded review controls; not live worker generations",
+  "literal_decimal_blocks": 3,
+  "nonzero_original_positive_control": 111,
+  "proof_scope": "These 28 controls supplement the general algebra; they do not prove an infinite claim by enumeration."
+}

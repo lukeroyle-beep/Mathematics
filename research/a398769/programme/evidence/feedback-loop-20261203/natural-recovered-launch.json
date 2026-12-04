@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-12-03T21:18:45.718236+00:00",
+  "source_revision": "b7e2dc92d1a5c65f70a6eebedad03e0a3712ee74",
+  "command_role": "registered runner dispatch",
+  "parent_name": "launchd",
+  "runner_created_at": 1796332724.901223,
+  "observer": "read-only process inspection; no dispatch or scheduler modification"
+}

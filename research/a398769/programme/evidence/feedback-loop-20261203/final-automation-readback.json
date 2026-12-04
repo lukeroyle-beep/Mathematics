@@ -1,0 +1,12 @@
+{
+  "id": "a398769-autonomous-research-and-site-updates",
+  "name": "A398769 autonomous research and Site updates",
+  "status": "ACTIVE",
+  "kind": "heartbeat",
+  "rrule": "FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0",
+  "target_thread_id": "01a23677-0769-7910-82fb-f58670e604fd",
+  "targetThreadId": null,
+  "timezone": null,
+  "prompt_sha256": "2b3aecf1158459fab9697d71243424acc9b3e4ffece416620f52f4c4064d82b4",
+  "feedback_commands_present": true
+}
