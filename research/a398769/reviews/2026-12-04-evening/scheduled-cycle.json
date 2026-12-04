@@ -1,0 +1,32 @@
+{
+  "cycle": "controller-7bd3b489adbc4212a6932c479d0abec5",
+  "feedback_decision": "2026-12-04-evening-proof-target-disposition",
+  "feedback_event": "1124b4818e9cfdf7df40e5aa8b95b1a52a551b6f1ec6119a64a0d75c00ee1e95",
+  "feedback_outcome": "reason",
+  "heartbeat_at": "2026-12-04T20:03:47.126Z",
+  "milestone_percent": 20,
+  "milestones_earned": 1,
+  "milestones_total": 5,
+  "native_thread_id": "01a23677-0769-7910-82fb-f58670e604fd",
+  "native_turn_id": "01a242a7-dd39-71a1-94e0-71da7864e8c9",
+  "new_pr": {
+    "created": false,
+    "reason": "Automatic approval review rejected creation as an external submission prohibited by the proof-first brief. No retry or workaround was attempted."
+  },
+  "next_review_at": "2026-12-05T08:00:00Z",
+  "numerical_jobs_added": 0,
+  "previous_pr": {
+    "merge_commit": "fc63c158b359dc8617790d5171cdfda9ede3f099",
+    "number": 36,
+    "state": "externally_merged"
+  },
+  "publication": "succeeded; private Site version7; ownership released",
+  "research_completed_at": "2026-12-04T20:13:14.685945Z",
+  "review_event": "controller-7bd3b489adbc4212a6932c479d0abec5:review-1",
+  "review_outcome": "completed",
+  "runtime_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "source_revision": "522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b",
+  "started_at": "2026-12-04T20:04:39.509030Z",
+  "trigger": "scheduled",
+  "verified_computations": 23
+}

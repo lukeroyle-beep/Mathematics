@@ -1,0 +1,25 @@
+{
+  "action": "reason",
+  "event": "1124b4818e9cfdf7df40e5aa8b95b1a52a551b6f1ec6119a64a0d75c00ee1e95",
+  "evidence": [
+    {
+      "label": "Coprime partial completions and exact next proof target",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/PROOF_TARGETS.md"
+    },
+    {
+      "label": "Independent mathematical and scope review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/independent-controls.json"
+    }
+  ],
+  "finding": "A398769-20261204-2000-proof-first-milestone",
+  "id": "2026-12-04-evening-proof-target-disposition",
+  "next_question": "For every actual {1,3} decimal word m of length L with b threes, let w=L+2b, K=L+b+v3(w), B_j=binom(L,j+1)+2*sum_{i in A}binom(i,j), and C_0=w, C_(j+1)=C_j/9+B_(j+1) after exact division. Seek an arrangement-sensitive invariant forcing a failed mod9 carry before floor(K/2), or the final mod3 failure for odd K. Start from C_1=w/9+binom(L,2)+2*sum(A), retain actual positions and original-digit controls. A valid universal bound would settle {3,9}; it is unproved. If the stronger three-part target fails, retain the prime-to-three w factor and record the counterexample to that target. Do not enlarge a finite search or revive the exponent scan.",
+  "rationale": "Resolve the inherited actual-block coprimality question and the queued proof-first brief with an independently checked conditional existence theorem and concrete original-digit controls. These do not supply the missing actual-U restriction. Compare both all-length obligations and select the full {3,9} symbolic carry invariant as the next proof target; its exact carry equivalence is now recorded. Preserve all milestone gates and the retired scan.",
+  "source_revision": "522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b",
+  "specification": null,
+  "wait_for": []
+}

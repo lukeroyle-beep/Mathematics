@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "Coprime partial completions and exact next proof target",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/PROOF_TARGETS.md"
+    },
+    {
+      "label": "Independent mathematical and scope review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b/research/a398769/reviews/2026-12-04-evening/independent-controls.json"
+    }
+  ],
+  "id": "A398769-20261204-2000-proof-first-milestone",
+  "source_revision": "522ab8dc32eb3e3f1540cb2d03fbfb5183986c6b",
+  "status": "reviewed",
+  "summary": "The proof-first brief is assessed. The prime-seven shortcut was already proved at depth two in the retained common-factor argument. A newly checked conditional union bound shows that if L has at most 44 distinct prime factors other than seven, at least four of any 1,280 consecutive compatible partial completions are coprime to L. This does not select the actual fourteen-digit block. At a=37, the supplied coarse increments k=88 and k=353 have least partial completions with gcd 181, while adding one period of 2401 gives gcd one; all four pass the partial divisor but fail the full ternary sum condition. The actual-block obstruction remains open. The review therefore selects the full all-length {3,9} carry-invariant question. An exact binomial-coefficient carry formulation, including the odd threshold endpoint, is independently reviewed; no uniform carry bound is proved. If the three-part condition passes, the prime-to-three part of the original divisor remains necessary. Closing only the power-three subfamily would still leave the complement of the full {5,7} milestone. The score remains one of five milestones, 20%; the Sunday target is not a promised result. PR #36 remains a separate reviewed reduction. No finite coverage, whole-length endpoint or numerical queue is extended.",
+  "title": "Coprime partial completions persist; select an all-length carry target"
+}
