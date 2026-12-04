@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "Exact fourteen-digit normal form and open implication",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/MISSING_DIGITS.md"
+    },
+    {
+      "label": "Independent algebra and scope review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/missing-digits-review.json"
+    },
+    {
+      "label": "Independent original-predicate and boundary controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/independent-controls.json"
+    }
+  ],
+  "id": "2026-12-04-missing-digit-normal-form",
+  "source_revision": "8b312ebee994319b6ff06ef8fb36e9edfd42a8d4",
+  "status": "reviewed",
+  "summary": "For a=31+6u with a at least 37, the actual odd ternary representative can be written uniquely as r+2*3^(a-16)*U, with U below 4,782,969. The word-position cutoff on U is exactly 3,074,764 or 3,074,765. Depth-five divisibility becomes one residue class modulo 2401, leaving exactly 1,280 or 1,281 in-range hypothetical completions for the retained prefix. The k=468 boundary is included with its exact range condition. Thus the block size and range alone cannot force a mismatch: the missing implication must constrain the actual U, not select a convenient completion. Independent algebra and original-decimal controls at the already covered exponents 37, 43 and 49 agree. This is a reviewed ordinary reduction, not a Lean theorem, a new numerical batch, full-precision membership proof, coprimality proof, witness or new exclusion. The full same-position divisor and whole-length endpoint of 1,000,002,000,000 inclusive remain unchanged.",
+  "title": "The missing precision is one bounded fourteen-digit block"
+}

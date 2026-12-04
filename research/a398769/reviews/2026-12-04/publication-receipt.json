@@ -1,0 +1,26 @@
+{
+  "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+  "data_revision": "6d52502970ea6eb77833fe5204b4202245abe7435071dda07a9d61481efea664",
+  "content_sha256": "b0b43cdef9d3141bdf208e78238ae8234b918f3bf067133f512f017b3f1c3058",
+  "version": 6,
+  "deployment_id": "appgdep_6b12773b8f10819195c7d5042b17fbeb",
+  "url": "https://a398769-research.luke-royle.chatgpt.site",
+  "status": "succeeded",
+  "source_commit": "625646dd3f6479a13f77db8bfd6863f0c148bd91",
+  "native_deployment": {
+    "id": "appgdep_6b12773b8f10819195c7d5042b17fbeb",
+    "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+    "title": "A398769 Research",
+    "version_id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_5a66099647fc81919a36bd55d488dfb8",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://a398769-research.luke-royle.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b0fe770e7e88191a66cee2a4705693b",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-04T08:18:14.022225+00:00"
+  },
+  "native_version_id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_5a66099647fc81919a36bd55d488dfb8"
+}
