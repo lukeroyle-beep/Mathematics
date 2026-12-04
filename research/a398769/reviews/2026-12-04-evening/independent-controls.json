@@ -1,0 +1,714 @@
+{
+  "independent": true,
+  "scope": "Named retained controls and exact finite identities only; no new exponent scan, exclusion coverage, full witness or milestone.",
+  "mod49": [
+    {
+      "h": 0,
+      "s_mod7": 3,
+      "F_mod49": 28
+    },
+    {
+      "h": 1,
+      "s_mod7": 2,
+      "F_mod49": 7
+    },
+    {
+      "h": 2,
+      "s_mod7": 1,
+      "F_mod49": 35
+    },
+    {
+      "h": 3,
+      "s_mod7": 0,
+      "F_mod49": 14
+    },
+    {
+      "h": 4,
+      "s_mod7": 6,
+      "F_mod49": 42
+    },
+    {
+      "h": 5,
+      "s_mod7": 5,
+      "F_mod49": 21
+    },
+    {
+      "h": 6,
+      "s_mod7": 4,
+      "F_mod49": 0
+    }
+  ],
+  "union_bound": {
+    "prime_count": 44,
+    "primes": [
+      5,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      137,
+      139,
+      149,
+      151,
+      157,
+      163,
+      167,
+      173,
+      179,
+      181,
+      191,
+      193,
+      197,
+      199,
+      211
+    ],
+    "ceil_terms": [
+      256,
+      117,
+      99,
+      76,
+      68,
+      56,
+      45,
+      42,
+      35,
+      32,
+      30,
+      28,
+      25,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      13,
+      12,
+      12,
+      12,
+      11,
+      10,
+      10,
+      10,
+      9,
+      9,
+      9,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "sum": 1276,
+    "consecutive_indices": 1280,
+    "guaranteed_coprime_partial_completions": 4
+  },
+  "a37": {
+    "L": 64326272270142481,
+    "r": 19661902413,
+    "q": 183,
+    "H": 3074764,
+    "actual_s": 20223125112794343,
+    "actual_U": 966655,
+    "actual_depth_five": false,
+    "coarse_increment_controls": [
+      {
+        "k_coarse_increment": 88,
+        "least_u0": 1456,
+        "completions": [
+          {
+            "addition_to_u0": 0,
+            "u0": 1456,
+            "U": 578824,
+            "position": 12109426626648957,
+            "gcd_L_s": 181,
+            "partial_divisor": 39556610163634725,
+            "partial_residue": 0,
+            "full_sum_residue_mod_25_times_3a": 7099671323628905850,
+            "same_as_actual_position": false
+          },
+          {
+            "addition_to_u0": 2401,
+            "u0": 3857,
+            "U": 581225,
+            "position": 12159657242729763,
+            "gcd_L_s": 1,
+            "partial_divisor": 39556610163634725,
+            "partial_residue": 0,
+            "full_sum_residue_mod_25_times_3a": 8412006054262049775,
+            "same_as_actual_position": false
+          }
+        ]
+      },
+      {
+        "k_coarse_increment": 353,
+        "least_u0": 1115,
+        "completions": [
+          {
+            "addition_to_u0": 0,
+            "u0": 1115,
+            "U": 2317148,
+            "position": 48476392669152501,
+            "gcd_L_s": 181,
+            "partial_divisor": 39556610163634725,
+            "partial_residue": 0,
+            "full_sum_residue_mod_25_times_3a": 376716283655711175,
+            "same_as_actual_position": false
+          },
+          {
+            "addition_to_u0": 2401,
+            "u0": 3516,
+            "U": 2319549,
+            "position": 48526623285233307,
+            "gcd_L_s": 1,
+            "partial_divisor": 39556610163634725,
+            "partial_residue": 0,
+            "full_sum_residue_mod_25_times_3a": 1689051014288855100,
+            "same_as_actual_position": false
+          }
+        ]
+      }
+    ]
+  },
+  "three_nine_carry_controls": [
+    {
+      "word": "3",
+      "L": 1,
+      "b": 0,
+      "m": 1,
+      "w": 1,
+      "K": 1,
+      "prime_to_three_w": 1,
+      "B": [
+        1
+      ],
+      "checks": [
+        {
+          "threshold": 0,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": []
+        },
+        {
+          "threshold": 1,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 1,
+              "modulus": 3,
+              "residue": 1
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 1,
+              "modulus": 9,
+              "residue": 1
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 1,
+              "modulus": 9,
+              "residue": 1
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "9",
+      "L": 1,
+      "b": 1,
+      "m": 3,
+      "w": 3,
+      "K": 3,
+      "prime_to_three_w": 1,
+      "B": [
+        3
+      ],
+      "checks": [
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 3,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 9,
+              "residue": 3
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 9,
+              "residue": 3
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "333",
+      "L": 3,
+      "b": 0,
+      "m": 111,
+      "w": 3,
+      "K": 4,
+      "prime_to_three_w": 1,
+      "B": [
+        3,
+        3,
+        1
+      ],
+      "checks": [
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 3,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 9,
+              "residue": 3
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 9,
+              "residue": 3
+            }
+          ]
+        },
+        {
+          "threshold": 4,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 3,
+              "modulus": 9,
+              "residue": 3
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "999",
+      "L": 3,
+      "b": 3,
+      "m": 333,
+      "w": 9,
+      "K": 8,
+      "prime_to_three_w": 1,
+      "B": [
+        9,
+        9,
+        3
+      ],
+      "checks": [
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 3,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            },
+            {
+              "j": 1,
+              "carry": 10,
+              "modulus": 3,
+              "residue": 1
+            }
+          ]
+        },
+        {
+          "threshold": 8,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            },
+            {
+              "j": 1,
+              "carry": 10,
+              "modulus": 9,
+              "residue": 1
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "393",
+      "L": 3,
+      "b": 1,
+      "m": 131,
+      "w": 5,
+      "K": 4,
+      "prime_to_three_w": 5,
+      "B": [
+        5,
+        5,
+        1
+      ],
+      "checks": [
+        {
+          "threshold": 0,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": []
+        },
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 5,
+              "modulus": 3,
+              "residue": 2
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 5,
+              "modulus": 9,
+              "residue": 5
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 5,
+              "modulus": 9,
+              "residue": 5
+            }
+          ]
+        },
+        {
+          "threshold": 4,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 5,
+              "modulus": 9,
+              "residue": 5
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "333333333",
+      "L": 9,
+      "b": 0,
+      "m": 111111111,
+      "w": 9,
+      "K": 11,
+      "prime_to_three_w": 1,
+      "B": [
+        9,
+        36,
+        84,
+        126,
+        126,
+        84,
+        36,
+        9,
+        1
+      ],
+      "checks": [
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 3,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            },
+            {
+              "j": 1,
+              "carry": 37,
+              "modulus": 3,
+              "residue": 1
+            }
+          ]
+        },
+        {
+          "threshold": 11,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 9,
+              "modulus": 9,
+              "residue": 0
+            },
+            {
+              "j": 1,
+              "carry": 37,
+              "modulus": 9,
+              "residue": 1
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    },
+    {
+      "word": "3939393",
+      "L": 7,
+      "b": 3,
+      "m": 1313131,
+      "w": 13,
+      "K": 10,
+      "prime_to_three_w": 13,
+      "B": [
+        13,
+        39,
+        61,
+        57,
+        31,
+        9,
+        1
+      ],
+      "checks": [
+        {
+          "threshold": 0,
+          "is_full_required_threshold": false,
+          "passes": true,
+          "trace": []
+        },
+        {
+          "threshold": 1,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 13,
+              "modulus": 3,
+              "residue": 1
+            }
+          ]
+        },
+        {
+          "threshold": 2,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 13,
+              "modulus": 9,
+              "residue": 4
+            }
+          ]
+        },
+        {
+          "threshold": 3,
+          "is_full_required_threshold": false,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 13,
+              "modulus": 9,
+              "residue": 4
+            }
+          ]
+        },
+        {
+          "threshold": 10,
+          "is_full_required_threshold": true,
+          "passes": false,
+          "trace": [
+            {
+              "j": 0,
+              "carry": 13,
+              "modulus": 9,
+              "residue": 4
+            }
+          ]
+        }
+      ],
+      "full_original_predicate": false
+    }
+  ],
+  "script_sha256": "e665f4d25207e13debbbe59afb8ff85cc187752b2a6dd691e7dc8df72c170ec0"
+}

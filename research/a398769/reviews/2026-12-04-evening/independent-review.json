@@ -1,0 +1,48 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "/root/evening_proof_review",
+  "cycle": "controller-7bd3b489adbc4212a6932c479d0abec5",
+  "review_event": "controller-7bd3b489adbc4212a6932c479d0abec5:review-1",
+  "reviewed_at": "2026-12-04T20:10:19.353619+00:00",
+  "review_type": "Ordinary source-bound mathematical review; no Lean build or kernel claim",
+  "source_baseline": "522b59a3fd595fad288660df3418d4683ff6636c",
+  "files_sha256": {
+    "PROOF_TARGETS.md": "5835d5550c45575a74e48ef707019ada794c08d66a936e3b6d0208bd5c66124e",
+    "check_proof_targets.py": "0872ad9fd99e616c1a92999142133db40bb0b3e9e34035ebea732be25933768e",
+    "controls.json": "62c02b5be12aae93c22f2ea02e0503930e708102200ecf84bbcd839a8dbd352b",
+    "independent_controls.py": "e665f4d25207e13debbbe59afb8ff85cc187752b2a6dd691e7dc8df72c170ec0",
+    "independent-controls.json": "24fc1acd78170f5e3a61dc9016061e709a165c257515392ad505293d90c17e68"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-04/MISSING_DIGITS.md": "cf78744a2274f87474d541bfd9d353b40d3edb49dd9164f2f3a388f8eed863c1",
+    "research/a398769/five-seven/power-three/INDIVIDUAL.md": "1e73b779f962373edbc07b4c0bc6c05c0a9b0d4ad896f98d4c3ca5e97c56d8ce",
+    "research/a398769/five-seven/power-three-individual/COMMON_FACTOR.md": "37749cc0fed948368b3f4b8465ee9fe32527ee8df4ec1a07832f5ffb26332c33",
+    "research/a398769/five-seven/power-three-carry/MOVING_BOUND.md": "b0cf0b95ef35ac0619d8e2ceb67644f262e08035f5666523bf6960dbc95b5a91",
+    "research/a398769/stage4/README.md": "6e3de45520f256418ff4137d86e7def9576d541fc124f7f86bff7654a9c75b72",
+    "research/a398769/stage4/search/README.md": "a1a9896dce0b6bd19e5bdf746eeb6cf16c54d873d56cd0634f801d840287f9cd",
+    "research/a398769/programme/LEDGER.md": "d6cb533a6c74f99346e184788b59927828d7dbef765c7cf92ec423910a8a146a"
+  },
+  "checks": [
+    "Verified modulo49 derivation algebraically and every h residue; deduplicated stronger s=39 mod42 equivalence against COMMON_FACTOR.md.",
+    "For every prime ell|L except7, progression step is a unit because L is odd and prime to3; exactly one forbidden index class occurs. At most44 distinct such primes gives ceiling sum1276 and at least4 coprime partial completions among1280.",
+    "Confirmed this prime-count hypothesis is conditional, repeated prime powers add no gcd restrictions, and existence of coprime partial completions says nothing about the fixed actual U_a.",
+    "Reconstructed the a37 odd ternary prefix and actual representative independently from original decimal repunit arithmetic. Verified q183, H3074764, and all four requested k88/353 controls; gcd181 becomes1 after adding2401 to u0.",
+    "All four controls satisfy their actual decimal-word partial divisor but fail full ternary-sum membership and differ from the actual representative. k is the coarse6561 increment, not the completion index j.",
+    "Independently derived m=sum 9^j B_j from decimal positions and the binomial theorem, including B0=w and C1=w/9+binom(L,2)+2sum(A).",
+    "Proved carry test by induction on successful exact divisions. Even K=2Q checks9|C_j for j<Q; odd K=2Q+1 adds3|C_Q. Missing coefficients are0. K0/K1 and odd endpoints are retained.",
+    "Confirmed original P*S divisor becomes3^K*W|m. Three-part failure is sufficient only; W remains required if three-part passes. Positive carries give eventual failure but not the requested uniform deadline.",
+    "Parent and independent controls pass normally and under Python-O with byte-identical outputs; independent control script imports no producer or runtime methods.",
+    "Directly rechecked nonzero full-predicate positive135 and overlap negative357937935933375 using actual digits.",
+    "Accepted the selected all-length {3,9} carry-invariant investigation as a justified next research target, not a proven invariant or promised milestone. Full{5,7} complement and actual-U obstruction remain explicitly open.",
+    "Reviewed correction makes U_a<=H explicitly conditional on the representative being inside the word; class misses are preserved."
+  ],
+  "limitations": [
+    "No full witness, new excluded length/exponent, numerical search extension, or milestone closure.",
+    "No proof that every admissible L has at most44 prime factors other than7.",
+    "No universal valuation bound, carry deadline, actual-U selection, or complete{5,7}/{3,9} exclusion.",
+    "Existing finite75-digit evidence and historical Lean build are inherited, not rerun here.",
+    "This receipt covers exact local source bytes and arithmetic; publication commit and final finding/decision need separate exact bindings.",
+    "Parent-reported external PR36 merge was not independently fetched by this mathematical reviewer; it is not used as mathematical evidence."
+  ]
+}
