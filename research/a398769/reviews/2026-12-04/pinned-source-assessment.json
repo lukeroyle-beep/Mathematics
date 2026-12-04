@@ -1,0 +1,135 @@
+{
+  "item_key": "A398769-LTS-161498-full-divisor",
+  "cycle": "controller-0b99d3d7a129401cb279386c82353d0f",
+  "reservation": "review-1",
+  "reviewer": "prefix-argument-review",
+  "independent": true,
+  "retrieval_status": "Proof and target recovered via GitHub connector; source hashes verified against Git blob identities.",
+  "proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/161498",
+  "proof_commit": "bea11731b5214842beab9754a4f001b552c820ae",
+  "dependency_pr": "https://github.com/lefttosolve2/open-math-agents/pull/116397",
+  "dependency_commit": "7f3844b03bc2cda33b6323db786e47c014289d02",
+  "statement_assessment": "H1 counts starting offsets of an odd-length word over {3,5,7,9} whose rotated number is divisible by 9 times the digit product. Bound two; bound one if P^2 >= L^2*10^L. Any hit implies no nonzero rotational period. It does not assert PS divisibility or settle the parent H2 or A398769.",
+  "dependencies_assessment": "The proof imports OMAReductions.R_oeis_a398769_R1_H2_R1 and Mathlib. The exact target reduction is absent from the proof commit's reductions tree, so it was recovered separately at the linked reduction PR's pinned head. Its H1 agrees with the submitted conclusion and current primary problem page. That reduction imports base R1, which imports the problem statement. The original problem statement contains an intentional sorry; submitted H1 proof does not textually invoke that theorem or parent reduction main. Source inspection is not a transitive kernel axiom audit.",
+  "proof_source_inspection": {
+    "status": "completed_without_identified_mathematical_defect",
+    "checked": [
+      "Only primes 3,5,7 divide the digit product; odd L excludes 7 from 10^L-1; 5 is excluded directly; LTE removes the extra 9 factor and yields P | L*u.",
+      "Little-endian Nat.ofDigits and List.rotate are used consistently: 10^d*Nrot=N+(10^L-1)*u; positive block u<10^d yields P<L*10^d.",
+      "Three circular positive gaps sum to L; P>=3^L and L^3*10^L<=27^L for L>=5 contradict three hits. Remaining odd length3 is split exhaustively in source; length1 is trivial.",
+      "Two positive circular gaps contradict P^2>=L^2*10^L, including equality.",
+      "Odd length ensures a nonzero period gives three distinct offsets, contradicting two-hit bound.",
+      "Conclusion targets the exact H1 definition and counts starting positions rather than distinct values."
+    ],
+    "not_claimed": [
+      "Successful Lean elaboration",
+      "Independent kernel axiom audit",
+      "Reproduction of author's oma-check acceptance",
+      "Acceptance or merge of the external PR",
+      "Exclusion of any new exponent or length"
+    ]
+  },
+  "lean_rebuild": {
+    "performed": false,
+    "reason": "The matching Lean toolchain and dependency cache are not available. Pinned upstream requires Lean 4 v4.33.1; the campaign manifest specifies v4.24.0. No toolchain installation or dependency download was performed within this bounded review.",
+    "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "full_divisor_ordinary_proof": {
+    "accepted": true,
+    "scope": "Positive L, positive rotation-invariant D, decimal word with nonzero digits. Set Q=10^L-1,h=gcd(D,Q),M=D/h. Conditional on D|N, rotation through prefix B passes D iff M|B. Therefore every positive circular gap between passing starting positions is >=digits(M), and count <=floor(L/digits(M)), including zero hits and singleton/full-turn case.",
+    "derivation": "For the usual big-endian prefix convention N=B*10^(L-g)+C and N'=C*10^g+B, so 10^g*N-N'=B*Q. D|N makes D|N' equivalent to D|B*Q. Cancel h and use gcd(D/h,Q/h)=1. If 0<B<10^g and M|B, then M<10^g. Sum all circular gaps. No gcd(D,10)=1 assumption is needed.",
+    "limitations": "This is an ordinary proof, not a Lean formalization. With D=P*S it is a necessary condition on full-divisor hits. The length63 composition control is not a surviving word, a search, or a coverage extension."
+  },
+  "length63": {
+    "counts_3_5_7_9": [
+      59,
+      0,
+      3,
+      1
+    ],
+    "S": 207,
+    "P": "43620501865197473416208971763829",
+    "D": "9029443886095876997155257155112603",
+    "gcd_D_Q": 81,
+    "M": "111474615877726876508089594507563",
+    "M_digits": 33,
+    "filter_M": "4846722429466385935134330195981",
+    "filter_M_digits": 31,
+    "ratio": 23,
+    "full_spacing_bound": 1,
+    "filter_spacing_bound": 2,
+    "high_product_condition": false
+  },
+  "source_manifest": "pinned-source-manifest.json",
+  "independent_controls": "independent-controls.json",
+  "disposition": "Source retrieval and ordinary mathematical review completed. External Lean build remains unverified; original theorem receives source-inspection status only. Full-D extension accepted as ordinary algebra.",
+  "sources": [
+    {
+      "key": "proofs/oeis-a398769.R1.H2.R1.H1.lean",
+      "github_blob": "2b363a5a6fb1c43e7125d9dab4a563e912245a77",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bea11731b5214842beab9754a4f001b552c820ae/proofs/oeis-a398769.R1.H2.R1.H1.lean",
+      "sha256": "ebe61f9ba8bc65ef83cf4e9ab94994fc898b888a63fbc447540736e74559b36e",
+      "bytes": 14302,
+      "git_blob_verified": true
+    },
+    {
+      "key": "reductions/oeis-a398769.R1.H2.R1.lean",
+      "github_blob": "91204ece0cd8806ed85ddd54711337eba9358953",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/7f3844b03bc2cda33b6323db786e47c014289d02/reductions/oeis-a398769.R1.H2.R1.lean",
+      "sha256": "7560f5654e1016d5f6638bb8bc5469cd354bdfc630899baa97e0409ea5b0eac8",
+      "bytes": 4421,
+      "git_blob_verified": true
+    },
+    {
+      "key": "tools/check.sh",
+      "github_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bea11731b5214842beab9754a4f001b552c820ae/tools/check.sh",
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "bytes": 7453,
+      "git_blob_verified": true
+    },
+    {
+      "key": "VERIFY.md",
+      "github_blob": "a488d2496a07c866aadc66609a106ba0b5c0c732",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bea11731b5214842beab9754a4f001b552c820ae/VERIFY.md",
+      "sha256": "7c9c554afc89c8af4d5ae58cd3eda2ff2124a39911cc3b8b9b2f7e953277ee66",
+      "bytes": 6594,
+      "git_blob_verified": true
+    },
+    {
+      "key": "base-reduction",
+      "github_blob": "aebf0bf125a47956849ea017cee6302547bc9b11",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/7f3844b03bc2cda33b6323db786e47c014289d02/reductions/oeis-a398769.R1.lean",
+      "sha256": "b8dc37465ad98690f6447c4e24a626e4218d3c38a8e6c4144d8c72ac5a91b1e1",
+      "bytes": 10190,
+      "git_blob_verified": true
+    },
+    {
+      "key": "statement",
+      "github_blob": "bb296abebf77b3f4f2d77aa3e1c83987fc2c85f6",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/7f3844b03bc2cda33b6323db786e47c014289d02/statements/oeis-a398769.lean",
+      "sha256": "54c1921a4b2ef85893ea2779816cb83c4a0b9107ed1cb8406e1df34141be51d0",
+      "bytes": 431,
+      "git_blob_verified": true
+    },
+    {
+      "key": "toolchain",
+      "github_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25,
+      "git_blob_verified": true
+    },
+    {
+      "key": "mathlib-manifest",
+      "github_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/lake-manifest.json",
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+      "bytes": 3152,
+      "git_blob_verified": true
+    }
+  ],
+  "independent_controls_sha256": "193377056c947555b3e002c6ce2a7bbf1fc1832207c2986155e1cda90bb71d70",
+  "independent_script_sha256": "fcb4f809c07531dd4b8e66d7587db43dc36bfb505e3cdc7943babae4109aa9f5"
+}

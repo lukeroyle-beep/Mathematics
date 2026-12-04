@@ -1,0 +1,49 @@
+{
+  "scope": "Three already covered exponents; exact algebra controls, no search extension, no full witness or universal proof.",
+  "source_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "script_sha256": "22771d57ea2e380b73256a42df7d8deb1fca7f16b34c10fc72b3cc10003232cd",
+  "rows": [
+    {
+      "a": 37,
+      "p": 21,
+      "r": 19661902413,
+      "actual_U": 966655,
+      "H": 3074764,
+      "q": 183,
+      "partial_completion_count": 1281,
+      "actual_inside_word": true,
+      "representative_depth_five_pass": false,
+      "original_actual_word_checked": true,
+      "partial_divisor_checks": 1281,
+      "k468_prefix_u_cap": 4216
+    },
+    {
+      "a": 43,
+      "p": 27,
+      "r": 40582608819,
+      "actual_U": 4023219,
+      "H": 3074765,
+      "q": 364,
+      "partial_completion_count": 1281,
+      "actual_inside_word": false,
+      "representative_depth_five_pass": false,
+      "original_actual_word_checked": false,
+      "partial_divisor_checks": 1281,
+      "k468_prefix_u_cap": 4217
+    },
+    {
+      "a": 49,
+      "p": 33,
+      "r": 9105003979683297,
+      "actual_U": 3043261,
+      "H": 3074764,
+      "q": 180,
+      "partial_completion_count": 1281,
+      "actual_inside_word": true,
+      "representative_depth_five_pass": false,
+      "original_actual_word_checked": true,
+      "partial_divisor_checks": 1281,
+      "k468_prefix_u_cap": 4216
+    }
+  ]
+}

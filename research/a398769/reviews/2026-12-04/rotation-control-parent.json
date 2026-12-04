@@ -1,0 +1,25 @@
+{
+  "scope": "Exact supplied multiset control; no digit arrangement or passing rotation established.",
+  "L": 63,
+  "counts_3_5_7_9": [
+    59,
+    0,
+    3,
+    1
+  ],
+  "P": 43620501865197473416208971763829,
+  "S": 207,
+  "D": 9029443886095876997155257155112603,
+  "gcd_full": 81,
+  "gcd_filter": 81,
+  "full_quotient": 111474615877726876508089594507563,
+  "filter_quotient": 4846722429466385935134330195981,
+  "quotient_ratio": 23,
+  "full_quotient_digits": 33,
+  "filter_quotient_digits": 31,
+  "full_bound": 1,
+  "filter_bound": 2,
+  "P_squared": 1902748182971696257265101743857779709874315384937805803352741241,
+  "high_product_threshold": 3969000000000000000000000000000000000000000000000000000000000000000,
+  "high_product_sufficient_condition": false
+}

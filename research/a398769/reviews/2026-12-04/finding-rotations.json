@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "Full-divisor proof and exact length-63 control",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/ROTATIONS.md"
+    },
+    {
+      "label": "Pinned proof and dependency inspection with build limits",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/pinned-source-assessment.json"
+    },
+    {
+      "label": "Independent rotation refinement review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/rotation-review.json"
+    }
+  ],
+  "id": "A398769-LTS-161498-full-divisor",
+  "source_revision": "8b312ebee994319b6ff06ef8fb36e9edfd42a8d4",
+  "status": "reviewed",
+  "summary": "The queued one-time item has been assessed. The exact pinned Left to Solve proof and its separately pinned target reduction were retrieved and inspected without an identified mathematical defect. A fresh Lean build and transitive kernel axiom audit remain unperformed; source inspection is the supported status. The independently checked ordinary refinement retains D=P*S: a rotation passes D, conditional on the original passing, exactly when D divided by gcd(D,10^L-1) divides its positive prefix. Circular gaps, including wraparound and the singleton case, bound passing starts by length divided by the digit count of that quotient. No assumption that D is coprime to ten is needed. For the supplied length-63 composition, the full quotient has 33 digits versus 31 for the 9P filter, tightening the upper bound from two starts to one. The high-product sufficient criterion does not apply. No arrangement, passing rotation, survivor or additional search coverage is established, and at most one does not mean none.",
+  "title": "Full-divisor spacing tightens the queued rotation control"
+}

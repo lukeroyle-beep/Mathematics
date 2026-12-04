@@ -1,0 +1,15 @@
+{
+  "cycle": "controller-0b99d3d7a129401cb279386c82353d0f",
+  "trigger": "scheduled",
+  "native_thread_id": "01a23677-0769-7910-82fb-f58670e604fd",
+  "native_turn_id": "01a24012-3d93-7c33-a2c8-362884e92e6b",
+  "completed_at": "2026-12-04T08:17:06.148029Z",
+  "next_review_at": "2026-12-04T20:00:00Z",
+  "source_revision": "8b312ebee994319b6ff06ef8fb36e9edfd42a8d4",
+  "runtime_revision": "4bf01b884fa91cd93b9e6bdddc365fda2ef6023b",
+  "runtime_changed": false,
+  "new_numerical_jobs": 0,
+  "verified_computations": 23,
+  "independent_review": "review-1 completed",
+  "one_time_item": "A398769-LTS-161498-full-divisor assessed as source inspection and ordinary refinement; no Lean build"
+}

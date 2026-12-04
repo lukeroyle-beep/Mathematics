@@ -1,0 +1,25 @@
+{
+  "action": "reason",
+  "event": "3eb1f192f1b0407f5ccd65e39ec4fd961021cd8ecf296bfecc8364b2d425df2b",
+  "evidence": [
+    {
+      "label": "Exact fourteen-digit normal form and open implication",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/MISSING_DIGITS.md"
+    },
+    {
+      "label": "Independent algebra and scope review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/missing-digits-review.json"
+    },
+    {
+      "label": "Independent original-predicate and boundary controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8b312ebee994319b6ff06ef8fb36e9edfd42a8d4/research/a398769/reviews/2026-12-04/independent-controls.json"
+    }
+  ],
+  "finding": "2026-12-04-missing-digit-normal-form",
+  "id": "2026-12-04-actual-block-research-disposition",
+  "next_question": "Determine which common prime factors of L and the actual s_a remain possible after depth-five agreement, starting with the prime seven, and whether coprimality adds a restriction on the actual fourteen-digit block beyond the existing root class. If it supplies none, identify a new effective estimate for the first higher nonzero carry by L-3; do not extend the retired scan.",
+  "rationale": "Complete the inherited moving-precision question with an exact fourteen-digit normal form and ambiguity count, independently checked against original decimal arithmetic. This identifies what an actual-block argument must add while preserving k=468 and the full divisor. Bundle the separately reviewed one-time rotation refinement in the same cycle. No new finite scan is justified by these results.",
+  "source_revision": "8b312ebee994319b6ff06ef8fb36e9edfd42a8d4",
+  "specification": null,
+  "wait_for": []
+}
