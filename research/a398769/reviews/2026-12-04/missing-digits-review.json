@@ -1,0 +1,33 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "/root/prefix_argument_review",
+  "cycle": "controller-0b99d3d7a129401cb279386c82353d0f",
+  "reservation": "review-1",
+  "review_type": "ordinary mathematical proof review; no Lean claim",
+  "independent_controls_sha256": "193377056c947555b3e002c6ce2a7bbf1fc1832207c2986155e1cda90bb71d70",
+  "independent_script_sha256": "fcb4f809c07531dd4b8e66d7587db43dc36bfb505e3cdc7943babae4109aa9f5",
+  "document": "MISSING_DIGITS.md",
+  "document_sha256": "cf78744a2274f87474d541bfd9d353b40d3edb49dd9164f2f3a388f8eed863c1",
+  "script_sha256": "22771d57ea2e380b73256a42df7d8deb1fca7f16b34c10fc72b3cc10003232cd",
+  "supplied_controls_sha256": "4c69650d1192b15ef5d7d3525a5497695c3910385b1dcc75b4c1d808cad44364",
+  "scope": "Conditional on retained kappa construction: exact fourteen-trit normal form and actual range; exact depth-five congruence and number of partial completions; partial divisor only.",
+  "checked_derivation": [
+    "Full odd class modulus is 2*3^(a-2); dividing by the odd prefix class modulus 2*3^(a-16) gives exactly 3^14 possible U values. Actual U is fixed, not free.",
+    "kappa=6 mod9 and oddness imply r=15 mod18, hence 3<=r<=2P0-3. For p>=21, H=floor(3^16/14-r/(2P0)-3/(14P0)) is 3074764 or3074765, with both endpoints correctly inclusive.",
+    "U=u0+6561k exactly recovers predecessor and increment. H//6561=468; H%6561=4216 or4217; k468 is retained conditionally.",
+    "v7(10^6-1)=1 gives order2401 modulo7^5. Target (7*10^L-25)/18000 is1 mod7. Unique e exists; coefficient3^(p-1) is invertible mod2401; seven-adic equation is precisely U=q mod2401.",
+    "H=2401*1280+R gives1281 classes in inclusive interval iff q<=R, otherwise1280; independently controlled q=0,R,R+1,2400 for both H values.",
+    "Logarithm precision gives v3(10^s-C)>=p+2, and multiplication by18 raises F precision to p+4. Since v3(C_L-C)=a>p+2, F/9=n is divisible by3^(p+2)=3^(a-14). Actual s>=3 leaves terminal75, giving factor25. Combine with7^5 using pairwise coprimality.",
+    "Independent ternary digit lifting of the original F polynomial reproduces actual representatives for a=37,43,49; modular repunit arithmetic validates all1281 partial completions in each case. a43 representative remains outside the word and receives only formal F-congruence verification.",
+    "Actual_U membership in the q class, gcd(L,s_a), and a later nonzero carry deadline remain unproved; exact original225*3^a*7^(L-2) divisor and equality threshold are retained."
+  ],
+  "limitations": [
+    "No new exponent/length coverage",
+    "No universal valuation bound or effective cutoff",
+    "No coprimality conclusion",
+    "No full-divisor witness",
+    "No actual choice of U_a from compatible partial completions",
+    "No Lean formalization"
+  ]
+}
