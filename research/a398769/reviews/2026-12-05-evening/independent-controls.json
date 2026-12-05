@@ -1,0 +1,497 @@
+{
+  "accepted": true,
+  "analytic_limit": "Rational constants checked here; monotonicity and theorem hypotheses reviewed in source. The cutoff applies only to a single terminal three, with smaller lengths still requiring resolution.",
+  "full_positive_arithmetic_control": {
+    "P": "15",
+    "PS_divides": true,
+    "P_divides": true,
+    "S": 9,
+    "S_divides": true,
+    "n": "135"
+  },
+  "inherited_named_controls": [
+    {
+      "K": 22,
+      "L": 11,
+      "W": 1,
+      "b": 8,
+      "carry_controls": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "22": false,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": false
+      },
+      "m": "11333333133",
+      "original": {
+        "P": "1162261467",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 81,
+        "S_divides": true,
+        "n": "33999999399"
+      },
+      "v3_m": 5,
+      "w": 27
+    },
+    {
+      "K": 22,
+      "L": 11,
+      "W": 1,
+      "b": 8,
+      "carry_controls": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "22": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false
+      },
+      "m": "13313313333",
+      "original": {
+        "P": "1162261467",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 81,
+        "S_divides": true,
+        "n": "39939939999"
+      },
+      "v3_m": 4,
+      "w": 27
+    },
+    {
+      "K": 22,
+      "L": 11,
+      "W": 1,
+      "b": 8,
+      "carry_controls": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "22": false,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "m": "31133313333",
+      "original": {
+        "P": "1162261467",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 81,
+        "S_divides": true,
+        "n": "93399939999"
+      },
+      "v3_m": 6,
+      "w": 27
+    },
+    {
+      "K": 299,
+      "L": 295,
+      "W": 11,
+      "b": 1,
+      "carry_controls": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "299": false,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": false
+      },
+      "m": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113",
+      "original": {
+        "P": "1690018259982572543102790461507263160079798711423918968783706050350234533055544155479014890810974585040129437538246840034734725095872787340321",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 891,
+        "S_divides": false,
+        "n": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333339"
+      },
+      "v3_m": 5,
+      "w": 297
+    }
+  ],
+  "moment_limit": "Transition closure holds. Prefix moments fail to recover the next exact coefficient; no upper-bound invariant is ruled out.",
+  "positive_control_limit": "135 contains digit1 and is not an A398769 counterexample",
+  "prouhet_pairs": [
+    {
+      "first_difference": 2,
+      "left": {
+        "K": 4,
+        "L": 3,
+        "W": 5,
+        "b": 1,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "131",
+        "original": {
+          "P": "81",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 15,
+          "S_divides": false,
+          "n": "393"
+        },
+        "v3_m": 0,
+        "w": 5
+      },
+      "r": 0,
+      "right": {
+        "K": 4,
+        "L": 3,
+        "W": 5,
+        "b": 1,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "113",
+        "original": {
+          "P": "81",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 15,
+          "S_divides": false,
+          "n": "339"
+        },
+        "v3_m": 0,
+        "w": 5
+      },
+      "same_moments_through": 0
+    },
+    {
+      "first_difference": 4,
+      "left": {
+        "K": 9,
+        "L": 5,
+        "W": 1,
+        "b": 2,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false,
+          "9": false
+        },
+        "m": "13113",
+        "original": {
+          "P": "2187",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 27,
+          "S_divides": true,
+          "n": "39339"
+        },
+        "v3_m": 2,
+        "w": 9
+      },
+      "r": 1,
+      "right": {
+        "K": 9,
+        "L": 5,
+        "W": 1,
+        "b": 2,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false,
+          "9": false
+        },
+        "m": "11331",
+        "original": {
+          "P": "2187",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 27,
+          "S_divides": true,
+          "n": "33993"
+        },
+        "v3_m": 2,
+        "w": 9
+      },
+      "same_moments_through": 1
+    },
+    {
+      "first_difference": 16,
+      "left": {
+        "K": 13,
+        "L": 9,
+        "W": 17,
+        "b": 4,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "13": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "131131331",
+        "original": {
+          "P": "1594323",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 51,
+          "S_divides": false,
+          "n": "393393993"
+        },
+        "v3_m": 0,
+        "w": 17
+      },
+      "r": 2,
+      "right": {
+        "K": 13,
+        "L": 9,
+        "W": 17,
+        "b": 4,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "13": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "113313113",
+        "original": {
+          "P": "1594323",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 51,
+          "S_divides": false,
+          "n": "339939339"
+        },
+        "v3_m": 0,
+        "w": 17
+      },
+      "same_moments_through": 2
+    },
+    {
+      "first_difference": 128,
+      "left": {
+        "K": 26,
+        "L": 17,
+        "W": 11,
+        "b": 8,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": false,
+          "26": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "13113133113313113",
+        "original": {
+          "P": "847288609443",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 99,
+          "S_divides": false,
+          "n": "39339399339939339"
+        },
+        "v3_m": 1,
+        "w": 33
+      },
+      "r": 3,
+      "right": {
+        "K": 26,
+        "L": 17,
+        "W": 11,
+        "b": 8,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": false,
+          "26": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "11331311331131331",
+        "original": {
+          "P": "847288609443",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 99,
+          "S_divides": false,
+          "n": "33993933993393993"
+        },
+        "v3_m": 1,
+        "w": 33
+      },
+      "same_moments_through": 3
+    },
+    {
+      "first_difference": 2048,
+      "left": {
+        "K": 49,
+        "L": 33,
+        "W": 65,
+        "b": 16,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "49": false,
+          "5": false,
+          "6": false
+        },
+        "m": "131131331133131131331311331131331",
+        "original": {
+          "P": "239299329230617529590083",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 195,
+          "S_divides": false,
+          "n": "393393993399393393993933993393993"
+        },
+        "v3_m": 0,
+        "w": 65
+      },
+      "r": 4,
+      "right": {
+        "K": 49,
+        "L": 33,
+        "W": 65,
+        "b": 16,
+        "carry_controls": {
+          "0": true,
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "49": false,
+          "5": false,
+          "6": false
+        },
+        "m": "113313113311313313113133113313113",
+        "original": {
+          "P": "239299329230617529590083",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 195,
+          "S_divides": false,
+          "n": "339939339933939939339399339939339"
+        },
+        "v3_m": 0,
+        "w": 65
+      },
+      "same_moments_through": 4
+    },
+    {
+      "first_difference": 536870912,
+      "left": {
+        "K": 388,
+        "L": 257,
+        "W": 19,
+        "b": 128,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": false,
+          "388": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "13113133113313113133131133113133113313113311313313113133113313113133131133113133131131331133131133113133113313113133131133113133113313113311313313113133113313113311313311331311313313113311313313113133113313113133131133113133113313113311313313113133113313113",
+        "original": {
+          "P": "4916805934176960357500698246628457220923374136635446571844895448082706616718815876120689786995423007352054922010809318916550911722532215638037453616121092500492217652798245412869655043",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 1539,
+          "S_divides": false,
+          "n": "39339399339939339399393399339399339939339933939939339399339939339399393399339399393393993399393399339399339939339399393399339399339939339933939939339399339939339933939933993933939939339933939939339399339939339399393399339399339939339933939939339399339939339"
+        },
+        "v3_m": 2,
+        "w": 513
+      },
+      "r": 7,
+      "right": {
+        "K": 388,
+        "L": 257,
+        "W": 19,
+        "b": 128,
+        "carry_controls": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": false,
+          "388": false,
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "m": "11331311331131331311313311331311331131331133131131331311331131331311313311331311313313113311313311331311331131331311313311331311331131331133131131331311331131331133131133113133131131331133131131331311331131331311313311331311331131331133131131331311331131331",
+        "original": {
+          "P": "4916805934176960357500698246628457220923374136635446571844895448082706616718815876120689786995423007352054922010809318916550911722532215638037453616121092500492217652798245412869655043",
+          "PS_divides": false,
+          "P_divides": false,
+          "S": 1539,
+          "S_divides": false,
+          "n": "33993933993393993933939933993933993393993399393393993933993393993933939933993933939939339933939933993933993393993933939933993933993393993399393393993933993393993399393399339399393393993399393393993933993393993933939933993933993393993399393393993933993393993"
+        },
+        "v3_m": 2,
+        "w": 513
+      },
+      "same_moments_through": 7
+    }
+  ],
+  "rational_bound_checks": {
+    "cutoff": 1000000,
+    "e_upper": "1631/600",
+    "exact_source_prefactor": "324",
+    "exp_3_lower": "1553/80",
+    "exp_5_over_2_lower": "110681/9216",
+    "exp_6_over_5_lower": "259319/78125",
+    "loose_prefactor": 972,
+    "strict_endpoint_upper": "248832"
+  },
+  "scope": "Named exact controls only; no new search coverage or all-family closure",
+  "separate_divisibility_negative_control": {
+    "P": "22785532875",
+    "PS_divides": false,
+    "P_divides": true,
+    "S": 81,
+    "S_divides": true,
+    "n": "357937935933375"
+  }
+}

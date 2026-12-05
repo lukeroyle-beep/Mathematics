@@ -1,0 +1,53 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "/root/higher_moment_review",
+  "cycle": "controller-8da75f85d47d4b64af853336b68f4e77",
+  "review_event": "controller-8da75f85d47d4b64af853336b68f4e77:review-1",
+  "reviewed_at": "2026-12-05T20:06:51.428555+00:00",
+  "review_type": "Ordinary source-bound mathematical review; no Lean or kernel build claim",
+  "source_baseline": "d457f85978a99c62f777d26aa326d527b4b133ca",
+  "files_sha256": {
+    "MOMENTS_AND_TERMINAL_BOUND.md": "c9928a9332219bc127ce61d1601867bda27c827c88de9d92662da8fe85720bb8",
+    "check_moments.py": "ea404ac369e3a729be01cffe56765304418856149bd7645072fb7a7db205ee0a",
+    "controls.json": "b93ddc4f402546a0357f5e83b43e1213f78e6f154b18b750aea59e79a3701500",
+    "independent_controls.py": "051e5c614b6f5beca1d996d89191a4b86ef4bd4d641a10143e153d4293f32084",
+    "independent-controls.json": "5d6bd2184e5f7cb82e3d7e9ffe21fa450669700c8c3c2eef37a5362fdcf5b2ac"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-05/CARRY_OBSTRUCTIONS.md": "d902196582a08cfdac3c33779cbf4692d26281a1e08fff52f4f2b91a71700eb8",
+    "research/a398769/reviews/2026-12-05/decision.json": "218b687c50b465d7e1863963592912eaeb4978c2b31873a7d704d52033521279",
+    "research/a398769/reviews/2026-12-04-evening/PROOF_TARGETS.md": "5835d5550c45575a74e48ef707019ada794c08d66a936e3b6d0208bd5c66124e",
+    "research/a398769/programme/LEDGER.md": "d6cb533a6c74f99346e184788b59927828d7dbef765c7cf92ec423910a8a146a",
+    "research/a398769/stage4/search/README.md": "a1a9896dce0b6bd19e5bdf746eeb6cf16c54d873d56cd0634f801d840287f9cd"
+  },
+  "external_primary_source": {
+    "url": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf",
+    "inspected": "Definitions on printed pages2-4 and Corollary2 on printed page5, independently retrieved in this review",
+    "exact_coefficient": "24*p*D^4*log(A1)*log(A2)/((p-1)*log(p)^4), giving324/log(3)^4 in the stated application"
+  },
+  "checks": [
+    "Independently read the morning proof and decision, retaining the original combined P*S divisor, W and the even/odd K endpoint. New controls recompute these from original decimal digits.",
+    "Appending a known units digit gives B0_new=B0+d and Bj_new=Bj+B(j-1). Reverse triangular recursion also closes for each fixed prefix. This is exact transition closure, not a finite-cardinality state theorem.",
+    "The binary-subset product has coefficients plus or minus1 and vanishing order r+1 at1. The two actual words have identical moments throughr and next difference2^(1+r(r+1)/2). A common leading1 gives odd L=2^(r+1)+1, b=2^r and gcd(L,b)=1, proving primitiveness.",
+    "For r=1 modulo6, w is divisible by9 and is3 or4 modulo5. Named controls r1 andr7 test both modulo5 residues. Arbitrarily long filtered pairs leave a later coefficient undetermined; the immediate-next-coefficient claim at arbitraryr is explicitly made without count filters.",
+    "Independent polynomial multiplication and direct original digits reproduce named Prouhet controls r0,1,2,3,4,7, the exact difference and its valuation2(r+1), digit addition/removal, and moment expansion. These are constructed controls, not enumeration or length coverage.",
+    "Independently read Bugeaud-Laurent Corollary2 at the author primary PDF. Rational bases10 and-17 are independent by prime valuations2 and17; both are principal3-adic units. D=e=f=1, exponents L and1 are positive, and heights log10,log17 are bounded by chosen logA_i=3.",
+    "The exact theorem coefficient is324/(log3)^4 and b_prime=(L+1)/3. Source inequality is non-strict. The document correctly weakens it to strict972*max(logL+1,12)^2-2 for v3(m), subtracting2 for the denominator9.",
+    "Independent rational exponential partial sums and a geometric factorial tail prove1<log3<6/5, log17<3 and log10<5/2; log(log3)<1/5 follows from log(1+u)<u. These establish every envelope comparison without floating-point assumptions.",
+    "At x=1e6, the variable branch is strictly below248832 and constant branch139968 is belowx. The ratio(logx+1)^2/x decreases for logx>1. Hence every integer L>=1e6 in the terminal-three reduced subfamily has v3(m)<L<K, including the endpoint.",
+    "Low threshold carry controls include vacuous, odd and even endpoints and nonzero partial successes. Morning twins retain valuations5,4,6; named L295 retains valuation5. Full arithmetic positive135 and separate-divisibility negative357937935933375 were checked directly.",
+    "Producer and independent scripts both pass normal and Python-O execution with byte-identical retained outputs. No runtime or producer module is imported by the independent script.",
+    "Accepted the next symbolic exponent-lifting certificate question as a bounded proof target for the finite remainder, with explicit comparison against arbitrary-position and many-three obligations. No computation or milestone closure is assigned or promised."
+  ],
+  "limitations": [
+    "No full {3,9} closure, moving-threshold invariant, A398769 witness or new milestone. Score remains20 percent, one of the existing five gates.",
+    "The effective cutoff concerns only one terminal9 in the original word, equivalently one terminal3 in m; arbitrary single-nine positions and multiple nines remain open.",
+    "Lengths76 through999999 in this terminal subfamily were not searched or excluded by this work. Existing coverage through75 is inherited, not rerun.",
+    "Equal prefix moments do not prove differing valuations for all pairs and do not rule out every upper-bound invariant, other summaries or finite-state argument.",
+    "The length257 Prouhet pair and length295 inherited word are individually constructed algebra controls. They do not establish coverage at these lengths or extend an exponent scan.",
+    "The full prime-to-three factorW remains necessary whenever the three-part passes. A three-part failure alone suffices for the limited terminal theorem.",
+    "No new numerical job, runtime executable, scheduler, public submission, merge or source/kernel build is certified.",
+    "This receipt binds exact local mathematics and controls. Published source and final finding/decision content require separate exact review bindings."
+  ]
+}

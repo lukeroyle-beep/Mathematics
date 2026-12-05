@@ -1,0 +1,169 @@
+{
+  "constant_upper": 139968,
+  "endpoint_upper": 248832,
+  "exact_source_coefficient_numerator": 324,
+  "milestone_percent": 20,
+  "pairs": [
+    {
+      "difference_valuation": 2,
+      "moment_gap": 2,
+      "r": 0,
+      "words": [
+        {
+          "K": 4,
+          "L": 3,
+          "b": 1,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 5
+        },
+        {
+          "K": 4,
+          "L": 3,
+          "b": 1,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 5
+        }
+      ]
+    },
+    {
+      "difference_valuation": 4,
+      "moment_gap": 4,
+      "r": 1,
+      "words": [
+        {
+          "K": 9,
+          "L": 5,
+          "b": 2,
+          "full_divisor_pass": false,
+          "valuation": 2,
+          "w": 9
+        },
+        {
+          "K": 9,
+          "L": 5,
+          "b": 2,
+          "full_divisor_pass": false,
+          "valuation": 2,
+          "w": 9
+        }
+      ]
+    },
+    {
+      "difference_valuation": 6,
+      "moment_gap": 16,
+      "r": 2,
+      "words": [
+        {
+          "K": 13,
+          "L": 9,
+          "b": 4,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 17
+        },
+        {
+          "K": 13,
+          "L": 9,
+          "b": 4,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 17
+        }
+      ]
+    },
+    {
+      "difference_valuation": 8,
+      "moment_gap": 128,
+      "r": 3,
+      "words": [
+        {
+          "K": 26,
+          "L": 17,
+          "b": 8,
+          "full_divisor_pass": false,
+          "valuation": 1,
+          "w": 33
+        },
+        {
+          "K": 26,
+          "L": 17,
+          "b": 8,
+          "full_divisor_pass": false,
+          "valuation": 1,
+          "w": 33
+        }
+      ]
+    },
+    {
+      "difference_valuation": 10,
+      "moment_gap": 2048,
+      "r": 4,
+      "words": [
+        {
+          "K": 49,
+          "L": 33,
+          "b": 16,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 65
+        },
+        {
+          "K": 49,
+          "L": 33,
+          "b": 16,
+          "full_divisor_pass": false,
+          "valuation": 0,
+          "w": 65
+        }
+      ]
+    },
+    {
+      "difference_valuation": 16,
+      "moment_gap": 536870912,
+      "r": 7,
+      "words": [
+        {
+          "K": 388,
+          "L": 257,
+          "b": 128,
+          "full_divisor_pass": false,
+          "valuation": 2,
+          "w": 513
+        },
+        {
+          "K": 388,
+          "L": 257,
+          "b": 128,
+          "full_divisor_pass": false,
+          "valuation": 2,
+          "w": 513
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "positive_arithmetic_control": 135,
+  "positive_control_limit": "135 contains digit1 and is not an A398769 witness",
+  "rational_exponential_certificates": [
+    {
+      "partial_sum": "312071535001/93994140625",
+      "strict_lower": 3,
+      "x": "6/5"
+    },
+    {
+      "partial_sum": "4948723/246400",
+      "strict_lower": 17,
+      "x": "3"
+    },
+    {
+      "partial_sum": "39836061571/3269984256",
+      "strict_lower": 10,
+      "x": "5/2"
+    }
+  ],
+  "scope": "Named algebra and original-divisor controls; no length coverage extension.",
+  "separate_divisibility_negative_control": 357937935933375,
+  "terminal_cutoff": 1000000
+}
