@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "Exact moment argument and terminal-nine analytic bound",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8a54a610cba31b720e87c11e5ee6f13ad2ddc41c/research/a398769/reviews/2026-12-05-evening/MOMENTS_AND_TERMINAL_BOUND.md"
+    },
+    {
+      "label": "Independent source-bound review and theorem hypotheses",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8a54a610cba31b720e87c11e5ee6f13ad2ddc41c/research/a398769/reviews/2026-12-05-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit and rational-constant controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/8a54a610cba31b720e87c11e5ee6f13ad2ddc41c/research/a398769/reviews/2026-12-05-evening/independent-controls.json"
+    }
+  ],
+  "id": "2026-12-05-moments-terminal-nine-bound",
+  "source_revision": "8a54a610cba31b720e87c11e5ee6f13ad2ddc41c",
+  "status": "reviewed",
+  "summary": "Exact digit append and removal update every fixed prefix of binomial moments, so transition closure itself is not the missing lemma. Explicit primitive actual words share binomial moments through any prescribed finite order while a later coefficient differs; this limits exact reconstruction but does not rule out valuation bounds. Applying Bugeaud and Laurent to the reduced terminal-three word proves that every original word with one terminal nine and all other digits three fails the combined product-times-sum divisor for every length at least one million. The theorem coefficient, hypotheses and elementary logarithm envelope were independently checked. This result concerns only the terminal position. Lengths 76 through 999999 in that subfamily were not resolved here, and arbitrary positions or multiple nines remain open. Named original-digit controls are not a coverage extension. The full divisor, prime-to-three factor, parity threshold and retained endpoints remain unchanged. No new numerical job or milestone is earned; the score stays twenty percent.",
+  "title": "Moment updates close; a terminal-nine family has an effective cutoff"
+}

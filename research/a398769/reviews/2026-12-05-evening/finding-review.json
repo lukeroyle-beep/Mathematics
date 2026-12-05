@@ -1,0 +1,28 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "higher-moment-review",
+  "review_event": "controller-8da75f85d47d4b64af853336b68f4e77:review-1",
+  "reviewed_at": "2026-12-05T20:08:32.147294+00:00",
+  "source_revision": "8a54a610cba31b720e87c11e5ee6f13ad2ddc41c",
+  "mathematical_review_sha256": "68e3cc494b358cf14ecf3abac02d1d5c787bad5b020a00c733b50f991ba0ca9e",
+  "finding_sha256": "f847a410b0887ca9a298aecc1a4ab96bcbee77b8053bddfbf139d22615141697",
+  "evidence_sha256": "114e75d4d87ce45b3ae7c26748f7bbcaab51b806de4361193fcf855ed7d93a9d",
+  "checks": [
+    "Exact committed mathematical source, scripts, retained controls and inherited dependencies match every accepted independent-review hash at the pinned source revision.",
+    "All three pinned evidence files were independently retrieved through the GitHub connector at the exact published commit and byte-compared with local accepted artifacts.",
+    "The exact finding now says shared binomial moments through any prescribed finite order, avoiding any claim that arbitrary moment values can be prescribed. Reconstruction limitations are separated from valid transition closure and possible upper-bound invariants.",
+    "The terminal theorem uses the checked Bugeaud-Laurent hypotheses, source coefficient324/(log3)^4, generous envelope972 and inclusive cutoff L>=1000000. It is confined to a single terminal nine in the original word.",
+    "The finding explicitly retains unresolved lengths76 through999999 in that subfamily, arbitrary positions and multiple nines. No numerical coverage or milestone is inferred from named controls or the analytic tail bound.",
+    "The decision references the current feedback event, accepted finding and exactly matching pinned evidence; action reason and null specification do not create a numerical assignment.",
+    "The next question requires symbolic finite candidate conditions before any proposed computation, compares scope with arbitrary-position and many-three obligations, and retains independent method review and resource controls.",
+    "Original combined divisor, W, parity endpoints, actual fourteen-digit block, power-three complement and all original milestone gates remain in force. A terminal or single-nine closure alone earns no full milestone."
+  ],
+  "limitations": [
+    "This accepts exact mathematics and finding/decision content, not subsequent ledger mutations, private Site deployment or scheduler state.",
+    "No universal {3,9} exclusion, new full witness, finite-remainder certificate or second milestone is proved; score remains20 percent.",
+    "No numerical job, range extension, runtime method, schedule change, public submission or merge is authorised by this review.",
+    "Existing Lean results, whole-length bound and75-digit search remain inherited and were not rerun."
+  ],
+  "scope": "Exact finding text and pinned evidence checked against independently reviewed mathematical source."
+}
