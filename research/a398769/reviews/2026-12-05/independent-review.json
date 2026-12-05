@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "/root/carry_invariant_review",
+  "cycle": "controller-4c9adaadebf94737b35e18094f01f7c4",
+  "review_event": "controller-4c9adaadebf94737b35e18094f01f7c4:review-1",
+  "reviewed_at": "2026-12-05T08:05:31.431035+00:00",
+  "review_type": "Ordinary source-bound mathematical review; no Lean or kernel build claim",
+  "source_baseline": "f5a2c34d3225df8109915f44d2b3973fdc3f1755",
+  "files_sha256": {
+    "CARRY_OBSTRUCTIONS.md": "d902196582a08cfdac3c33779cbf4692d26281a1e08fff52f4f2b91a71700eb8",
+    "check_carry_obstructions.py": "7e8dc6f40fe2650a52f6b9cccf8681d7281a153a16078b2759e0238510b8f802",
+    "controls.json": "c1e89f4aec1bb66288a0bba9c2a3a8ce91074e3975c6a96b2b9aa0763fe468bb",
+    "independent_controls.py": "2ad888b0391431ad49aeb14783541f5ec69cda593909eb87a841d0ff7519d269",
+    "independent-controls.json": "30c2414664674f4550060948b8b5b66dca335401eb719e5b07b641346668d824"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-04-evening/PROOF_TARGETS.md": "5835d5550c45575a74e48ef707019ada794c08d66a936e3b6d0208bd5c66124e",
+    "research/a398769/stage4/README.md": "6e3de45520f256418ff4137d86e7def9576d541fc124f7f86bff7654a9c75b72",
+    "research/a398769/stage4/search/README.md": "a1a9896dce0b6bd19e5bdf746eeb6cf16c54d873d56cd0634f801d840287f9cd",
+    "research/a398769/programme/LEDGER.md": "d6cb533a6c74f99346e184788b59927828d7dbef765c7cf92ec423910a8a146a"
+  },
+  "checks": [
+    "Independently proved the entire subset-sum interval by quotient/remainder increments on consecutive positions, including both endpoint cases and strict increasing order.",
+    "For9|w and b(L-b)>=8, the attainable interval contains every residue modulo9, and multiplication by2 is invertible. Thus some actual arrangement passes both C0 and C1, equivalently81|m; this is not the full exponent K or divisor.",
+    "All three named L11,b8 moment twins have the same first position sum34,C0=27,C1=126 but C2=345,365,369 and actual v3(m)=5,4,6. Original digits show full-divisor failure.",
+    "Independently derived v3(10^d-1)=2+v3(d) by prime-to-three powers and repeated cubing. This proves order3^t and exhausts the principal units1mod9 modulo3^(t+2), yielding the unique exponent class for-17.",
+    "Directly checked10^52=712=-17mod729. For t>=4, every constructed length satisfiesL=52mod81 and v3(L+2)=3. Odd representatives and arbitrarily large positive lengths exist.",
+    "For every real constantC, choose integer t>max(3,3+C) to refute v3(m)<=v3(w)+C*b with b1. This is a refuted candidate shortcut, not a refutation of the length-dependent target.",
+    "For each t>=4, two of three next exponent lifts fail the next root condition and give exactv3(m)=t. Choosing oddL>t givesK=L+4>t. Adding2*3^(t+1) preserves exact valuation; residue classes modulo5 can be avoided because this step is coprime5.",
+    "The terminal-three words are primitive because a nontrivial exact repetition would repeat a count of threes equal to one. No repeated-block assumption accounts for the arbitrary fixed-depth survivors.",
+    "Independently constructed the t5 control by five ternary exponent lifts and original decimal strings: L295,b1,w297,v3(w)3,v3(m)5,K299,W11,m mod11=3. It fails both required factors and is not a counterexample.",
+    "Independent coefficients were obtained directly from the original decimal digits, without importing producer/runtime methods. Low-threshold carry positive controls and odd/even endpoints match literal powers-of-three divisibility.",
+    "Parent and independent scripts were each run normally and under Python-O; outputs exactly match their retained controls. Nonzero full-divisor positive135 and overlap-negative357937935933375 were recomputed from original digits.",
+    "Accepted the next length-dependent higher-moment/arrangement research assignment as a justified open target, not a proven invariant, computational assignment or promised milestone."
+  ],
+  "limitations": [
+    "No universal {3,9} exclusion, full witness, moving-threshold proof, effective cutoff or milestone closure.",
+    "An arbitrary fixed-depth survivor can still fail at an early depth relative to length; no contradiction to v3(m)<K is established.",
+    "The first-moment twins do not disprove every upper-bound invariant or every higher-moment state representation.",
+    "The length295 control is one constructed word; no range enumeration, new whole-length coverage or extension of the retained75-digit search is claimed.",
+    "The full prime-to-three factorW remains part of the original predicate whenever the three-part passes.",
+    "Historical Lean and finite searches are inherited and not rerun. No runtime executable, method, queue or schedule is changed.",
+    "This receipt binds exact local mathematics and controls. The published commit and final finding/decision require their separate exact review bindings."
+  ]
+}

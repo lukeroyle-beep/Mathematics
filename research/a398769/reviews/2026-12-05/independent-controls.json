@@ -1,0 +1,295 @@
+{
+  "independent": true,
+  "scope": "Named algebra controls only; no word/length window search, full witness, whole-length exclusion, or milestone.",
+  "first_carry_controls": [
+    {
+      "L": 11,
+      "b": 8,
+      "positions": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sum_positions": 34,
+      "minimum_sum": 28,
+      "maximum_sum": 52,
+      "target_residue": 7,
+      "m": "11333333133",
+      "C1": 126,
+      "v3_m": 5,
+      "K": 22,
+      "original_full_divisor_pass": false
+    },
+    {
+      "L": 13,
+      "b": 7,
+      "positions": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sum_positions": 27,
+      "minimum_sum": 21,
+      "maximum_sum": 63,
+      "target_residue": 0,
+      "m": "1111133333313",
+      "C1": 135,
+      "v3_m": 4,
+      "K": 23,
+      "original_full_divisor_pass": false
+    },
+    {
+      "L": 25,
+      "b": 1,
+      "positions": [
+        6
+      ],
+      "sum_positions": 6,
+      "minimum_sum": 0,
+      "maximum_sum": 24,
+      "target_residue": 6,
+      "m": "1111111111111111113111111",
+      "C1": 315,
+      "v3_m": 4,
+      "K": 29,
+      "original_full_divisor_pass": false
+    }
+  ],
+  "moment_twins": [
+    {
+      "L": 11,
+      "b": 8,
+      "missing_positions": [
+        2,
+        9,
+        10
+      ],
+      "reduced_word": "11333333133",
+      "sum_positions": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 345,
+      "v3_m": 5,
+      "K": 22,
+      "original_full_divisor_pass": false
+    },
+    {
+      "L": 11,
+      "b": 8,
+      "missing_positions": [
+        4,
+        7,
+        10
+      ],
+      "reduced_word": "13313313333",
+      "sum_positions": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 365,
+      "v3_m": 4,
+      "K": 22,
+      "original_full_divisor_pass": false
+    },
+    {
+      "L": 11,
+      "b": 8,
+      "missing_positions": [
+        4,
+        8,
+        9
+      ],
+      "reduced_word": "31133313333",
+      "sum_positions": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 369,
+      "v3_m": 6,
+      "K": 22,
+      "original_full_divisor_pass": false
+    }
+  ],
+  "fixed_root": {
+    "modulus": 729,
+    "exponent": 52,
+    "power_residue": 712,
+    "sum_residue_mod81": 54
+  },
+  "t5_control": {
+    "t": 5,
+    "lift_trace": [
+      {
+        "precision": 1,
+        "exponent_residue": 1,
+        "modulus": 27
+      },
+      {
+        "precision": 2,
+        "exponent_residue": 7,
+        "modulus": 81
+      },
+      {
+        "precision": 3,
+        "exponent_residue": 25,
+        "modulus": 243
+      },
+      {
+        "precision": 4,
+        "exponent_residue": 52,
+        "modulus": 729
+      },
+      {
+        "precision": 5,
+        "exponent_residue": 52,
+        "modulus": 2187
+      }
+    ],
+    "least_exponent": 52,
+    "odd_length": 295,
+    "reduced_word_pattern": "294 ones followed by one three",
+    "original_word_pattern": "294 threes followed by one nine",
+    "b": 1,
+    "w": 297,
+    "v3_w": 3,
+    "v3_m": 5,
+    "K": 299,
+    "W": 11,
+    "m_mod_W": 3,
+    "primitive_reason": "A nontrivial repeated block would repeat its number of threes, which is exactly one.",
+    "original_full_divisor_pass": false,
+    "carry_controls": [
+      {
+        "K": 0,
+        "passed": true,
+        "trace": []
+      },
+      {
+        "K": 1,
+        "passed": true,
+        "trace": [
+          {
+            "j": 0,
+            "carry": 297,
+            "required_modulus": 3,
+            "residue": 0
+          }
+        ]
+      },
+      {
+        "K": 4,
+        "passed": true,
+        "trace": [
+          {
+            "j": 0,
+            "carry": 297,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 1,
+            "carry": 43398,
+            "required_modulus": 9,
+            "residue": 0
+          }
+        ]
+      },
+      {
+        "K": 5,
+        "passed": true,
+        "trace": [
+          {
+            "j": 0,
+            "carry": 297,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 1,
+            "carry": 43398,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 2,
+            "carry": 4240137,
+            "required_modulus": 3,
+            "residue": 0
+          }
+        ]
+      },
+      {
+        "K": 6,
+        "passed": false,
+        "trace": [
+          {
+            "j": 0,
+            "carry": 297,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 1,
+            "carry": 43398,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 2,
+            "carry": 4240137,
+            "required_modulus": 9,
+            "residue": 3
+          }
+        ]
+      },
+      {
+        "K": 299,
+        "passed": false,
+        "trace": [
+          {
+            "j": 0,
+            "carry": 297,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 1,
+            "carry": 43398,
+            "required_modulus": 9,
+            "residue": 0
+          },
+          {
+            "j": 2,
+            "carry": 4240137,
+            "required_modulus": 9,
+            "residue": 3
+          }
+        ]
+      }
+    ]
+  },
+  "predicate_controls": [
+    {
+      "number": 135,
+      "product": 15,
+      "digit_sum": 9,
+      "full_divisor_pass": true,
+      "contains_one": true
+    },
+    {
+      "number": 357937935933375,
+      "product": 22785532875,
+      "digit_sum": 81,
+      "full_divisor_pass": false,
+      "contains_one": false
+    }
+  ],
+  "script_sha256": "2ad888b0391431ad49aeb14783541f5ec69cda593909eb87a841d0ff7519d269"
+}

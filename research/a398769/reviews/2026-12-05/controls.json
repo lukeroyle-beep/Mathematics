@@ -1,0 +1,161 @@
+{
+  "scope": "Fixed constructive and named original-digit controls, not range enumeration or new coverage.",
+  "script_sha256": "7e8dc6f40fe2650a52f6b9cccf8681d7281a153a16078b2759e0238510b8f802",
+  "constructive": [
+    {
+      "L": 11,
+      "b": 8,
+      "T": 34,
+      "positions": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "m": 11333333133,
+      "v3_m": 5,
+      "K": 22
+    },
+    {
+      "L": 13,
+      "b": 7,
+      "T": 27,
+      "positions": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "m": 1111133333313,
+      "v3_m": 4,
+      "K": 23
+    },
+    {
+      "L": 25,
+      "b": 1,
+      "T": 6,
+      "positions": [
+        6
+      ],
+      "m": 1111111111111111113111111,
+      "v3_m": 4,
+      "K": 29
+    }
+  ],
+  "moment_twins": [
+    {
+      "missing": [
+        2,
+        9,
+        10
+      ],
+      "m": 11333333133,
+      "n": 33999999399,
+      "b": 8,
+      "w": 27,
+      "K": 22,
+      "first_moment": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 345,
+      "v3_m": 5
+    },
+    {
+      "missing": [
+        4,
+        7,
+        10
+      ],
+      "m": 13313313333,
+      "n": 39939939999,
+      "b": 8,
+      "w": 27,
+      "K": 22,
+      "first_moment": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 365,
+      "v3_m": 4
+    },
+    {
+      "missing": [
+        4,
+        8,
+        9
+      ],
+      "m": 31133313333,
+      "n": 93399939999,
+      "b": 8,
+      "w": 27,
+      "K": 22,
+      "first_moment": 34,
+      "C0": 27,
+      "C1": 126,
+      "C2": 369,
+      "v3_m": 6
+    }
+  ],
+  "exponent_lifts": [
+    {
+      "t": 1,
+      "root": 1,
+      "modulus": 3
+    },
+    {
+      "t": 2,
+      "root": 7,
+      "modulus": 9
+    },
+    {
+      "t": 3,
+      "root": 25,
+      "modulus": 27
+    },
+    {
+      "t": 4,
+      "root": 52,
+      "modulus": 81
+    },
+    {
+      "t": 5,
+      "root": 52,
+      "modulus": 243
+    }
+  ],
+  "terminal_three": {
+    "L": 295,
+    "b": 1,
+    "word_recipe": "m has294 ones and a terminal3; n has294 threes and a terminal9",
+    "w": 297,
+    "v3_w": 3,
+    "v3_m": 5,
+    "K": 299,
+    "m_mod_11": 3,
+    "m_mod_729": 243,
+    "full_divisor_pass": false,
+    "word_sha256": "6fde9083f83b7540362c58418f2b1b75f9dbb520e009ada007ba3fcac9131bf3"
+  },
+  "predicate_controls": [
+    {
+      "n": 135,
+      "P": 15,
+      "S": 9,
+      "full_divisor_pass": true,
+      "contains_one": true
+    },
+    {
+      "n": 357937935933375,
+      "P": 22785532875,
+      "S": 81,
+      "full_divisor_pass": false,
+      "contains_one": false
+    }
+  ]
+}
