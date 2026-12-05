@@ -1,0 +1,25 @@
+{
+  "action": "reason",
+  "event": "a73653a0c83af17e5d72fddf3a2972dba766bf556d2655e42c014cad121c8138",
+  "evidence": [
+    {
+      "label": "Carry obstructions and the first remaining all-length implication",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/CARRY_OBSTRUCTIONS.md"
+    },
+    {
+      "label": "Independent exact-source mathematical review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/independent-controls.json"
+    }
+  ],
+  "finding": "2026-12-05-carry-shortcut-obstructions",
+  "id": "2026-12-05-carry-invariant-disposition",
+  "next_question": "Seek a length-dependent arrangement bound v3(m)<L+b+v3(L+2b) for primitive actual words in {1,3}. Test whether a proposed higher-moment carry state closes under adding or removing an actual digit, retaining the binomial coefficient needed for the next carry. Test each proposed bound against the three moment twins and the one-terminal-three family with exact valuation t and fixed b=1,v3(w)=3, and reject it if it fails. A valid induction must force failure by the even or odd moving threshold and retain W if the three-part passes. If no closed invariant is justified, state the missing estimate and compare an effective bound for the one-three exponent equation with the unrestricted many-three obligation; that subfamily alone earns no milestone. Do not enlarge a finite search or revive the retired exponent scan.",
+  "rationale": "Complete a concrete symbolic investigation of the inherited carry question. Prove that the first arrangement test has actual survivors, exhibit moment twins with different later valuations, and disprove a natural fixed carry allowance per nine by an infinite primitive-word construction. Preserve the true length-dependent target and the full original divisor. No finite search enlargement is justified. The reviewed artifacts identify what a valid next invariant must retain.",
+  "source_revision": "083b0ba81e3b6fb9fd77b7843efb4703fa667b93",
+  "specification": null,
+  "wait_for": []
+}

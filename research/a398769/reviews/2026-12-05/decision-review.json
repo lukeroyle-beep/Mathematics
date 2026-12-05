@@ -1,0 +1,30 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "carry-invariant-review",
+  "review_event": "controller-4c9adaadebf94737b35e18094f01f7c4:review-1",
+  "reviewed_at": "2026-12-05T08:08:11.248242+00:00",
+  "source_revision": "083b0ba81e3b6fb9fd77b7843efb4703fa667b93",
+  "mathematical_review_sha256": "899ef56a4417745830f6fcbda37f8b1eac1d37b663bfe63db277126392122e27",
+  "finding_sha256": "2445d245cc822a4a70bf2506043619e861914a1a831d27b9096cbac18ae58815",
+  "evidence_sha256": "9c72df8c821f8a659c8356a8dd36809df6a884a5d45a3424096069c88f60c668",
+  "checks": [
+    "Exact committed mathematical source and all inherited dependencies match the accepted independent-review hashes.",
+    "All three pinned evidence files were fetched independently through GitHub at the exact published commit and match local bytes.",
+    "Finding correctly states actual first-carry survivors, the limited conclusion from moment twins, and the infinite primitive-word refutation of a fixed valuation allowance per nine.",
+    "Length295 is one constructed falsification control, not a witness, length-family exclusion or finite-search coverage extension. Its full threshold299 and failed factor11 are retained.",
+    "The desired length-dependent bound remains explicitly unproved. Original product-times-sum multiplicity, prime-to-three factor and even/odd endpoints remain necessary.",
+    "Decision consumes the exact current feedback event with a concrete independently reviewed reasoning finding and retains a next higher-moment question without assigning computation.",
+    "Revised next_question tests each proposed bound and rejects it only if it fails the retained controls; it does not instruct automatic rejection of a valid bound.",
+    "Both previous one-time items remain disposed. The next subfamily investigation alone earns no full{3,9} milestone and no future result is promised."
+  ],
+  "limitations": [
+    "This accepts ordinary mathematics and exact finding/decision content, not subsequent ledger mutations or private Site deployment.",
+    "No universal {3,9} exclusion, full witness, moving-threshold invariant or second milestone is proved.",
+    "The newly refuted constant-allowance shortcut is stronger than the true length-dependent target; its failure does not refute that target.",
+    "No numerical job, scan extension, runtime method, schedule change or public submission is authorised by this review."
+  ],
+  "scope": "Exact feedback decision checked against the current event, accepted finding and explicit remaining proof obligation.",
+  "decision_sha256": "5442a47708312ca2485c278409d5019df40fc431d2874136eaea715170504e33",
+  "event": "a73653a0c83af17e5d72fddf3a2972dba766bf556d2655e42c014cad121c8138"
+}

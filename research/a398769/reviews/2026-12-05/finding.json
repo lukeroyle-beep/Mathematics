@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "Carry obstructions and the first remaining all-length implication",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/CARRY_OBSTRUCTIONS.md"
+    },
+    {
+      "label": "Independent exact-source mathematical review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/083b0ba81e3b6fb9fd77b7843efb4703fa667b93/research/a398769/reviews/2026-12-05/independent-controls.json"
+    }
+  ],
+  "id": "2026-12-05-carry-shortcut-obstructions",
+  "source_revision": "083b0ba81e3b6fb9fd77b7843efb4703fa667b93",
+  "status": "reviewed",
+  "summary": "The scheduled carry investigation proves two limits on proposed shortcuts. For any length at least nine and any interior count of nines with nine dividing the reduced digit sum, some actual arrangement passes the first two mod-nine tests. Three eleven-digit controls have equal counts and first position moments but different later valuations. More strongly, nonperiodic words with exactly one nine in the original number can pass arbitrarily many early carry tests while the reduced digit sum has valuation three. This disproves every fixed extra carry allowance per nine. A constructed length-295 control has reduced-number valuation five, required exponent 299, and also fails the remaining factor eleven; it is not a witness or new whole-length exclusion. The independently reviewed construction can enforce exact chosen valuation and avoid the existing factor-five rejection. It does not disprove the desired length-dependent bound or settle the full original product-times-sum condition. The next assignment must use length and actual arrangement information, including higher moments, to prove a bound below the moving threshold. No runtime method, numerical scan, coverage endpoint or milestone is added. Both earlier one-time briefs remain completed, and the Site score stays one of five milestones, 20%.",
+  "title": "Early carries survive; a fixed allowance per nine is false"
+}
