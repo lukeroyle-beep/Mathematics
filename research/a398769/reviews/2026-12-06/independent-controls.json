@@ -1,0 +1,270 @@
+{
+  "accepted": true,
+  "analytic_constants": {
+    "constant_upper": 139968,
+    "cutoff": 1000000,
+    "e_upper": "31967/11760",
+    "exact_prefactor_numerator": 324,
+    "exp3_lower_for_arbitrary_positions": "1553/80",
+    "loose_prefactor": 972,
+    "strict_variable_endpoint_upper": 248832
+  },
+  "deep_modular_positive_control": {
+    "decimal_word_constructed": false,
+    "full_witness": false,
+    "length": 766231,
+    "v3_m_exact": 13
+  },
+  "finite_interval": {
+    "lower_inclusive": 14,
+    "necessary_v3_m_at_least": 14,
+    "proof": "Unique exponent class has canonical representative above interval and prior representative negative; no length enumeration.",
+    "surviving_lengths": 0,
+    "upper_exclusive": 1000000
+  },
+  "low_case": {
+    "assumptions": "For 1<=L<14 full divisor implies 9|m, hence L+2=0 modulo9.",
+    "required_K": 10,
+    "sole_count_candidate": 7,
+    "v3_m": 2
+  },
+  "method": "Fourteen independent p-adic correction steps with custom modular exponentiation",
+  "milestone_percent": 20,
+  "named_original_controls": [
+    {
+      "K": 3,
+      "L": 1,
+      "W": 1,
+      "m": "3",
+      "original": {
+        "P": "9",
+        "PS_divides": false,
+        "P_divides": true,
+        "S": 9,
+        "S_divides": true,
+        "n": "9"
+      },
+      "v3_m": 1
+    },
+    {
+      "K": 10,
+      "L": 7,
+      "W": 1,
+      "m": "1111113",
+      "original": {
+        "P": "6561",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 27,
+        "S_divides": true,
+        "n": "3333339"
+      },
+      "v3_m": 2
+    },
+    {
+      "K": 15,
+      "L": 13,
+      "W": 5,
+      "m": "1111111111113",
+      "original": {
+        "P": "4782969",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 45,
+        "S_divides": false,
+        "n": "3333333333339"
+      },
+      "v3_m": 1
+    },
+    {
+      "K": 15,
+      "L": 14,
+      "W": 16,
+      "m": "11111111111113",
+      "original": {
+        "P": "14348907",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 48,
+        "S_divides": false,
+        "n": "33333333333339"
+      },
+      "v3_m": 0
+    },
+    {
+      "K": 299,
+      "L": 295,
+      "W": 11,
+      "m": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113",
+      "original": {
+        "P": "1690018259982572543102790461507263160079798711423918968783706050350234533055544155479014890810974585040129437538246840034734725095872787340321",
+        "PS_divides": false,
+        "P_divides": false,
+        "S": 891,
+        "S_divides": false,
+        "n": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333339"
+      },
+      "v3_m": 5
+    }
+  ],
+  "positive_arithmetic_control": {
+    "P": "15",
+    "PS_divides": true,
+    "P_divides": true,
+    "S": 9,
+    "S_divides": true,
+    "n": "135"
+  },
+  "positive_control_limit": "135 contains digit1 and is not an A398769 witness.",
+  "root_certificate": [
+    {
+      "depth": 1,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 27,
+      "period": 3,
+      "residue": 1,
+      "root_value": 10,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 2,
+      "digit": 2,
+      "error_mod3": 1,
+      "modulus": 81,
+      "period": 9,
+      "residue": 7,
+      "root_value": 64,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 3,
+      "digit": 2,
+      "error_mod3": 1,
+      "modulus": 243,
+      "period": 27,
+      "residue": 25,
+      "root_value": 226,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 4,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 729,
+      "period": 81,
+      "residue": 52,
+      "root_value": 712,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 5,
+      "digit": 0,
+      "error_mod3": 0,
+      "modulus": 2187,
+      "period": 243,
+      "residue": 52,
+      "root_value": 2170,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 6,
+      "digit": 0,
+      "error_mod3": 0,
+      "modulus": 6561,
+      "period": 729,
+      "residue": 52,
+      "root_value": 6544,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 7,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 19683,
+      "period": 2187,
+      "residue": 781,
+      "root_value": 19666,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 8,
+      "digit": 2,
+      "error_mod3": 1,
+      "modulus": 59049,
+      "period": 6561,
+      "residue": 5155,
+      "root_value": 59032,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 9,
+      "digit": 2,
+      "error_mod3": 1,
+      "modulus": 177147,
+      "period": 19683,
+      "residue": 18277,
+      "root_value": 177130,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 10,
+      "digit": 2,
+      "error_mod3": 1,
+      "modulus": 531441,
+      "period": 59049,
+      "residue": 57643,
+      "root_value": 531424,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 11,
+      "digit": 0,
+      "error_mod3": 0,
+      "modulus": 1594323,
+      "period": 177147,
+      "residue": 57643,
+      "root_value": 1594306,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 12,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 4782969,
+      "period": 531441,
+      "residue": 234790,
+      "root_value": 4782952,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 13,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 14348907,
+      "period": 1594323,
+      "residue": 766231,
+      "root_value": 14348890,
+      "unit_mod3": 1
+    },
+    {
+      "depth": 14,
+      "digit": 1,
+      "error_mod3": 2,
+      "modulus": 43046721,
+      "period": 4782969,
+      "residue": 2360554,
+      "root_value": 43046704,
+      "unit_mod3": 1
+    }
+  ],
+  "scope": "All-length exclusion only for words with one terminal9 and all other digits3; no unrestricted {3,9} or milestone closure.",
+  "separate_divisibility_negative_control": {
+    "P": "22785532875",
+    "PS_divides": false,
+    "P_divides": true,
+    "S": 81,
+    "S_divides": true,
+    "n": "357937935933375"
+  }
+}

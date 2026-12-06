@@ -1,0 +1,53 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "terminal-certificate-review",
+  "cycle": "controller-f4b69eaafd5a4084a472adc942885f9c",
+  "review_event": "controller-f4b69eaafd5a4084a472adc942885f9c:review-1",
+  "reviewed_at": "2026-12-06T08:06:11.780476+00:00",
+  "review_type": "Ordinary mathematical proof with independently replayed finite congruence certificate; not a Lean or kernel-checked proof",
+  "source_baseline": "4a78c613626b90167569307df369d7a2aa982201",
+  "files_sha256": {
+    "TERMINAL_NINE.md": "a04c04dd75102280608d48bdbbe109acd1b51c6fcb982c260bfd55fce30daeb4",
+    "check_terminal_certificate.py": "c1213730c3f1a24e8027f8f874046f3e89ecbacc31ae1bb3df1a1045d7d47c9c",
+    "controls.json": "bbad6554ccef21563ff03ef40b2083120333736bc896bd79160f0af0ecf2612d",
+    "independent_controls.py": "b410c3cde882e20cdb58c84ffdf1430603623a74eb787a714d8303179a4c3ba4",
+    "independent-controls.json": "c01a735867b4fafa4f94dbaa59e111d95480d6bfa6fa0886ac011f01ee1412d3"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-05-evening/MOMENTS_AND_TERMINAL_BOUND.md": "c9928a9332219bc127ce61d1601867bda27c827c88de9d92662da8fe85720bb8",
+    "research/a398769/reviews/2026-12-05-evening/independent-review.json": "68e3cc494b358cf14ecf3abac02d1d5c787bad5b020a00c733b50f991ba0ca9e",
+    "research/a398769/reviews/2026-12-05-evening/decision.json": "db373cf272013514e28b5f50c0fb7f02eb0583ccdca7702f297cc15447a2b261",
+    "research/a398769/reviews/2026-12-05/CARRY_OBSTRUCTIONS.md": "d902196582a08cfdac3c33779cbf4692d26281a1e08fff52f4f2b91a71700eb8",
+    "research/a398769/programme/AUTONOMOUS.md": "6319b2a73ee6a72d2c220ac2d05970189a3642fe8341907832ef5ff239eb95d0"
+  },
+  "primary_source": {
+    "url": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf",
+    "locator": "Definitions on printed pages2-4; Corollary2 on printed page5",
+    "retrieval": "Independently retrieved and read on6December2026",
+    "coefficient": "24*p*D^4*log(A1)*log(A2)/((p-1)*log(p)^4);324/log(3)^4 for the terminal application"
+  },
+  "checks": [
+    "The bounded certificate method was independently accepted before its evaluation: unique exponent residue modulo3^14 and at most one candidate below the fixed analytic cutoff. No decimal-length interval is enumerated.",
+    "The elementary valuation identity v3(10^d-1)=2+v3(d) follows from the prime-to-three geometric sum and one valuation increment per cubing. It proves exact order3^t and exhausts the principal residue subgroup, hence uniqueness and the iff for exponents.",
+    "An independent p-adic error/unit correction, using separately implemented repeated squaring, reproduces all fourteen residue digits and the final root2360554 modulo4782969. Direct modular evaluation gives43046704 modulo43046721.",
+    "The canonical root exceeds999999 and the preceding representative is negative. Thus every14<=L<1000000 has v3(m)<14<K. The proof is interval-wide by uniqueness, not sampling or iteration.",
+    "For1<=L<14, K>=2 forces9|m, hence9|(L+2), leaving onlyL7. Direct original digits give m1111113, v3(m)=2,K10,W1, excluding that case. The proof does not depend on the general75-digit search.",
+    "The inherited analytic source and controls match their accepted file hashes. The primary Corollary2 was read independently; bases10 and-17 are multiplicatively independent principal3-adic units, D=e=f=1, and logA_i3 meets the height requirements.",
+    "The exact source coefficient324/log(3)^4 is correctly relaxed to972. Rational exponential bounds, subtraction of2 for division by9, and monotonicity of(logL+1)^2/L give v3(m)<L for everyL>=1000000, including the boundary.",
+    "The low range, middle congruence interval and inclusive analytic tail cover every positive integerL without a gap. Therefore no word with a single terminal9 and all remaining digits3 satisfies the original combined P*S divisibility condition.",
+    "Both producer and independent controls pass normal and optimized execution with byte-identical retained outputs. Independent controls start from original decimal digits and retain exact product multiplicity, K and W; no producer or runtime implementation is imported.",
+    "The depth-thirteen root766231 is independently checked as a nonzero modular success at13 and failure at14 without constructing its decimal word.135 is explicitly an arithmetic positive control with digit1, and357937935933375 detects the error of replacing P*S by separate P and S tests.",
+    "For an arbitrary single-nine position s, beta_s=1-18*10^s is a principal unit, negative, odd and prime to5. Its prime factor outside2,5 proves independence from10. Heights logA1=3,logA2=3(s+1) are valid; exp3>18 follows from1553/80. Corollary2 yields the stated972(s+1) envelope.",
+    "That position-dependent bound is eventually sublinear inL for each fixeds but is not a uniform valuation loss when s grows withL. A fixed terminal residue or a rotation does not transfer terminal exclusion to all positions.",
+    "The stated next target is the uniform same-position lifting relation for a single9, with comparison to the unbounded many-three arrangement and unresolved fourteen-digit block. This is a justified proof question, not an established uniform bound or a promised result."
+  ],
+  "limitations": [
+    "Terminal-position subfamily closure only. Arbitrary single-nine positions, multiple nines, the full{3,9} milestone and A398769 remain open.",
+    "The result adds an all-length restricted-family proof, not a general length-coverage enlargement or new numerical batch. The inherited75-digit search and other retained bounds remain unchanged.",
+    "W remains part of the full original criterion whenever the three-part passes. Failure of the three-part suffices only for the proved exclusion direction.",
+    "No new numerical worker assignment, executable runtime change, scheduler, resource change, public submission, merge or Site sharing change is certified.",
+    "No Lean formalization or kernel audit is claimed. This receipt binds source mathematics and exact arithmetic; final published finding and feedback decision need their own exact bindings.",
+    "One of the original five milestones remains earned,20percent. Neither terminal closure nor the independent PR36 partial result earns a second milestone."
+  ]
+}

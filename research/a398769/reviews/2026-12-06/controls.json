@@ -1,0 +1,286 @@
+{
+  "analytic_tail_starts_inclusive": 1000000,
+  "covered_by_congruence": [
+    14,
+    999999
+  ],
+  "exp3_rational_lower": "1553/80",
+  "final_congruence": {
+    "exponent": 2360554,
+    "modulus": 43046721,
+    "period": 4782969,
+    "residue": 43046704
+  },
+  "low_candidate_K": 10,
+  "low_candidate_v3": 2,
+  "milestone_percent": 20,
+  "only_low_candidate": 7,
+  "original_digit_controls": [
+    {
+      "K": 3,
+      "L": 1,
+      "W": 1,
+      "full_divisor_pass": false,
+      "v3_m": 1
+    },
+    {
+      "K": 10,
+      "L": 7,
+      "W": 1,
+      "full_divisor_pass": false,
+      "v3_m": 2
+    },
+    {
+      "K": 15,
+      "L": 13,
+      "W": 5,
+      "full_divisor_pass": false,
+      "v3_m": 1
+    },
+    {
+      "K": 15,
+      "L": 14,
+      "W": 16,
+      "full_divisor_pass": false,
+      "v3_m": 0
+    },
+    {
+      "K": 299,
+      "L": 295,
+      "W": 11,
+      "full_divisor_pass": false,
+      "v3_m": 5
+    }
+  ],
+  "passed": true,
+  "positive_arithmetic_control": 135,
+  "positive_control_limit": "Contains digit1; not an A398769 witness.",
+  "root_certificate": [
+    {
+      "candidates": [
+        0,
+        1,
+        2
+      ],
+      "modulus": 27,
+      "period": 3,
+      "residues": [
+        18,
+        0,
+        9
+      ],
+      "root": 1,
+      "t": 1
+    },
+    {
+      "candidates": [
+        1,
+        4,
+        7
+      ],
+      "modulus": 81,
+      "period": 9,
+      "residues": [
+        27,
+        54,
+        0
+      ],
+      "root": 7,
+      "t": 2
+    },
+    {
+      "candidates": [
+        7,
+        16,
+        25
+      ],
+      "modulus": 243,
+      "period": 27,
+      "residues": [
+        81,
+        162,
+        0
+      ],
+      "root": 25,
+      "t": 3
+    },
+    {
+      "candidates": [
+        25,
+        52,
+        79
+      ],
+      "modulus": 729,
+      "period": 81,
+      "residues": [
+        486,
+        0,
+        243
+      ],
+      "root": 52,
+      "t": 4
+    },
+    {
+      "candidates": [
+        52,
+        133,
+        214
+      ],
+      "modulus": 2187,
+      "period": 243,
+      "residues": [
+        0,
+        729,
+        1458
+      ],
+      "root": 52,
+      "t": 5
+    },
+    {
+      "candidates": [
+        52,
+        295,
+        538
+      ],
+      "modulus": 6561,
+      "period": 729,
+      "residues": [
+        0,
+        2187,
+        4374
+      ],
+      "root": 52,
+      "t": 6
+    },
+    {
+      "candidates": [
+        52,
+        781,
+        1510
+      ],
+      "modulus": 19683,
+      "period": 2187,
+      "residues": [
+        13122,
+        0,
+        6561
+      ],
+      "root": 781,
+      "t": 7
+    },
+    {
+      "candidates": [
+        781,
+        2968,
+        5155
+      ],
+      "modulus": 59049,
+      "period": 6561,
+      "residues": [
+        19683,
+        39366,
+        0
+      ],
+      "root": 5155,
+      "t": 8
+    },
+    {
+      "candidates": [
+        5155,
+        11716,
+        18277
+      ],
+      "modulus": 177147,
+      "period": 19683,
+      "residues": [
+        59049,
+        118098,
+        0
+      ],
+      "root": 18277,
+      "t": 9
+    },
+    {
+      "candidates": [
+        18277,
+        37960,
+        57643
+      ],
+      "modulus": 531441,
+      "period": 59049,
+      "residues": [
+        177147,
+        354294,
+        0
+      ],
+      "root": 57643,
+      "t": 10
+    },
+    {
+      "candidates": [
+        57643,
+        116692,
+        175741
+      ],
+      "modulus": 1594323,
+      "period": 177147,
+      "residues": [
+        0,
+        531441,
+        1062882
+      ],
+      "root": 57643,
+      "t": 11
+    },
+    {
+      "candidates": [
+        57643,
+        234790,
+        411937
+      ],
+      "modulus": 4782969,
+      "period": 531441,
+      "residues": [
+        3188646,
+        0,
+        1594323
+      ],
+      "root": 234790,
+      "t": 12
+    },
+    {
+      "candidates": [
+        234790,
+        766231,
+        1297672
+      ],
+      "modulus": 14348907,
+      "period": 1594323,
+      "residues": [
+        9565938,
+        0,
+        4782969
+      ],
+      "root": 766231,
+      "t": 13
+    },
+    {
+      "candidates": [
+        766231,
+        2360554,
+        3954877
+      ],
+      "modulus": 43046721,
+      "period": 4782969,
+      "residues": [
+        28697814,
+        0,
+        14348907
+      ],
+      "root": 2360554,
+      "t": 14
+    }
+  ],
+  "scope": "Fourteen exponent lifts and named controls; no length enumeration or worker job.",
+  "separate_divisibility_negative_control": 357937935933375
+}
