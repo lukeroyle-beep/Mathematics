@@ -1,0 +1,21 @@
+{
+  "id": "A398769-20261206-2000-any-position",
+  "title": "A single leading nine is excluded at every length",
+  "status": "reviewed",
+  "summary": "A word with one leading nine and all other digits three fails the original product-times-sum divisor at every length. Both end positions are now settled. For any position the proof excludes every eligible length L with 11 or 37 dividing L+2. At every other eligible length the three-part yields one possible position class. At full precision, a witness would need its least representative to lie inside the word and satisfy the remaining divisor W at that same position. Neither uniqueness nor the two endpoint estimates establishes this across the middle. Indeed every fixed precision admits central positions passing that precision and W for arbitrarily large lengths with L+2 a power of three. At those lengths a simplified congruence with period L+2 isolates at most one actual candidate. The next task tests its subsequent lifts for the required cancellation. Other interior positions and words with multiple nines remain open. One of the five milestones has been earned.",
+  "source_revision": "0cf8591f4959aed290df741d622c72c0359306bc",
+  "evidence": [
+    {
+      "label": "Proof for the leading digit and interior-position lift",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0cf8591f4959aed290df741d622c72c0359306bc/research/a398769/reviews/2026-12-06-evening/ANY_POSITION.md"
+    },
+    {
+      "label": "Independent proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0cf8591f4959aed290df741d622c72c0359306bc/research/a398769/reviews/2026-12-06-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit and congruence controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0cf8591f4959aed290df741d622c72c0359306bc/research/a398769/reviews/2026-12-06-evening/independent-controls.json"
+    }
+  ]
+}

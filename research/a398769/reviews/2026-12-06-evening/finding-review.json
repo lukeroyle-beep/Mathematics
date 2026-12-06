@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "any-position-review",
+  "review_event": "controller-3dd9f08f96c943469a87fb097966a3ae:review-1",
+  "reviewed_at": "2026-12-06T20:08:30.075043+00:00",
+  "source_revision": "0cf8591f4959aed290df741d622c72c0359306bc",
+  "mathematical_review_sha256": "27242eef3b3b8778009dc2188cec01f1db21c0951130978fc31ae31bc7d1463b",
+  "finding_sha256": "22f04fe9b00b4aa1850b8cda94388aadf283f54329648bfe23d49b2902d5c860",
+  "evidence_sha256": "55aadda12bc8fd01bb51b7a6abc31e71df18220a8914fb11a8c53c849801cb8a",
+  "checks": [
+    "The three evidence files in the finding and decision were fetched independently through GitHub at the exact published revision. Each decoded byte string matches the accepted local source. All five proof/control hashes and the inherited dependencies also match the committed files.",
+    "The finding correctly records the all-length leading exclusion, the two whole-length classes and the full-depth existential position criterion. It states the unresolved implication for interior positions and the scope of the fixed-precision interior examples.",
+    "The power-of-three length-sum branch yields at most one physical candidate at precision a+2, because the canonical residue can be outside [0,L). The corrected decision rationale and finding both respect that boundary.",
+    "The next proof assignment studies cancellation to the actual threshold in this branch and compatible positions for general W. Exact source and the complete product-times-sum divisor are preserved.",
+    "The one-time item is consumed in the existing scheduled cycle and score remains one of five. The reviewed result supplies no general exclusion for multiple nines or every interior position."
+  ],
+  "limitations": [
+    "Ordinary mathematics and reproducible exact arithmetic. This review binds the final finding and feedback decision. The later Site deployment requires its own publication receipt."
+  ],
+  "scope": "Final finding text and independently fetched evidence."
+}
