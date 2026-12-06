@@ -1,0 +1,21 @@
+{
+  "evidence": [
+    {
+      "label": "All-length terminal-nine proof and remaining uniform-position gap",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/6b4261143fcd27e96e06bcc402b158381c3c54a4/research/a398769/reviews/2026-12-06/TERMINAL_NINE.md"
+    },
+    {
+      "label": "Independent exact-source mathematical review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/6b4261143fcd27e96e06bcc402b158381c3c54a4/research/a398769/reviews/2026-12-06/independent-review.json"
+    },
+    {
+      "label": "Independent congruence certificate and original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/6b4261143fcd27e96e06bcc402b158381c3c54a4/research/a398769/reviews/2026-12-06/independent-controls.json"
+    }
+  ],
+  "id": "2026-12-06-terminal-nine-closure",
+  "source_revision": "6b4261143fcd27e96e06bcc402b158381c3c54a4",
+  "status": "reviewed",
+  "summary": "Every decimal word made of threes followed by one terminal nine fails the original digit-product-times-digit-sum divisor. A unique exponent class modulo 4782969 has least representative 2360554, excluding every length from 14 through 999999 by a short exact congruence certificate. Below 14, the digit-sum condition leaves only length seven, which fails its required three-adic valuation. The previously reviewed analytic bound excludes all lengths at least one million. Independent implementations reproduce the certificate and original-digit controls; no length interval was enumerated. The proof does not depend on the earlier finite search through 75 digits. For a nine at another position, the same logarithm estimate has a position-dependent coefficient and does not give a uniform exclusion. Arbitrary single-nine positions, multiple nines, the actual fourteen-digit block and the other residual obligations remain open. This is an ordinary subfamily proof, not a full milestone or a Lean proof. Milestone progress remains twenty percent; retained whole-length endpoints and numerical batch counts are unchanged.",
+  "title": "Single-terminal-nine family excluded at every length"
+}

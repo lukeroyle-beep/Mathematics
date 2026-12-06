@@ -1,0 +1,28 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "terminal-certificate-review",
+  "review_event": "controller-f4b69eaafd5a4084a472adc942885f9c:review-1",
+  "reviewed_at": "2026-12-06T08:08:14.688752+00:00",
+  "source_revision": "6b4261143fcd27e96e06bcc402b158381c3c54a4",
+  "mathematical_review_sha256": "7a6b3af0b41bb0e4549afe14c8f74d279ae4bb89b5b05933c0a7903cfe203d54",
+  "finding_sha256": "d233804ee4af71dc724c19397f09f60a684a0883f056ac35cd5339d4d4c6c7e6",
+  "evidence_sha256": "1307cf025c72b889933f97693f0d23476ef438363f5dd5f48a1ac58a4c8ef113",
+  "checks": [
+    "Exact published mathematical source and all control files match the accepted independent-review hashes. Inherited theorem source and prior receipts are unchanged.",
+    "All three pinned evidence files were independently fetched through the GitHub connector at the exact published commit and match local reviewed bytes.",
+    "Finding states the terminal-position all-length exclusion with the complete low, middle and tail partition. It does not promote the result to all single-nine positions or full{3,9}.",
+    "The finite-middle certificate is an exhaustive residue-class proof with fourteen modular lifts, not a scan of lengths. The only low count-filter survivorL7 fails; the inherited analytic tail includesL1000000.",
+    "Original digit product times digit sum, K and W are retained. The three-part failure is sufficient for this exclusion, while a success would still requireW.",
+    "Independent arithmetic recomputes roots and original digits using an implementation separate from the producer; normal and optimized outputs are identical.",
+    "Position-dependent logarithm coefficient is correctly distinguished from a uniform estimate. Rotating the terminal result is explicitly prohibited as an unsupported transfer.",
+    "The decision consumes the current event with the completed reviewed finding and records a next same-position root-lifting question, compared with the many-three obligation. No numerical specification is assigned.",
+    "One-time items remain completed, retired scan remains retired, and no full milestone, public submission or merge is implied."
+  ],
+  "limitations": [
+    "No arbitrary-position single-nine exclusion, unrestricted many-nine result, full A398769 theorem, Lean/kernel validation or second milestone.",
+    "The proof closes the terminal subfamily; general finite search coverage and retained global endpoints stay unchanged.",
+    "This acceptance binds mathematics and exact finding/decision payloads, not later controller mutations or Site publication."
+  ],
+  "scope": "Exact finding and pinned evidence accepted against the independently reviewed terminal-subfamily proof."
+}
