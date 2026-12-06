@@ -1,0 +1,315 @@
+{
+  "accepted": true,
+  "cofactor_obstructions": [
+    {
+      "original_digit_control": {
+        "K": 100,
+        "L": 97,
+        "PS_divides_n": false,
+        "W": 11,
+        "m_mod_W": 3,
+        "s": 48,
+        "v3_m": 2
+      },
+      "prime": 11,
+      "subgroup": [
+        1,
+        10
+      ],
+      "target": 5
+    },
+    {
+      "original_digit_control": {
+        "K": 334,
+        "L": 331,
+        "PS_divides_n": false,
+        "W": 37,
+        "m_mod_W": 3,
+        "s": 165,
+        "v3_m": 2
+      },
+      "prime": 37,
+      "subgroup": [
+        1,
+        10,
+        26
+      ],
+      "target": 18
+    }
+  ],
+  "exp_four_lower": "437/9",
+  "interior_W_one_control": {
+    "K": 734,
+    "L": 727,
+    "PS_divides_n": false,
+    "W": 1,
+    "m_mod_W": 0,
+    "s": 246,
+    "v3_m": 5
+  },
+  "interior_depth": 5,
+  "inverse_subcase_depth": 6,
+  "inverse_subcase_residue": 30,
+  "leading_exponent": 1558464,
+  "leading_exponent_lifts": [
+    {
+      "depth": 1,
+      "digit": 0,
+      "exponent": 0
+    },
+    {
+      "depth": 2,
+      "digit": 2,
+      "exponent": 6
+    },
+    {
+      "depth": 3,
+      "digit": 2,
+      "exponent": 24
+    },
+    {
+      "depth": 4,
+      "digit": 0,
+      "exponent": 24
+    },
+    {
+      "depth": 5,
+      "digit": 1,
+      "exponent": 105
+    },
+    {
+      "depth": 6,
+      "digit": 2,
+      "exponent": 591
+    },
+    {
+      "depth": 7,
+      "digit": 1,
+      "exponent": 1320
+    },
+    {
+      "depth": 8,
+      "digit": 1,
+      "exponent": 3507
+    },
+    {
+      "depth": 9,
+      "digit": 0,
+      "exponent": 3507
+    },
+    {
+      "depth": 10,
+      "digit": 1,
+      "exponent": 23190
+    },
+    {
+      "depth": 11,
+      "digit": 2,
+      "exponent": 141288
+    },
+    {
+      "depth": 12,
+      "digit": 2,
+      "exponent": 495582
+    },
+    {
+      "depth": 13,
+      "digit": 2,
+      "exponent": 1558464
+    },
+    {
+      "depth": 14,
+      "digit": 0,
+      "exponent": 1558464
+    }
+  ],
+  "leading_modulus": 43046721,
+  "leading_period": 4782969,
+  "leading_target": 29210275,
+  "next_inverse_subcase_residue": 30,
+  "original_word_controls": [
+    {
+      "K": 3,
+      "L": 1,
+      "PS_divides_n": false,
+      "W": 1,
+      "m_mod_W": 0,
+      "s": 0,
+      "v3_m": 1
+    },
+    {
+      "K": 10,
+      "L": 7,
+      "PS_divides_n": false,
+      "W": 1,
+      "m_mod_W": 0,
+      "s": 6,
+      "v3_m": 2
+    },
+    {
+      "K": 15,
+      "L": 13,
+      "PS_divides_n": false,
+      "W": 5,
+      "m_mod_W": 1,
+      "s": 12,
+      "v3_m": 1
+    },
+    {
+      "K": 15,
+      "L": 14,
+      "PS_divides_n": false,
+      "W": 16,
+      "m_mod_W": 7,
+      "s": 13,
+      "v3_m": 0
+    },
+    {
+      "K": 64,
+      "L": 61,
+      "PS_divides_n": false,
+      "W": 7,
+      "m_mod_W": 0,
+      "s": 1,
+      "v3_m": 3
+    },
+    {
+      "K": 64,
+      "L": 61,
+      "PS_divides_n": false,
+      "W": 7,
+      "m_mod_W": 5,
+      "s": 2,
+      "v3_m": 2
+    }
+  ],
+  "paired_lift_digits": [
+    {
+      "E": 1,
+      "h": 0,
+      "k": 2,
+      "s": 0,
+      "t": 2
+    },
+    {
+      "E": 1,
+      "h": 1,
+      "k": 0,
+      "s": 0,
+      "t": 2
+    },
+    {
+      "E": 1,
+      "h": 2,
+      "k": 1,
+      "s": 0,
+      "t": 2
+    },
+    {
+      "E": 0,
+      "h": 0,
+      "k": 0,
+      "s": 2,
+      "t": 3
+    },
+    {
+      "E": 0,
+      "h": 1,
+      "k": 1,
+      "s": 2,
+      "t": 3
+    },
+    {
+      "E": 0,
+      "h": 2,
+      "k": 2,
+      "s": 2,
+      "t": 3
+    },
+    {
+      "E": 1,
+      "h": 0,
+      "k": 2,
+      "s": 5,
+      "t": 4
+    },
+    {
+      "E": 1,
+      "h": 1,
+      "k": 0,
+      "s": 5,
+      "t": 4
+    },
+    {
+      "E": 1,
+      "h": 2,
+      "k": 1,
+      "s": 5,
+      "t": 4
+    },
+    {
+      "E": 2,
+      "h": 0,
+      "k": 1,
+      "s": 19,
+      "t": 6
+    },
+    {
+      "E": 2,
+      "h": 1,
+      "k": 2,
+      "s": 19,
+      "t": 6
+    },
+    {
+      "E": 2,
+      "h": 2,
+      "k": 0,
+      "s": 19,
+      "t": 6
+    }
+  ],
+  "positive_arithmetic_control_with_digit_one": 135,
+  "scope": "Fixed original-digit fixtures and symbolic proof certificates",
+  "separate_divisibility_control": 357937935933375,
+  "truncated_valuations": [
+    {
+      "other_s": 2,
+      "s": 1,
+      "t": 2,
+      "truncated_valuation": 2
+    },
+    {
+      "other_s": 5,
+      "s": 4,
+      "t": 3,
+      "truncated_valuation": 2
+    },
+    {
+      "other_s": 7,
+      "s": 4,
+      "t": 5,
+      "truncated_valuation": 3
+    },
+    {
+      "other_s": 13,
+      "s": 4,
+      "t": 5,
+      "truncated_valuation": 4
+    },
+    {
+      "other_s": 31,
+      "s": 4,
+      "t": 5,
+      "truncated_valuation": 5
+    },
+    {
+      "other_s": 85,
+      "s": 4,
+      "t": 6,
+      "truncated_valuation": 6
+    }
+  ],
+  "two_more_trit_period": 729,
+  "two_more_trit_position": 516
+}

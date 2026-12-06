@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "any-position-review",
+  "cycle": "controller-3dd9f08f96c943469a87fb097966a3ae",
+  "review_event": "controller-3dd9f08f96c943469a87fb097966a3ae:review-1",
+  "reviewed_at": "2026-12-06T20:07:20.952686+00:00",
+  "review_type": "Ordinary mathematical proof and independently reproduced arithmetic controls",
+  "source_baseline": "57b5d34aa8b9e6573acc097fae877c4107343a08",
+  "files_sha256": {
+    "ANY_POSITION.md": "8c1cf70c725d683ef601a4e9727b83e98b0862a536c1d7fd42472b1ca3ae6768",
+    "check_positions.py": "81832def59e9150b45300a8acbb1c9551e5f814f11da10dc085aa37db3ee554f",
+    "controls.json": "5fadca965eb5ec8f3752b1d003386d7aeccdce4ed16233bd8d3d92e086cebe98",
+    "independent_controls.py": "2772232657f5881714a56ff9d0c52cbba05b3f1f28f4f3d83db797da2b7281e8",
+    "independent-controls.json": "fe79ad75d27204ff294ddb2337530a6a867d7c531439663a839bc7338881be90"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-06/TERMINAL_NINE.md": "a04c04dd75102280608d48bdbbe109acd1b51c6fcb982c260bfd55fce30daeb4",
+    "research/a398769/reviews/2026-12-06/independent-review.json": "7a6b3af0b41bb0e4549afe14c8f74d279ae4bb89b5b05933c0a7903cfe203d54",
+    "research/a398769/reviews/2026-12-06/decision.json": "7a570072ee687fa6818ee0ca90694f0a70e2fa90438d8af4c1af69bfe0cb962e",
+    "research/a398769/reviews/2026-12-05-evening/MOMENTS_AND_TERMINAL_BOUND.md": "c9928a9332219bc127ce61d1601867bda27c827c88de9d92662da8fe85720bb8",
+    "research/a398769/programme/LEDGER.md": "d6cb533a6c74f99346e184788b59927828d7dbef765c7cf92ec423910a8a146a"
+  },
+  "primary_source": {
+    "url": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf",
+    "locator": "Definitions and b-prime on printed pages 2–4. Corollary 2 on printed page 5.",
+    "inspected": "Independently opened in the current review."
+  },
+  "checks": [
+    "From the original decimal digits, P=3^(L+1), S=3(L+2) and n=3m. Full divisibility requires both the moving power 3^K and the prime-to-three factor W at the same physical position. Even L, an inadmissible digit sum modulo nine, or five dividing W is sufficient for exclusion.",
+    "For a leading nine, 9m=28*10^(L-1)-1. The primitive residue subgroup at precision t has order 3^t, so the accepted bounded certificate method needs one exponent class. Independent repeated squaring and ternary corrections give e=1558464 with 10^e=29210275 modulo 43046721. Its previous representative is negative and its canonical representative exceeds the bounded interval.",
+    "For L<14 the only digit-sum candidate L=7 gives valuation 2 and threshold 10. For 14<=L<1000000 the canonical congruence excludes every possible exponent. For L>=1000000 the logarithm bound forces valuation below L including the stated endpoint.",
+    "Fresh independent retrieval of the author PDF confirms Corollary 2 on printed page 5, its principal-unit and multiplicative-independence hypotheses and coefficient. In the leading case the rational bases 10 and 1/28 are independent by valuations at 5 and 7; both are principal units. Heights 3 and 4 give coefficient 432/(log 3)^4 and positive exponents on the tail. The inherited rational bounds on the logarithms and monotonicity give the stated envelope throughout the tail.",
+    "For the complementary endpoint at distance d=L-s the rational denominator 10^d+18 is one modulo nine, greater than one and prime to five. The valuation at five proves independence from ten. The height choice 3(d+1) bounds the rational height. The two endpoint bounds combine by their minimum and leave the central range open.",
+    "Comparing differences of the two target units and of the two length powers via LTE proves the clipped valuation identity, including equal residues interpreted at infinite valuation. Modulo 81 the target equals 10^7, and the equal finite cardinalities give the asserted bijection and inverse criterion. For eligible L the full-depth period exceeds L. A passing position exists if the least representative is inside the word and satisfies W there.",
+    "The binomial increments change the normalized error by k+2h modulo three. The units for the pure exponent steps equal one modulo three at every level, including the t=2 initial step. The three children therefore satisfy k=h-E modulo three. Independent examples check direct forward/inverse congruences for all three child digits.",
+    "For every fixed t, arbitrarily large L=3^a-2 have W=1 and have a middle-third interval containing every residue class of positions modulo 3^(t-2). Choosing the inverse position class in that interval gives actual interior words passing the stated fixed-precision condition, with the moving threshold still required. The parent fixture L241,s84 and independent fixture L727,s246 both have valuation five and fail the moving threshold.",
+    "At 11 the normalized target 5 lies outside the order-two subgroup on odd lengths. At 37 the target 18 lies outside the order-three subgroup on eligible lengths. The examples L97 and L331 and progression steps 990 and 3330 preserve the length hypotheses including exclusion of factor five. Independent original-digit tests confirm both examples at named interior positions.",
+    "When W=1 the identity for 100m is exact. Cubing 1+3^(a+2)U_a gives the displayed recurrence, hence U_a=1 modulo nine. Necessary precision a yields at most nine actual positions. Precision a+2 yields the unique congruence 200*10^s=11-3^a modulo 3^(a+2) with period 3^a=L+2, leaving at most one physical candidate. An independent a=6 fixture gives s=516 modulo 729.",
+    "The successor question is justified by these two results: for W>1 the additional divisor can rule out all lifts on entire length classes; for W=1 the first two extra trits isolate a possible position while the subsequent cancellation to K remains unproved. The comparison with the many-nine and fourteen-digit-block routes preserves their remaining obligations.",
+    "Both independently implemented controls and producer controls run normally and under optimized Python with byte-identical retained outputs. No numerical dispatch or runtime activation was needed."
+  ],
+  "limitations": [
+    "The proven exclusions cover all leading-nine lengths and the two specified classes for every position. The uniform interior implication and the general multiple-nine family are open.",
+    "Fixed-depth interior examples are exact partial successes. The first missing estimate concerns the least inverse representative at full moving precision and the actual cofactor there.",
+    "One of the five proof milestones is earned. The source is ordinary mathematics. No increase in numerical search coverage or formal Lean proof is asserted.",
+    "This receipt binds the exact proof and control files. Delivery-level review of the final source-pinned finding and feedback decision follows."
+  ]
+}
