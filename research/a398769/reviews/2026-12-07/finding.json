@@ -1,0 +1,21 @@
+{
+  "id": "A398769-20261207-0800-single-nine",
+  "title": "Single-nine words have finitely many possible exceptions. Length 727 is excluded.",
+  "status": "reviewed",
+  "summary": "For any fixed bound B, only finitely many words made of threes and nines with at most B copies of either digit can satisfy the full digit-product-times-sum divisor. The proof uses Evertse's finiteness theorem and gives no numerical cutoff. It covers a single nine at every length and position. At lengths L = 3^a minus 2, the preliminary congruence puts the nine outside the word for a = 2 and inside for every a at least 3. For L = 727, position 516 from the units digit is the sole candidate. Reconstructing the digits gives v3(n/3) = 8 against the required 734, excluding all positions at this length. For these pure-power length sums, two exponents a < b whose candidates cancel beyond 2a and 2b must satisfy b at least 2a minus 4. An isolated exception could still meet the full threshold. The next review will seek an effective bound for the fixed congruence at the actual position. Progress remains one of five proof milestones (20%).",
+  "source_revision": "fe7e85c82a811549d5c3247679fc6a3e185f0545",
+  "evidence": [
+    {
+      "label": "Reviewed proof of finiteness and the pure-power position restriction",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/PURE_POWER.md"
+    },
+    {
+      "label": "Independent source and proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit and algebraic controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/independent-controls.json"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-07-pure-power-disposition",
+  "event": "65448e7cfe18c50a569bbaa2e9a727496151ff909aff9efd5f8c829c043d3d96",
+  "action": "reason",
+  "rationale": "Finiteness applies to either bounded digit count and supplies no effective last length. The exact recurrence puts the preliminary position inside for every a at least three. The quadratic expansion forces a fixed-target valuation at J = 11s + 3^(a-2) if the actual position cancels beyond 2a. Its modulus grows faster than the permitted interval, but the spacing proof only compares pairs of exponents. A bound for the isolated representative could convert the qualitative result into an effective exclusion for this subfamily.",
+  "next_question": "For the single-nine lengths L = 3^a minus 2, use the fixed target 200^11 times 10^J congruent to 11^11 modulo 3^(2a). Seek an effective bound on its least exponent representative, imposing the exact valuation 2a, J = 11s + 3^(a-2), and the physical interval for the canonical s. Close any remaining actual exceptions with the original full divisor and inclusive threshold K = L+1+a. If the first congruence admits physical representatives, use the remaining trits in the exact identity at that same s. Explain precisely where any uniform bound stops. Finiteness alone leaves possible isolated exceptions and the general unbounded digit counts open.",
+  "specification": null,
+  "finding": "A398769-20261207-0800-single-nine",
+  "wait_for": [],
+  "source_revision": "fe7e85c82a811549d5c3247679fc6a3e185f0545",
+  "evidence": [
+    {
+      "label": "Reviewed proof of finiteness and the pure-power position restriction",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/PURE_POWER.md"
+    },
+    {
+      "label": "Independent source and proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/independent-review.json"
+    },
+    {
+      "label": "Independent original-digit and algebraic controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/fe7e85c82a811549d5c3247679fc6a3e185f0545/research/a398769/reviews/2026-12-07/independent-controls.json"
+    }
+  ]
+}
