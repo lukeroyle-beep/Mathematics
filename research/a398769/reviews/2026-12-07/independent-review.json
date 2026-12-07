@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "pure-power-review",
+  "cycle": "controller-f7f5de2014b14d3ab1ab2b98f44f8af6",
+  "review_event": "controller-f7f5de2014b14d3ab1ab2b98f44f8af6:review-1",
+  "reviewed_at": "2026-12-07T08:11:35.699038+00:00",
+  "review_type": "Independent ordinary mathematics and exact controls from decimal digits",
+  "source_baseline": "0cf8591f4959aed290df741d622c72c0359306bc",
+  "files_sha256": {
+    "PURE_POWER.md": "56ed76ee9de764adf1711bc3807a84f284b626c9f6b8d791d54a3e5bf30752e1",
+    "check_pure_power.py": "6ba6bd90bf18fcdddb27c2d2f281b11e424ad4fb25fe3721c0708fabe0ab0467",
+    "controls.json": "3b5705591d1e0a35dd1cf78eab4a40e719f65cacb611144c96034f6c7a680bdf",
+    "independent_controls.py": "99d056a0108b3ce333da7462ffac3294e3b1183c8d880796ecea81a62de5dad1",
+    "independent-controls.json": "6bfccaf06c22e78cf67737e89b56481310ccd1ba07bc606f3ff464ac958ee43d"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-06-evening/ANY_POSITION.md": "8c1cf70c725d683ef601a4e9727b83e98b0862a536c1d7fd42472b1ca3ae6768"
+  },
+  "primary_source": {
+    "url": "https://www.numdam.org/item/CM_1984__53_2_225_0.pdf",
+    "locator": "Jan-Hendrik Evertse, On sums of S-units and linear recurrences (1984), Corollary 1, printed page 227, equations (9) through (12).",
+    "pdf_sha256": "5b02e0e31c546f7f8c6c34071b2caa4d7137be24f16d11d483cdcc65377b2f6d",
+    "inspected": "Downloaded and rendered printed page 227 independently. Read all conditions of the rational-integer corollary directly from the page image."
+  },
+  "checks": [
+    "From the decimal expansion, P=3^(L+1), S=3^(a+1), n=3m, and the full divisor is equivalent to v3(m)>=K at the same physical position. The exact identity for 100m and the LTE order reproduce the necessary preliminary root.",
+    "The sole possible exterior classes are -2 and -1 modulo 3^a. The two errors A-9 and A+9 exclude both classes for a>=3. At a=2 the root is precisely the excluded upper endpoint L=7. Inverting the fifth power of 1+3^a modulo 3^(a+2) and reducing successive fixed-target roots give both stated recurrence formulas, including a=2.",
+    "The 727-digit word has left index 210 and units position 516. The original digit product and sum give divisor 3^735, v3(n)=9, v3(m)=8 and K=734, with reduced unit 2 modulo 3. Uniqueness excludes all positions at length 727. Reversing the physical position gives v3(m)=4. The independently computed roots b6=192, s6=516 and s7=1164 satisfy the recurrences.",
+    "The deformation polynomial has zero linear term, quadratic coefficient -450/11, cubic coefficient divisible by three and higher 3-integral coefficients. With v3(x)=a>=2, its quadratic term has strictly least valuation 2a+2. LTE at exponent 99 preserves that valuation after replacing y by z if v3(m)>2a. The ninth power of 10^(A/9)z^11 then gives the exact target valuation 2a at J=11s+A/9.",
+    "Two high-cancellation cases at unequal exponents have distinct target valuations, so their target difference has valuation exactly 2a. LTE forces v3(Jb-Ja)=2a-2. Positive physical indices are strictly below (100/9)3^b. If b<=2a-5 their difference cannot be a nonzero multiple of 3^(2a-2). The pairwise gap does not exclude one isolated exception.",
+    "Checked the primary corollary for a fixed number of integer coordinates, gcd one, total zero, all nonempty proper subsums nonzero, and non-S part product at most cH^d with 0<=d<1. The tuple for fixed nines has only the possible negative term -1 after excluding -3n by taking a complement. Each positive term has size at least ten. The tuple for fixed threes has only one positive term. Both are nondegenerate and primitive for r=0 as well as r>0.",
+    "Only the word-dependent final coordinate can have prime factors outside {2,3,5}. A full pass implies that coordinate is a multiple of 3^L. Since H<81^L, its stripped part is at most H/3^L<H^(3/4). Sorting the positions makes the tuple identify the word. Finiteness for every fixed upper bound on either digit count follows from a finite union, without an effective cutoff or a conclusion for two growing counts.",
+    "Independently checked signed tuples for mixed words and both zero-exception cases, including the non-S part, all proper subsums, and the bound under its stated divisibility assumption. Reproduced both retained control outputs in ordinary and optimized Python. The direct full-divisor positive control is 135. The nonphysical high-cancellation fixtures exercise the certificate without converting them into physical survivors."
+  ],
+  "limitations": [
+    "The uniform all-a exclusion remains unproved. The first missing implication is an effective bound for the physical candidate or a proof of its valuation being below K, including possible isolated exponents. The external finiteness theorem does not enumerate or eliminate the exceptions.",
+    "The unrestricted two-growing-count family remains open. The independent PR #36 and the fourteen-digit selector and complementary sum obligations remain separate. This result earns no additional milestone and extends no scan.",
+    "This receipt binds the listed mathematical and control evidence. The source-pinned finding and feedback decision require their own receipt."
+  ]
+}

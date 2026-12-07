@@ -1,0 +1,30 @@
+{
+  "arithmetic_positive_with_one": 135,
+  "formal_only": {
+    "J": 45852,
+    "a": 6,
+    "cancellation_valuation": 13,
+    "exponent": 4161,
+    "fixed_target_valuation": 12,
+    "length": 727,
+    "physical": false
+  },
+  "named_word": {
+    "a": 6,
+    "digit_sum": 2187,
+    "full_divisibility": false,
+    "leading_threes": 210,
+    "length": 727,
+    "reduced_unit_mod_3": 2,
+    "threshold": 734,
+    "trailing_threes": 516,
+    "units_position": 516,
+    "valuation": 8
+  },
+  "preliminary_positions": {
+    "2": 7,
+    "5": 57,
+    "6": 516
+  },
+  "separate_factors_only": 357937935933375
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "Named controls and two synthetic exact-certificate fixtures. No exponent range searched.",
+  "requested_original_digit_control": {
+    "a": 6,
+    "L": 727,
+    "s_from_units": 516,
+    "index_from_left": 210,
+    "decimal_word_sha256": "96eb69a17ef64845e96398b286437de23163acf99c35098f3ce0a78cccb7a1ff",
+    "digit_sum": 2187,
+    "digit_product_v3": 728,
+    "divisor_v3": 735,
+    "n_v3": 9,
+    "m_v3": 8,
+    "m_quotient_unit_mod_3": 2,
+    "K": 734,
+    "full_divisor_pass": false
+  },
+  "reversed_position_control": {
+    "a": 6,
+    "L": 727,
+    "s_from_units": 210,
+    "index_from_left": 516,
+    "decimal_word_sha256": "88d5c2f3ba3c48da533f15d1e56e097b2e1d3cf1d145dc882876fe0bc4184970",
+    "digit_sum": 2187,
+    "digit_product_v3": 728,
+    "divisor_v3": 735,
+    "n_v3": 5,
+    "m_v3": 4,
+    "m_quotient_unit_mod_3": 1,
+    "K": 734,
+    "full_divisor_pass": false
+  },
+  "boundary": {
+    "a": 2,
+    "L": 7,
+    "canonical_s": 7,
+    "in_word": false
+  },
+  "recurrence_control": {
+    "s6": 516,
+    "b6": 192,
+    "s7": 1164
+  },
+  "full_divisor_positive_control": {
+    "n": 135,
+    "S": 9,
+    "P": 15,
+    "full_divisor_pass": true
+  },
+  "certificate_controls": [
+    {
+      "a": 2,
+      "lifted_exponent": 7,
+      "L": 7,
+      "in_word": false,
+      "v3_100m_polynomial": 7,
+      "J": 78,
+      "certificate_v3": 4
+    },
+    {
+      "a": 3,
+      "lifted_exponent": 96,
+      "L": 25,
+      "in_word": false,
+      "v3_100m_polynomial": 7,
+      "J": 1059,
+      "certificate_v3": 6
+    }
+  ],
+  "fixed_count_tuple_controls": [
+    {
+      "word": "933",
+      "exceptional_digit": "9",
+      "tuple": [
+        1000,
+        1800,
+        -1,
+        -2799
+      ],
+      "height": 2799,
+      "non_S_part_product": 311,
+      "last_divisible_by_3_to_L": false,
+      "full_divisor_pass": false
+    },
+    {
+      "word": "3993",
+      "exceptional_digit": "3",
+      "tuple": [
+        10000,
+        -6,
+        -6000,
+        -1,
+        -3993
+      ],
+      "height": 10000,
+      "non_S_part_product": 1331,
+      "last_divisible_by_3_to_L": false,
+      "full_divisor_pass": false
+    },
+    {
+      "word": "333",
+      "exceptional_digit": "9",
+      "tuple": [
+        1000,
+        -1,
+        -999
+      ],
+      "height": 1000,
+      "non_S_part_product": 37,
+      "last_divisible_by_3_to_L": true,
+      "full_divisor_pass": false
+    },
+    {
+      "word": "999",
+      "exceptional_digit": "3",
+      "tuple": [
+        1000,
+        -1,
+        -999
+      ],
+      "height": 1000,
+      "non_S_part_product": 37,
+      "last_divisible_by_3_to_L": true,
+      "full_divisor_pass": false
+    }
+  ]
+}
