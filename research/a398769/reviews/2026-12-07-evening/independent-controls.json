@@ -1,0 +1,215 @@
+{
+  "original_predicate_positive_control": 135,
+  "a2_preliminary_root_outside": 7,
+  "decimal_words": [
+    {
+      "length": 7,
+      "position": 3,
+      "left_index": 3,
+      "offset": 1,
+      "v3_m": 2,
+      "threshold_on_m": 10,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 727,
+      "position": 516,
+      "left_index": 210,
+      "offset": -305,
+      "v3_m": 8,
+      "threshold_on_m": 734,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 727,
+      "position": 210,
+      "left_index": 516,
+      "offset": 307,
+      "v3_m": 4,
+      "threshold_on_m": 734,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 79,
+      "position": 39,
+      "left_index": 39,
+      "offset": 1,
+      "v3_m": 5,
+      "threshold_on_m": 84,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 10,
+      "position": 4,
+      "left_index": 5,
+      "offset": 2,
+      "v3_m": 1,
+      "threshold_on_m": 12,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 10,
+      "position": 5,
+      "left_index": 4,
+      "offset": 0,
+      "v3_m": 1,
+      "threshold_on_m": 12,
+      "full_divisor_passes": false
+    },
+    {
+      "length": 10,
+      "position": 7,
+      "left_index": 2,
+      "offset": -4,
+      "v3_m": 1,
+      "threshold_on_m": 12,
+      "full_divisor_passes": false
+    }
+  ],
+  "centered": {
+    "precision": 24,
+    "positive_branch_sqrt91": 175884826294,
+    "principal_root": 158803250869,
+    "other_root_mod_3": 2,
+    "least_exponent": 22844784090,
+    "period": 31381059609
+  },
+  "centered_band_coefficient": 10368,
+  "analytic_upper_bound_at_one_billion": 5018112,
+  "golden_ratio_control": {
+    "length": 1728,
+    "position": 1067
+  },
+  "fixed_signed_branches": [
+    {
+      "a": 6,
+      "position": 516,
+      "physical": true,
+      "identity_valuation": 8,
+      "index": 5757,
+      "target_valuation": 8,
+      "target_unit_mod_3": 2
+    },
+    {
+      "a": 6,
+      "position": 4161,
+      "physical": false,
+      "identity_valuation": 13,
+      "index": 45852,
+      "target_valuation": 12,
+      "target_unit_mod_3": 2
+    },
+    {
+      "a": 6,
+      "position": 63210,
+      "physical": false,
+      "identity_valuation": 12,
+      "index": 695391,
+      "target_valuation": 12,
+      "target_unit_mod_3": 1
+    }
+  ],
+  "fixed_CRT": [
+    {
+      "a": 2,
+      "raw_exponent_mod_order": 24,
+      "least_CRT_index": 78,
+      "physical_interval": [
+        1,
+        67
+      ],
+      "CRT_period": 297,
+      "physical_survivor": false
+    },
+    {
+      "a": 6,
+      "raw_exponent_mod_order": 45852,
+      "least_CRT_index": 45852,
+      "physical_interval": [
+        81,
+        8067
+      ],
+      "CRT_period": 1948617,
+      "physical_survivor": false
+    }
+  ],
+  "one_residue_window": {
+    "precision": 32,
+    "root": 62240613612396,
+    "period": 205891132094649,
+    "smallest_a": 16,
+    "largest_a": 26,
+    "largest_possible_index": 28242953648067
+  },
+  "signed_rational_slope_controls": [
+    {
+      "a": 6,
+      "s": 516,
+      "q": 1,
+      "p": 1,
+      "d": -213,
+      "q_plus_99p": 100,
+      "fixed_rational_valuation": 6
+    },
+    {
+      "a": 6,
+      "s": 516,
+      "q": 3,
+      "p": 2,
+      "d": 90,
+      "q_plus_99p": 201,
+      "fixed_rational_valuation": 7
+    },
+    {
+      "a": 6,
+      "s": 4161,
+      "q": 99,
+      "p": -1,
+      "d": 412668,
+      "q_plus_99p": 0,
+      "fixed_rational_valuation": 14
+    }
+  ],
+  "polynomial_controls": [
+    {
+      "length": 10,
+      "position": 4,
+      "p": 2,
+      "q": 5,
+      "offset": 0,
+      "v3_F": 3,
+      "v3_p": 0,
+      "v3_G": 3
+    },
+    {
+      "length": 7,
+      "position": 3,
+      "p": 1,
+      "q": 2,
+      "offset": -1,
+      "v3_F": 4,
+      "v3_p": 0,
+      "v3_G": 4
+    },
+    {
+      "length": 10,
+      "position": 7,
+      "p": 3,
+      "q": 4,
+      "offset": -2,
+      "v3_F": 3,
+      "v3_p": 1,
+      "v3_G": 4
+    },
+    {
+      "length": 10,
+      "position": 7,
+      "p": 1,
+      "q": 2,
+      "offset": 4,
+      "v3_F": 3,
+      "v3_p": 0,
+      "v3_G": 3
+    }
+  ]
+}

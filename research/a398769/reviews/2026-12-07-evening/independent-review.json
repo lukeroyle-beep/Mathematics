@@ -1,0 +1,42 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "fixed-index-review",
+  "cycle": "controller-af3832b29c9245ba83b02229a79cbdbc",
+  "review_event": "controller-af3832b29c9245ba83b02229a79cbdbc:review-1",
+  "reviewed_at": "2026-12-07T20:09:48.801580+00:00",
+  "review_type": "Independent mathematics, primary-source theorem inspection and exact decimal and modular controls",
+  "source_baseline": "fe7e85c82a811549d5c3247679fc6a3e185f0545",
+  "files_sha256": {
+    "FIXED_INDEX.md": "a947caddba83596d8f3bdeff289d49c9fbb20f5055b74443dcffced638121664",
+    "check_fixed_index.py": "e2bf189e428d264849da6017ce30b793128501a2a3b5181e1f12cd612ee32d2a",
+    "controls.json": "aec8965587b028012878e68322701101ee5b445e247a1feac6aaa19ec5d8f780",
+    "independent_controls.py": "dc245ed93d7bc0e91e6ff27eb9114c2f277c04c314b3a148a2068bff92319ad1",
+    "independent-controls.json": "877a4fd1b1ff3e9332e7ae394ac4a9927e886cc0fcb6ebe896e274be8e43da3d"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-07/PURE_POWER.md": "56ed76ee9de764adf1711bc3807a84f284b626c9f6b8d791d54a3e5bf30752e1"
+  },
+  "primary_source": {
+    "url": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf",
+    "locator": "Y. Bugeaud and M. Laurent, Minoration effective de la distance p-adique entre puissances de nombres algébriques, definitions on printed pages 2-4 and Corollary 2 on printed page 5.",
+    "pdf_sha256": "554bb384df62538fa11fcf6ab74976e772156c9d3ca4022e2128d48e3632128d",
+    "inspected": "Retrieved the author PDF independently, rendered printed pages 2-5 and read the local-field definitions, positive-exponent and height conventions, multiplicative independence requirement and explicit principal-unit inequality from these pages."
+  },
+  "checks": [
+    "Reconstructed the integer F and the product-times-sum divisor directly from the decimal word. Since n is odd, a pass forces L+2 odd. Since the full divisor on m contains nine, the digits of m force L+2 divisible by nine. The cofactor W and equality at K are preserved. For a pure power W is one.",
+    "The eleventh-power difference gives v3(R-T)=v3(m) at the same index. The first nonconstant term in T^9 is the quadratic, with valuation 2a+2 and unit 2. Its higher terms have strictly larger valuation even for a=2. Dividing out the ninth power gives unit 2 at precision 2a. Thus the indicated signed next trit is necessary and sufficient for v3(m)>2a. The opposite trit can have the same exact target valuation and v3(m)=2a; independently reproduced both branches.",
+    "LTE gives order 3^(k-2) for 10 at precision k. The indicated signed shift adds 2 to the normalized fixed target at depth 2a. The physical J interval and its residue modulo eleven agree with 0<=s<=3^a-3. Its upper bound is smaller than 3^(2a-2) for a>=5. The one precision-32 representative obtained with independent modular digit extraction exceeds the largest allowed J at a=26, while every a>=16 needs at least this precision. Thus every single-nine placement at all eleven named lengths fails.",
+    "For each positive p<q and nonzero physical s, the exact polynomial identity and LTE give v3(G(V))=v3(F)+v3(p) for either sign of d and at d=0. The monic polynomial is integral at three with unit constant. Reducing its factorization in a splitting field counts exactly 3^v3(q) roots over residue one, with multiplicity. Other roots contribute zero.",
+    "For a multiplicatively dependent root, 2- and 5-adic valuations of alpha must both equal t=w/k. If t<0, the two valuations of 1-18 alpha cannot coincide. If t>=0 the 2-adic valuation forces qt=d, so (1-18 alpha)^p is a root of unity whereas its complex base has magnitude at least 17. Thus independence holds for every root, even for reducible G and for arbitrary signed d.",
+    "Read Bugeaud-Laurent Corollary 2 from the primary paper, with its full local-field and height conventions. The exponents are positive, both bases are principal units, and the corollary has no extra unramified-extension assumption. For a root of degree n, the Mahler measure of its primitive minimal polynomial gives n*h(alpha)<=log(2*10^|d|*19^p). The choices log A1=3 and log A2=4B/D meet both lower bounds. The source gives b-prime=s/(4B)+1/(3D), the stated maximum is at most H(L), and its coefficient is strictly below 432*q^3*B. Summing the positive contributions proves the displayed exclusion through its inclusive boundary.",
+    "At the exact center p=1, q=2, d=-1, the coefficient is 10368. The analytic bound divided by L decreases beyond one billion and is below one there. Independently Hensel-lifted sqrt(91) and divided out ternary power-of-ten digits at precision 24. The unique principal-root exponent is 22844784090 modulo 31381059609; no middle position for 22<=L<10^9 can have it. The small odd lengths that pass the mod-nine gate reduce to seven; the original centered decimal word has v3(m)=2 and K=10. All integer lengths, including boundary values, are accounted for.",
+    "The golden-ratio obstruction follows from the nonzero integer norm with conjugate separation less than three. For L>=1728, hypothetical certification implies q^3<=L and q^2<=L/12, but the signed offset then exceeds L/(4q). The contradiction rules out this particular inequality as a universal criterion on physical positions. It does not identify any of those positions as passing the preliminary word test.",
+    "Executed the retained and independent control scripts in ordinary and optimized Python and matched each retained JSON byte-for-byte. Original digits reproduce the length-727 valuation and the positive full-divisor witness 135. The independent certificate and polynomial controls use direct algebra or named residues, including both offset signs, zero offset, and p divisible by three, without an exponent search."
+  ],
+  "limitations": [
+    "There is no proof that the actual isolated representative at every power-sum length enters an excluded band or misses its permitted index interval. A single canonical representative still requires its remaining trits and the inclusive original gate.",
+    "The general bounded-count exceptions and growing digit counts remain open. The complementary {5,7} family and the earlier independent PR #36 retain their separate status. One of five milestones is earned.",
+    "The mathematical receipt binds these five files and the morning dependency. Separate source-pinned receipts cover the finding and feedback."
+  ]
+}

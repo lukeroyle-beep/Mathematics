@@ -1,0 +1,80 @@
+{
+  "arithmetic_positive": 135,
+  "center": {
+    "exponent": 22844784090,
+    "modulus": 282429536481,
+    "period": 31381059609,
+    "residue": 158803250869
+  },
+  "fixed": {
+    "exponent": 62240613612396,
+    "max_a": 26,
+    "min_a": 16,
+    "modulus": 1853020188851841,
+    "period": 205891132094649
+  },
+  "original": [
+    {
+      "K": 10,
+      "W": 1,
+      "full_pass": false,
+      "length": 7,
+      "units_position": 3,
+      "valuation": 2
+    },
+    {
+      "K": 84,
+      "W": 1,
+      "full_pass": false,
+      "length": 79,
+      "units_position": 39,
+      "valuation": 5
+    }
+  ],
+  "rational_slopes": [
+    {
+      "L": 7,
+      "d": -1,
+      "p": 1,
+      "polynomial_valuation": 4,
+      "q": 2,
+      "s": 3,
+      "word_numerator_valuation": 4
+    },
+    {
+      "L": 7,
+      "d": 3,
+      "p": 3,
+      "polynomial_valuation": 5,
+      "q": 8,
+      "s": 3,
+      "word_numerator_valuation": 4
+    },
+    {
+      "L": 7,
+      "d": 7,
+      "p": 3,
+      "polynomial_valuation": 6,
+      "q": 7,
+      "s": 4,
+      "word_numerator_valuation": 5
+    }
+  ],
+  "separate_divisors_only": 357937935933375,
+  "signed": [
+    {
+      "a": 2,
+      "exponent": 7,
+      "fixed_digit": 2,
+      "physical": false,
+      "valuation": 7
+    },
+    {
+      "a": 2,
+      "exponent": 16,
+      "fixed_digit": 1,
+      "physical": false,
+      "valuation": 4
+    }
+  ]
+}
