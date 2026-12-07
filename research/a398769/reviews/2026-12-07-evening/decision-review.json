@@ -1,0 +1,23 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "fixed-index-review",
+  "review_event": "controller-af3832b29c9245ba83b02229a79cbdbc:review-1",
+  "reviewed_at": "2026-12-07T20:11:15.435030+00:00",
+  "source_revision": "9d9dee5f725770c9d2cb6a4fe46485bb95165793",
+  "mathematical_review_sha256": "1eae40a58e74e04e6975f7befdc9c7b06adb70fc4ee8623f7d766008a762e4ef",
+  "finding_sha256": "f07f60da7674085076a734b249b11b0f758f9222b497b6d2077d07509ea15669",
+  "evidence_sha256": "04cdf43004a7f16daf20bc3f5c4fb991660cf0635e00cb10bf692fd2c45e73d3",
+  "checks": [
+    "Fetched all six files independently from GitHub at the indicated commit. The base64 representations matched the reviewed local bytes, including all three linked evidence files. Rechecked the five mathematical file hashes and the inherited morning dependency in the committed tree.",
+    "The finding distinguishes the all-length centered result from the exclusions near fixed rational fractions and the bounded shared certificate at a=16 through 26 inclusive. It preserves the open isolated candidates and reports one of five milestones.",
+    "The word test, signed trit, canonical class and physical interval have the same meaning as in the reviewed proof. The golden-ratio construction concerns coverage for arbitrary positions and establishes no original-divisor witness.",
+    "The feedback event continues the morning fixed-index question. The corrected next assignment starts at a>=3 where the preliminary candidate is physical. It requires the actual same position, its mod-11 condition and signed trit, a sufficient exclusion at the inclusive threshold, and a deeper-trit analysis if needed. It retains the unbounded-count gap and requests reasoning."
+  ],
+  "limitations": [
+    "This receipt accepts the reasoning assignment. Its proposed uniform implication remains open. Site publication has a separate receipt."
+  ],
+  "scope": "Exact corrected reasoning assignment, finding and common pinned evidence.",
+  "decision_sha256": "dd62243c282f74c3735262d0ea4ae723a088f9eaf3154b30dcec9564cfa3cc32",
+  "event": "974df2868adf9aa1a2003356c5407d2044923f93d902d0a0f3d4055270e2e638"
+}

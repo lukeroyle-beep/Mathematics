@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-07-evening-fixed-index-disposition",
+  "event": "974df2868adf9aa1a2003356c5407d2044923f93d902d0a0f3d4055270e2e638",
+  "action": "reason",
+  "rationale": "The exact next ternary digit selects one of the two nonzero digits allowed by the earlier fixed-target valuation. The rational-position estimate closes the whole centered family and supplies effective exclusion intervals at other fractions. The golden-ratio construction shows why a bound for arbitrary physical positions cannot force entry into those intervals. The next step must use the specific fixed exponent at the actual candidate or its deeper digits.",
+  "next_question": "For a at least three and L = 3^a minus 2, use the single physical candidate s and J = 11s + 3^(a-2). Impose the least fixed exponent, its residue modulo eleven and the signed next ternary digit. Prove or refute a constraint forcing this same s into a rational-position interval whose explicit valuation bound is at most K+2, or forcing J outside the physical range. If a candidate escapes, compare its deeper digits with the exact target at that same position and identify the first missing uniform inequality. Keep the inclusive full divisor and the separate unbounded digit counts in scope. A longer table alone cannot settle the implication.",
+  "specification": null,
+  "finding": "2026-12-07-central-and-rational-positions",
+  "wait_for": [],
+  "source_revision": "9d9dee5f725770c9d2cb6a4fe46485bb95165793",
+  "evidence": [
+    {
+      "label": "All-length centered proof and rational-position bound",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/FIXED_INDEX.md"
+    },
+    {
+      "label": "Independent proof and primary theorem review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-word and modular certificates",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/independent-controls.json"
+    }
+  ]
+}

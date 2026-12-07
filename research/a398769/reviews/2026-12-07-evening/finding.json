@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-07-central-and-rational-positions",
+  "title": "A single nine in the middle is excluded at every length",
+  "status": "reviewed",
+  "summary": "In a word made of threes with one nine, the middle digit fails the full digit-product-times-sum test at every odd length. A proof for large lengths and one modular certificate for the remaining interval cover the entire centered family. More generally, an explicit bound excludes a widening interval around each fixed rational fraction of the length. There are physical positions beyond the reach of every such interval, so the actual canonical position matters. For L = 3^a minus 2, the fixed exponent now gives an exact test for cancellation beyond 2a. A single modular certificate excludes all positions in that family for every exponent a from 16 through 26 inclusive. A uniform bound ruling out the remaining isolated exceptions is open. One of five proof milestones is earned (20%).",
+  "source_revision": "9d9dee5f725770c9d2cb6a4fe46485bb95165793",
+  "evidence": [
+    {
+      "label": "All-length centered proof and rational-position bound",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/FIXED_INDEX.md"
+    },
+    {
+      "label": "Independent proof and primary theorem review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/independent-review.json"
+    },
+    {
+      "label": "Independent original-word and modular certificates",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/9d9dee5f725770c9d2cb6a4fe46485bb95165793/research/a398769/reviews/2026-12-07-evening/independent-controls.json"
+    }
+  ]
+}
