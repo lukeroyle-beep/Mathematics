@@ -1,0 +1,80 @@
+{
+  "arithmetic_positive": 135,
+  "canonical": {
+    "F_mod_3_to_32": 1235346792567894,
+    "J": 54615016127409,
+    "K": 7625597485013,
+    "L": 7625597484985,
+    "a": 27,
+    "fixed_representative": 62240613612396,
+    "interior_convergents": 28,
+    "m_valuation": 29,
+    "minimizing_fraction": [
+      1,
+      2
+    ],
+    "minimum": 7431619874097024,
+    "physical_index_max": 84728860944267,
+    "residues_mod_11": [
+      10,
+      1
+    ],
+    "s": 4887975228906
+  },
+  "literal_word": "3333333339333333333333333",
+  "rational_forms": [
+    {
+      "A": 1,
+      "B": "0",
+      "k": 0,
+      "lcm": 1,
+      "lower_bound": 2
+    },
+    {
+      "A": 11,
+      "B": "18",
+      "k": 1,
+      "lcm": 1,
+      "lower_bound": 5
+    },
+    {
+      "A": 141,
+      "B": "297",
+      "k": 2,
+      "lcm": 2,
+      "lower_bound": 9
+    },
+    {
+      "A": 7272861,
+      "B": "167378211/10",
+      "k": 6,
+      "lcm": 60,
+      "lower_bound": 24
+    },
+    {
+      "A": 116619591,
+      "B": "18794238867/70",
+      "k": 7,
+      "lcm": 420,
+      "lower_bound": 28
+    }
+  ],
+  "tail": {
+    "C": 16,
+    "a": 3,
+    "cases": [
+      {
+        "error_valuation": 10,
+        "physical": false,
+        "s": 6171,
+        "tail": 25
+      },
+      {
+        "error_valuation": 8,
+        "physical": false,
+        "s": 6900,
+        "tail": 7
+      }
+    ]
+  }
+}

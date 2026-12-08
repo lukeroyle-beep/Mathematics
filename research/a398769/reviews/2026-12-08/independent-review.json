@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "candidate-digits",
+  "cycle": "controller-3585677de57a40ea8e195707112eb8e4",
+  "review_event": "controller-3585677de57a40ea8e195707112eb8e4:review-1",
+  "reviewed_at": "2026-12-08T08:13:14.685044+00:00",
+  "source_baseline": "9d9dee5f725770c9d2cb6a4fe46485bb95165793",
+  "parent_tree_before_review": "af67013ba66e8b67a4842a5959d4bb78cf01933d",
+  "files_sha256": {
+    "CANDIDATE_GAPS.md": "072e23f9a9844f237878d63c3274a3692ea1d66d07dcec6c5bec263bad7495bb",
+    "check_candidates.py": "6cd266b85a55d0e17ff8ef7d32dd4bdb4cb23015347439e7e27a9a907c9e62d4",
+    "controls.json": "fd751c759991bdfffc300afaee4320bec42dd06e5cd62c8571e17a63099137e1",
+    "independent_controls.py": "12cc63a796eff17a04ffd60d476ceba75d3e1b33007dd0e8f3d433a9318f9cc3",
+    "independent-controls.json": "219310ec74dda7e19178e53a479718eb0f00ff0d76c13c67841b9ba6d596be24"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-07-evening/FIXED_INDEX.md": "a947caddba83596d8f3bdeff289d49c9fbb20f5055b74443dcffced638121664",
+    "research/a398769/reviews/2026-12-07/PURE_POWER.md": "56ed76ee9de764adf1711bc3807a84f284b626c9f6b8d791d54a3e5bf30752e1"
+  },
+  "checks": [
+    "Read the 7 December morning and evening sources at the preceding mathematical revision. The decimal product and sum give the power 3^K on m at the same units-based position; equality at K is included. The relaxed condition v3(m)>=3a-1 includes every full pass.",
+    "The necessary rational-band inequality implies the strict Legendre inequality for a reduced fraction; reduction can only lower the bound. The rational itself is the final canonical convergent. Independently removed ternary digits of the exponent and used Euclidean remainders to enumerate every interior convergent for a=27. All 28 coefficient values exceed the threshold before the logarithmic factor, with minimum 7431619874097024 at 1/2. This refutes universal coverage of the actual preliminary position by that bound.",
+    "At a=27 the unique precision-32 fixed exponent lies in the physical interval but is 10 modulo eleven; every physical J has residue one and the interval ends below one period. Rebuilt the trillion-digit original word by binary concatenation of its exact two runs and its one nine modulo a 3-power. Its v3(n) is 30 and v3(m) is 29. Literal length 727 reproduces the distinction between left index 210 and right-based position 516 and the inclusive threshold 734. The arithmetic positive control 135 passes the original combined divisor.",
+    "Using t=3^a log(10)/9 gave log T=-(50/11)t^2-(5050/363)t^3 modulo 3^(4a). For the exponential tail of x the coefficient valuations are nonnegative. In the logarithm each term of degree j>=4 costs v3(j) and its valuation is at least 4a. The difference of logs preserves the original valuation on principal 3-adic units. Division by log(10) costs exactly two. The cubic term has normalized sign 2 for J-eta and 1 for eta-J. Direct discrete-log targets at named a=2,6 and both unrestricted trit branches at a=3 verify the sign and equality endpoint.",
+    "At two physical exponents meeting the relaxed condition, J_b-J_a is divisible by P=3^(2a-2) but is nonzero by the distinct leading valuations. The physical upper bounds force b>=2a-4 and the quotient D>0, with D<100*3^(b-2a). For a>=8 both errors vanish to the required precision and D equals 50 log(10)/99 modulo 3^(a-1). No statement about an unpaired survivor follows from that congruence.",
+    "Independently expanded the rational integral. The t^k coefficient is the stated binomial square sum; for i<k the coefficient of t^i cancels 10^(k-i). All remaining denominators divide lcm(1,...,k). Its even and odd central binomial recurrences follow by testing prime powers. The real integral ratios are bounded using 11-t-10/t<5, whereas the middle coefficients grow by a factor at least 11. Thus consecutive forms cannot both vanish.",
+    "The substitution t=1+9u in the 3-adic primitive supplies the factor 9^(2k+1). At expansion index j the antiderivative denominators are at most 2k+j+1; the 9^j factor absorbs the increase of their possible 3-valuation. The integral has valuation at least 4k+2-floor(log_3(2k+1)). Coefficient height d_k A_k<=72^k and 0<=B_k<3A_k give the required upper bound on the nonzero integer from either consecutive form.",
+    "At n=floor(a/4), the lower and upper integer estimates give (9/8)^n<=1587600*(2n+3)*3^(b-2a). The simplification at a>=10000 follows from 9^10>3*8^10, 1587600*5003<3^25 and monotonicity of log(1587600*(2n+3))/n. Both proof/control scripts reproduced their retained JSON byte-for-byte in ordinary and optimized Python."
+  ],
+  "limitations": [
+    "An isolated relaxed survivor can escape the pair-spacing inequality. The uniform single-position inequality, effective list of exceptions and proof for unbounded counts are open.",
+    "The no-band conclusion concerns the specified explicit rational threshold at this actual preliminary position. The 27th exponent is excluded independently by its original digits and the fixed-class mismatch.",
+    "The {5,7} complementary lengths and actual block selection remain open. The independently reviewed PR #36 keeps its earlier scope. One of five milestones is earned."
+  ]
+}
