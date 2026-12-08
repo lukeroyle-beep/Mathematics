@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-08-single-index-height-limit",
+  "title": "Why the size comparison stalls for a nine at an arbitrary position",
+  "status": "reviewed",
+  "summary": "For words of threes with one nine and length L = 3^a minus 2, the review constructed a positive integer at the same candidate position using rational approximations to two logarithms. To exclude the word by size, this integer would have to be smaller than the power of three required of it. When the three terms are cleared of fractions separately, the integer exceeds the guaranteed power for every exponent a at least 12288 and every approximation degree k at least 3. The same obstruction holds for every k at least 4096 at all a at least 3. At degrees 3, 9, 27 and 81 the obstruction persists even after the entire sum is reduced. Independent original-digit arithmetic again gives valuation 8 at position 516 of the 727-digit word, below the required 734. The all-length single-nine proof remains open. The next review will test how much denominator can cancel across the three terms at one physical position. One of five milestones is earned (20%).",
+  "source_revision": "0422809b83cf435221cc69fc4ddca1ed359df9cd",
+  "evidence": [
+    {
+      "label": "Single-position proof and its denominator bound",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/SINGLE_INDEX.md"
+    },
+    {
+      "label": "Independent exact-source proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/independent-review.json"
+    },
+    {
+      "label": "Independent fraction and original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/independent-controls.json"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "isolated-index-review",
+  "cycle": "controller-d1c57e70b2ca4939bfc21d7fb266fd40",
+  "review_event": "controller-d1c57e70b2ca4939bfc21d7fb266fd40:review-1",
+  "reviewed_at": "2026-12-08T20:18:40.999984+00:00",
+  "source_revision": "0422809b83cf435221cc69fc4ddca1ed359df9cd",
+  "mathematical_review_sha256": "0ca52d067349b2b0a815269d6937e569af474b5add976e2f08eb4a64039cf85b",
+  "finding_sha256": "59000b6c3aa629034f0c9bc92f6491b5958f50103a607fbeb5dddfa4d5d77dcf",
+  "evidence_sha256": "aefb9dd69eed3a056c7486a595a4a12f70ecad9683612de1a06f0bc08c1c4aa4",
+  "checks": [
+    "Retrieved all six published GitHub blobs under the exact source commit. The bytes and object IDs of every proof, script, control output and mathematical receipt agree with the reviewed artifacts. The receipt SHA-256 and its five artifact hashes match the independent mathematical review.",
+    "The proposed finding correctly states the two quantified termwise height obstructions, distinguishes the fully reduced sum result at four named degrees and reports the direct decimal-word control at the same physical position. The all-length problem remains open and the milestone score stays at one of five."
+  ],
+  "scope": "Independent review of the source-bound private Site finding."
+}

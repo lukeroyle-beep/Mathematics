@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-08-evening-denominator-disposition",
+  "event": "8e90110b326c6818d651be51c167049357bc127735e344435793f4f90f3eb008",
+  "action": "reason",
+  "rationale": "The joint integral construction produces a nonzero positive integer at one physical position. A lower bound for the reduced denominator of the first logarithm prevents a size contradiction from the guaranteed precision after clearing terms separately at all sufficiently large exponents. The denominator of the complete rational sum can be smaller. Away from 2, 3, 5 and 11, only prime powers with a precise balance between the two reduced denominators can save a quadratic factor. Four base degrees already fail the fully reduced size comparison. This identifies a concrete remaining implication without extending the retired scan.",
+  "next_question": "Use the primitive coefficients of the joint integral to bound the part of the first denominator protected against cancellation in the complete sum. For balanced prime powers, enforce the proved compatibility congruence at one exponent and one physical J. Account for 2, 5 and 11 separately. Compare the fully reduced numerator with its certified power of three. Derive a uniform obstruction or an explicit construction that saves enough denominator, and identify the first missing estimate if neither follows. Keep the same nine position and the inclusive original divisor throughout.",
+  "specification": null,
+  "finding": "2026-12-08-single-index-height-limit",
+  "wait_for": [],
+  "source_revision": "0422809b83cf435221cc69fc4ddca1ed359df9cd",
+  "evidence": [
+    {
+      "label": "Single-position proof and its denominator bound",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/SINGLE_INDEX.md"
+    },
+    {
+      "label": "Independent exact-source proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/independent-review.json"
+    },
+    {
+      "label": "Independent fraction and original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/0422809b83cf435221cc69fc4ddca1ed359df9cd/research/a398769/reviews/2026-12-08-evening/independent-controls.json"
+    }
+  ]
+}
