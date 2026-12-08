@@ -1,0 +1,187 @@
+{
+  "actual_word": {
+    "C_mod_N": 151,
+    "J": 5757,
+    "M": 14348907,
+    "N": 243,
+    "P": 59049,
+    "a": 6,
+    "centered_weaker_condition_residue": 3502845,
+    "eta_mod_M": 5419311,
+    "full_divisor_passes": false,
+    "inclusive_threshold": 734,
+    "left_index": 210,
+    "length": 727,
+    "positive_original_word": 135,
+    "short_rows_for_actual_J": [
+      {
+        "W": -10846062,
+        "abs_W_lt_M": true,
+        "q": 1,
+        "u": 5419311,
+        "v": -92
+      },
+      {
+        "W": 7005690,
+        "abs_W_lt_M": true,
+        "q": 2,
+        "u": -3510285,
+        "v": 59
+      }
+    ],
+    "units_position": 516,
+    "v3_n_over_three": 8
+  },
+  "common_denominator_base_cases": [
+    {
+      "A": 47574408,
+      "L0": 2854464480,
+      "X": 6564731184,
+      "Y": -8271323181,
+      "certified_precision": 17,
+      "common_gcd": 9,
+      "d": 60,
+      "denominator_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "first_fraction": "45588411/19822670",
+      "k": 3,
+      "protected_denominator_factor": 1982267,
+      "protected_factor_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "reduced_denominator_for_log_10": 19822670,
+      "reduced_denominator_for_log_ratio": 317162720,
+      "second_fraction": "-919035909/317162720",
+      "t": 1,
+      "termwise_examples": [
+        {
+          "J": 5757,
+          "a": 6,
+          "formal_v3_m": 8,
+          "full_reduced_denominator": 628701193486240,
+          "full_reduced_numerator": 10643799464436690184743,
+          "full_threshold": 734,
+          "guaranteed_precision_if_relaxed": 19,
+          "physical": true,
+          "relaxed_passes": false,
+          "s": 516,
+          "termwise_denominator": 628701193486240,
+          "termwise_numerator": 10643799464436690184743,
+          "v3_numerator": 10
+        },
+        {
+          "J": 67884,
+          "a": 3,
+          "formal_v3_m": 10,
+          "full_reduced_denominator": 628701193486240,
+          "full_reduced_numerator": 9732608058007620995319,
+          "full_threshold": 29,
+          "guaranteed_precision_if_relaxed": 10,
+          "physical": false,
+          "relaxed_passes": true,
+          "s": 6171,
+          "termwise_denominator": 628701193486240,
+          "termwise_numerator": 9732608058007620995319,
+          "v3_numerator": 10
+        }
+      ]
+    },
+    {
+      "certified_precision": 52,
+      "denominator_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "k": 9,
+      "protected_denominator_factor": 654876810234389579957029,
+      "protected_factor_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "reduced_denominator_for_log_10": 13097536204687791599140580,
+      "reduced_denominator_for_log_ratio": 13411877073600298597519953920,
+      "t": 2
+    },
+    {
+      "certified_precision": 159,
+      "denominator_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "k": 27,
+      "protected_denominator_factor": 91999637470582048401012699128776470066532523088395150265087792558230992461905039,
+      "protected_factor_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "reduced_denominator_for_log_10": 18399927494116409680202539825755294013306504617679030053017558511646198492381007800,
+      "reduced_denominator_for_log_ratio": 37173925715618991167951661153648629141119380725169841127920240357710594222344189194639769600,
+      "t": 3
+    },
+    {
+      "certified_precision": 482,
+      "denominator_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "k": 81,
+      "protected_denominator_factor": 12900676203002573511230770148154399244088118566214085331369271397904039536594306241331629739275333700254351542926050050016851440021024664746478894250491474913586508626939380291869563375968448851137842854197142785104189769803264012550450295434449366582419,
+      "protected_factor_sixth_power_exceeds_3_to_s_plus_ten": true,
+      "reduced_denominator_for_log_10": 361218933684072058314461564148323178834467319853994389278339599141313107024640574757285632699709343607121843201929401400471840320588690612901409039013761297580422241554302648172347774527116567831859599917519997982917313554491392351412608272164582264307732000,
+      "reduced_denominator_for_log_ratio": 470278195115442210486028667226968115092389042999261584159583506923118180430699649722705589158818954611073861490848701358054149440061441424393324019826815699388522140100798964039182014279906120852441501361816110058182479127313893821436526130842359400199744118695662357288002256896000,
+      "t": 4
+    }
+  ],
+  "exceptional_prime_cancellation_control": {
+    "J": 3,
+    "a": 3,
+    "fully_reduced_sum": 9477,
+    "kind": "synthetic rational pair, not Pad\u00e9 coefficients",
+    "quadratic_denominator": 49,
+    "s": 0,
+    "x": "9/7",
+    "z": "-108/49"
+  },
+  "full_threshold_surrogate_control": {
+    "K": 29,
+    "M": 7625597484987,
+    "children": [
+      {
+        "J": 58020234626913,
+        "prefix_mod_3M": 12266649716991,
+        "s": 4581330649266
+      },
+      {
+        "J": 141901806961770,
+        "prefix_mod_3M": 4641052232004,
+        "s": 12206928134253
+      }
+    ],
+    "exact_delta_mod_M": 4641052231935,
+    "first_J": 69,
+    "first_a": 3,
+    "first_full_surrogate_residue": 4641052232004,
+    "first_s": 6,
+    "genuine_prefix_depth": 2,
+    "genuine_prefix_mod_3H": 6,
+    "next_a": 29,
+    "next_delta_mod_3M": 0
+  },
+  "large_degree_arithmetic": {
+    "all_integer_degrees_from": 4096,
+    "common_growth_upper_bound": 196,
+    "first_degree_in_asymptotic_bound": 243,
+    "initial_logarithmic_denominator_comparisons": [
+      3,
+      9,
+      27,
+      81
+    ]
+  },
+  "surrogate_controls": {
+    "actual_C_first_residue": 151,
+    "first_J": 5757,
+    "first_a": 6,
+    "first_eta_star_residue": 8922156,
+    "interpretation": "Variable surrogate eta; no original-word passing claim.",
+    "next_M": 2153693963075557766310747,
+    "next_lifts": [
+      {
+        "J": 195457947,
+        "W_at_q_one": 0,
+        "a": 18,
+        "eta_star_mod_Mb": 678967608591236128883046,
+        "s": 13855566
+      },
+      {
+        "J": 353295924,
+        "W_at_q_one": 0,
+        "a": 18,
+        "eta_star_mod_Mb": 678967608591236286721023,
+        "s": 28204473
+      }
+    ]
+  }
+}

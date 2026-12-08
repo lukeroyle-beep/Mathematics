@@ -1,0 +1,35 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "isolated-index-review",
+  "cycle": "controller-d1c57e70b2ca4939bfc21d7fb266fd40",
+  "review_event": "controller-d1c57e70b2ca4939bfc21d7fb266fd40:review-1",
+  "reviewed_at": "2026-12-08T20:17:00.173090+00:00",
+  "source_baseline": "1f683de9bde0c5e5119bc119d7c0475b3dbffc2d",
+  "parent_tree_before_review": "5a116ae28553cbd49aabd5ff5b946a49542f3d0c",
+  "files_sha256": {
+    "SINGLE_INDEX.md": "03864659d741a5e4a764425b5b680b7637957dc34a2029a237b16e563e0c2871",
+    "check_joint_integrals.py": "8d7f64fdb0ba130ad4e834700d8b4ae04274c70d48566800119b541e3a9fc463",
+    "controls.json": "9bacc2c491dc03454d44fab9d9649cfe1c1bd8fd7d75056d990ba84350705ed7",
+    "independent_controls.py": "4b9492035a93128750df994e9348c2fe37245f849ed03cb18741d3938046bd11",
+    "independent-controls.json": "b64b2d81baa09d335ecc6e9165b8fc98362ee7d1fbad41bac3104ef0d27095ac"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-08/CANDIDATE_GAPS.md": "072e23f9a9844f237878d63c3274a3692ea1d66d07dcec6c5bec263bad7495bb",
+    "research/a398769/reviews/2026-12-07-evening/FIXED_INDEX.md": "a947caddba83596d8f3bdeff289d49c9fbb20f5055b74443dcffced638121664",
+    "research/a398769/reviews/2026-12-07/PURE_POWER.md": "56ed76ee9de764adf1711bc3807a84f284b626c9f6b8d791d54a3e5bf30752e1"
+  },
+  "checks": [
+    "Read the morning source and both original-word reductions at the baseline commit. The morning integral explicitly sets d_j=lcm(1,...,j), d_0=1, proves integral coefficients, consecutive real ratio separation and the stated 3-adic precision. Independently verified the corrected GitHub morning source link resolves to the same Git blob.",
+    "The same units-based position gives 9m=10^L-1+18*10^s. The digit product times digit sum equals 3^(K+1), so equality at v3(m)=K passes. The signed reduction gives precisely the relaxed equivalence v3(m)>=3a-1 iff v3(F)>=3a+1. J is physical with the stated two endpoints and residue modulo 11. The relaxed criterion is necessary for a full pass.",
+    "Expanded the integral coefficients independently by repeated cubic convolution. Negative primitive powers cancel using the endpoint factors. The central coefficient lies between 282^k and 540^k. Substitution t=2+9u gives the 6k+2 minus logarithmic valuation bound, and the real interval gives the (15/47)^k normalized errors and the strict signs. For k>=3 the proven S is positive and both reduced rational denominators are units at three.",
+    "Termwise clearance forces the positive integer above P*y^2 whereas its guaranteed 3-power has exponent T=min(3a+1,S+2). Optimizing in the same a yields T-(2a-2)<=S/3+10/3. The nonzero consecutive morning forms give the displayed lower bound on the reduced denominator. Independently verified the inequalities on 81/3^(2/3), 33135/21952>36/25 and the 4032 factor; the final exponential upper bound is below one and decreasing from k=4096. The small degree splice uses 6*4095+2=24572<2*12288-2. These are limitations on a guaranteed height comparison.",
+    "At p outside 2,3,5,11, the only tie permitting loss of the quadratic denominator has v_p(w)=2v_p(y). Up to d=v_p(y) lost powers, multiplication by p^(2d) and the unit denominators gives the displayed quadratic congruence. The protected factor c follows without factoring y. Exact independent algebra gives c^6>3^(S+10) at the four named degrees, excluding the size comparison even on the fully reduced rational at those degrees. The artificial pair 9/7 and -108/49 at a=3,J=3 demonstrates real cross-term cancellation in the absence of the approximation hypotheses.",
+    "Literal construction of the 727-digit word reproduces v3(m)=8 against K=734. The degree-three rational approximants, termwise numerator and exact threshold attainment at the exterior position 6171 agree with the independent reconstruction. The original product-times-sum positive control is 135. Both source scripts reproduce their retained JSON byte-for-byte in ordinary and optimized Python."
+  ],
+  "limitations": [
+    "No isolated original survivor is excluded by the uniform denominator-height theorem alone. Fully reduced sums can behave differently from termwise clearing; across arbitrary degrees the protected part and balanced primes at the same a,J require separate estimates.",
+    "The four-degree complete reduction result concerns the guaranteed precision of this integral family. A signed test at one physical position can reject a candidate even when the positive numerator is large. The exterior arithmetic control is not a decimal word at that length.",
+    "The original single-nine problem and the full {3,9} and {5,7} gates remain open, PR #36 is partial, and one of five milestones has been earned."
+  ]
+}

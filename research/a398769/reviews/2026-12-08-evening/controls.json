@@ -1,0 +1,49 @@
+{
+  "A": 47574408,
+  "alpha": "45588411/19822670",
+  "arithmetic_positive": 135,
+  "beta": "-919035909/317162720",
+  "degree": 3,
+  "examples": [
+    {
+      "E": 39499433720344987191,
+      "K": 29,
+      "a": 3,
+      "combined_denominator": 628701193486240,
+      "guaranteed_if_passing": 10,
+      "length": 25,
+      "m_or_formal_valuation": 6,
+      "physical": true,
+      "position": 15,
+      "termwise_denominator": 628701193486240,
+      "v3_E": 8
+    },
+    {
+      "E": 10643799464436690184743,
+      "K": 734,
+      "a": 6,
+      "combined_denominator": 628701193486240,
+      "guaranteed_if_passing": 19,
+      "length": 727,
+      "m_or_formal_valuation": 8,
+      "physical": true,
+      "position": 516,
+      "termwise_denominator": 628701193486240,
+      "v3_E": 10
+    },
+    {
+      "E": 9732608058007620995319,
+      "K": 29,
+      "a": 3,
+      "combined_denominator": 628701193486240,
+      "guaranteed_if_passing": 10,
+      "length": 25,
+      "m_or_formal_valuation": 10,
+      "physical": false,
+      "position": 6171,
+      "termwise_denominator": 628701193486240,
+      "v3_E": 10
+    }
+  ],
+  "s": 17
+}
