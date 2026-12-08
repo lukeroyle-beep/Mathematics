@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-08-canonical-position-and-gap",
+  "title": "A new gap bound for deep cancellations in single-nine words",
+  "status": "reviewed",
+  "summary": "For single-nine lengths L = 3^a minus 2, the unique preliminary position at a = 27 lies outside every rational exclusion interval from the last review. A separate residue-modulo-eleven test excludes every placement at that length. Independent reconstruction of the original word by modular concatenation gives v3(n/3) = 29 at the sole candidate. A new growing block of ternary digits restricts all deep cancellations. If two exponents a < b each reach valuation at least three times their own exponent minus one, then for a at least 10000 the larger must exceed 2.02 times the smaller. Every full pass would meet that weaker condition. The argument leaves isolated exceptions open. The next assignment targets a single candidate using simultaneous rational approximations. One of five proof milestones is earned (20%).",
+  "source_revision": "1f683de9bde0c5e5119bc119d7c0475b3dbffc2d",
+  "evidence": [
+    {
+      "label": "Canonical position, growing ternary block and effective spacing proof",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/CANDIDATE_GAPS.md"
+    },
+    {
+      "label": "Independent exact-source mathematical review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/independent-review.json"
+    },
+    {
+      "label": "Independent original-word, convergent and rational-integral checks",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/independent-controls.json"
+    }
+  ]
+}

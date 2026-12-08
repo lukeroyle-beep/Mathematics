@@ -1,0 +1,21 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "candidate-digits",
+  "cycle": "controller-3585677de57a40ea8e195707112eb8e4",
+  "review_event": "controller-3585677de57a40ea8e195707112eb8e4:review-1",
+  "reviewed_at": "2026-12-08T08:14:10.457925+00:00",
+  "source_revision": "1f683de9bde0c5e5119bc119d7c0475b3dbffc2d",
+  "mathematical_review_sha256": "15e926308956e9f326fcffd74953a764fbe4b35db644a120ebf5703cf3e4b2d1",
+  "finding_sha256": "6ec8a4a2df3d838f0b0560440df218d838f6cd81ef917772e6d4a6c93d3cb311",
+  "evidence_sha256": "957318cbc844c04b312d3c14b4ff9fa519df63e923777131139a0a781fc285f4",
+  "checks": [
+    "Fetched every reviewed proof, code, control, and the mathematical receipt independently from GitHub at this exact commit. All six base64 payloads matched the local reviewed files byte for byte. Both inherited mathematical dependencies matched their preceding pinned revision.",
+    "The proof distinguishes the physically selected preliminary candidate from a candidate meeting the signed full block. The named length has a separate fixed-index obstruction and an original decimal valuation check.",
+    "The effective pair-spacing theorem concerns physically positioned words satisfying the inclusive relaxed valuation threshold at both exponents. A single isolated exception and the other milestone obligations remain open.",
+    "The decision resolves the claimed prior question, preserves the actual index, inclusive full threshold and unsolved cases, and assigns a single-index proof route with a quantitative stopping test."
+  ],
+  "decision_sha256": "0bedc615520ec486f0daac9f7718cca853135ca58c155009380a6ef508b56db5",
+  "event": "088f588ac7934db6e70a9ba55f33cc819c8d5136e71666e1253bb88443e6cfc1",
+  "scope": "Reviewed next reasoning assignment at the same position and the same source revision."
+}

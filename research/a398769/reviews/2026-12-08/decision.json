@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-08-canonical-gap-disposition",
+  "event": "088f588ac7934db6e70a9ba55f33cc819c8d5136e71666e1253bb88443e6cfc1",
+  "action": "reason",
+  "rationale": "The a = 27 example disproves an implication from the preliminary position alone. The mod-eleven test excludes it before the signed test, so it does not disprove a rational-interval implication under the stronger hypotheses. The growing block and integer linear forms give an effective constraint on pairs. Subtraction was essential to remove one logarithm, leaving the first isolated candidate unresolved. The next proof must retain the quadratic correction and operate on one physical index.",
+  "next_question": "For a single physical candidate with a at least three, try simultaneous rational approximations to the 3-adic logarithms of 10 and 11/200 and the square of the first logarithm. Use the new exact expression at precision 3a+1, preserving the factor 3^(2a-2), the bound on J, its residue modulo eleven and the same original position. Construct a nonzero integer combination and compare its ordinary size to its guaranteed power-of-three divisor. Record the explicit height shortfall if the determinant or denominators prevent exclusion. Allow relaxed survivors to fail later at the inclusive original threshold. Do not substitute another pair-spacing improvement or a larger table for an isolated-candidate argument.",
+  "specification": null,
+  "finding": "2026-12-08-canonical-position-and-gap",
+  "wait_for": [],
+  "source_revision": "1f683de9bde0c5e5119bc119d7c0475b3dbffc2d",
+  "evidence": [
+    {
+      "label": "Canonical position, growing ternary block and effective spacing proof",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/CANDIDATE_GAPS.md"
+    },
+    {
+      "label": "Independent exact-source mathematical review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/independent-review.json"
+    },
+    {
+      "label": "Independent original-word, convergent and rational-integral checks",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/1f683de9bde0c5e5119bc119d7c0475b3dbffc2d/research/a398769/reviews/2026-12-08/independent-controls.json"
+    }
+  ]
+}
