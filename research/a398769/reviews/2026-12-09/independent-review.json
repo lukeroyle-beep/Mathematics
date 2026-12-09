@@ -1,0 +1,34 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "primitive-denominator-review",
+  "cycle": "controller-48793f8333614d3297eacd5b2e5e855e",
+  "review_event": "controller-48793f8333614d3297eacd5b2e5e855e:review-1",
+  "reviewed_at": "2026-12-09T08:11:46.196857+00:00",
+  "source_baseline": "0422809b83cf435221cc69fc4ddca1ed359df9cd",
+  "parent_tree_before_review": "ec37dcb6e8a693769ce3e70de4f7c5bd93bc17d3",
+  "files_sha256": {
+    "REDUCED_SUM.md": "2f479f6ae9d3f8c50f5068c729e626258d1b340c250b72ad56668e9aaa6de5b3",
+    "check_reduced.py": "3be2949ee3d51d1644f0f255e4180ffd9ec3b837507e58330d76dbc141eb7950",
+    "controls.json": "d05d9f71689800510254e56938dc0c6d7264a7f36b70fdc1be18d10a0e58b100",
+    "independent_controls.py": "8f16b62a17fa7d253c88acf91056736b274220ae56cb00b5401b9254413f03e5",
+    "independent-controls.json": "974758ccffd235a44f4c95de7c89bfa088fea8ecceb806d7ff0bdb831b51d6f3"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-08-evening/SINGLE_INDEX.md": "03864659d741a5e4a764425b5b680b7637957dc34a2029a237b16e563e0c2871",
+    "research/a398769/reviews/2026-12-08-evening/check_joint_integrals.py": "8d7f64fdb0ba130ad4e834700d8b4ae04274c70d48566800119b541e3a9fc463",
+    "research/a398769/reviews/2026-12-07/PURE_POWER.md": "56ed76ee9de764adf1711bc3807a84f284b626c9f6b8d791d54a3e5bf30752e1"
+  },
+  "checks": [
+    "Checked the inherited original digit divisor, 3-adic approximation precisions and real error estimates from their pinned sources. For every physical index the strict size test on the positive primitive numerator implies failure of the inclusive divisibility threshold.",
+    "Independently derived the affine denominator by comparing the reduced intercept and slope prime by prime. Dividing common content gives the exact full factor at primes dividing the slope, and the single CRT residue accounts for all further reductions at the same position. Independent complete-cancellation controls at 2, 5, 7 and 11 distinguish the shifted balance conditions.",
+    "Proved v2(A)=k by the unique minimum term, the common 2k bound for the 5- and 11-parts by the reduced polynomial modulo each prime, and the first 2-part bound by rescaling the endpoint integral. On the binary degrees only one integral term attains valuation minus floor(log2(2k)); Lucas parity gives the exact retained 2-power. At a good prime between k and 2k the two integral residues are minus 18 and plus 27 times the same coefficient, which protects the full quadratic power.",
+    "Independently proved strict monotonicity from degree five using the positive first interval, the signed second interval, their error ratio below one sixth, and consecutive central-coefficient growth. Two small fully reduced numerators would give a nonzero integer divisible by 3^min(T_i,T_j), against the real interval once both degrees are at least a. Verified the constants 2210*27*45<242^2*47 and 200>3^4. This counts degrees for a fixed word.",
+    "Independently rederived the degree 3 through 31 fixed factors for a=6 from reduced intercept and slope denominators; the smallest is 125740238697248. All 29 exceed 393. Using a separate cubic convolution and rational primitives, found Farey neighbors 1408434461/83 and 6261594170/369 for the degree-32 error enclosure. They have determinant one and denominator sum 452; thus every subsequent degree fails the proposed size criterion at s=516. The original decimal digits give v3(m)=8, below 734. Both checkers reproduce both JSON files in ordinary and optimized Python.",
+    "Verified the consecutive canonical index step and original R=900m identity, with j=-1 interpreted in the 3-adic unit group. The linear coefficient gives a+d, quadratic order is at least 2a+2 and higher orders exceed a+d for a>=4. Recovered the signed opposite parent units in all four branches and the necessary parent congruence through 2a+2. Original words at positions 57 and 516 produce the actual branch j=17 and summand units 1 and 7 modulo 9. The first unsupported implication is the uniform upper bound on the actual signed tie residual."
+  ],
+  "limitations": [
+    "There can still be one exceptional high degree or intermediate degrees with a small numerator at another physical candidate. The single 727-digit certificate concerns the method and is not a new universal exclusion.",
+    "A parent satisfying the necessary signed conditions could still yield an unusually deep child. The all-length result, both full digit-family gates and any change to the milestone score remain open."
+  ]
+}
