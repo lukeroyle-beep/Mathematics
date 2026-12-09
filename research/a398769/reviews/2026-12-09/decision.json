@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-signed-lift-disposition",
+  "event": "7eda94a7cbbc837656a1cca6b2796bcd5f00582d67d9e498d2d6976ac05579a9",
+  "action": "reason",
+  "rationale": "The exact denominator identifies which factors survive at every position and which cancel only at a common residue class. Real separation and common 3-adic precision leave at most one successful degree in the whole upper range. The canonical length-727 word gives a verified case where even the best choice of degree cannot produce a size certificate, though direct digits reject it. The exact residual transition now gives a necessary signed predecessor block for an unusually deep child. This works with the full original divisibility threshold and gives a direct target for an isolated candidate.",
+  "next_question": "Use the actual four-way canonical position lift and the signed predecessor congruence to test whether a tie in the two transition terms can persist to the inclusive original threshold. Track the normalized error at the selected child, including the branch with a negative unit exponent. Seek a uniform bound or a concrete state that defeats the proposed invariant. Distinguish a formal state from an actual decimal word. Keep the same position in every test and address an isolated exceptional exponent as well as consecutive exponents.",
+  "specification": null,
+  "finding": "2026-12-09-complete-denominator-and-signed-lift",
+  "wait_for": [],
+  "source_revision": "7b595625f3709bf4340bde58327bf5499c3842b3",
+  "evidence": [
+    {
+      "label": "Complete denominator and signed predecessor proof",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/REDUCED_SUM.md"
+    },
+    {
+      "label": "Independent exact-source proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/independent-review.json"
+    },
+    {
+      "label": "Independent fraction and original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/independent-controls.json"
+    }
+  ]
+}

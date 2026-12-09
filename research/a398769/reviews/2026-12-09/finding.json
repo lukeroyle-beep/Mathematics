@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-09-complete-denominator-and-signed-lift",
+  "title": "A limit on the size test and a signed condition on the preceding word",
+  "status": "reviewed",
+  "summary": "For words of threes with one nine and length L = 3^a minus 2, the review derived the exact denominator after adding all three fractions at the same position. At a fixed word, at most one approximation degree k at or above the larger of 5 and a can produce a numerator small enough to rule out the word by size. Degrees with 3k at most a cannot do so. For the known 727-digit word with the nine at position 516, exact denominators rule out degrees 3 through 31, and one rational interval rules out every higher degree. The original digits still exclude this word directly: its valuation is 8 against a required 734. For a parent exponent a of at least 4, a possible exception at the next exponent also forces a condition on its parent. The preceding canonical word must have one specific valuation and sign for the actual move of the nine. The next review will test whether the higher signed digits can bound this cancellation at all lengths. One of five proof milestones is earned (20%).",
+  "source_revision": "7b595625f3709bf4340bde58327bf5499c3842b3",
+  "evidence": [
+    {
+      "label": "Complete denominator and signed predecessor proof",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/REDUCED_SUM.md"
+    },
+    {
+      "label": "Independent exact-source proof review",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/independent-review.json"
+    },
+    {
+      "label": "Independent fraction and original-digit controls",
+      "url": "https://github.com/lukeroyle-beep/Mathematics/blob/7b595625f3709bf4340bde58327bf5499c3842b3/research/a398769/reviews/2026-12-09/independent-controls.json"
+    }
+  ]
+}

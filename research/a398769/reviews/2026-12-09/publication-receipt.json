@@ -1,0 +1,49 @@
+{
+  "audience": {
+    "external_visitors": 0,
+    "groups": 0,
+    "owner_private": true,
+    "owners": 1
+  },
+  "content_sha256": "6e70e079c13ce1638ac2317b8de630eb46b0041af04c91c4e3343aef9f576971",
+  "cycle": "controller-48793f8333614d3297eacd5b2e5e855e",
+  "data_revision": "11a68360e5d167b1ba7fa901f26c519cf7d1d559de9f252ad72d525cb5b4b11c",
+  "deployment_id": "appgdep_6b190dc96bb08191be4aaf6c4417401f",
+  "native_deployment": {
+    "env_set_revision": 0,
+    "failure_message": null,
+    "has_mcp": false,
+    "id": "appgdep_6b190dc96bb08191be4aaf6c4417401f",
+    "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+    "provider_deployment_id": "release---6b0fe770e7e88191a66cee2a4705693b",
+    "screenshot_asset_pointer": null,
+    "status": "succeeded",
+    "title": "A398769 Research",
+    "type": "publish",
+    "updated_at": "2026-12-09T08:14:13.337305+00:00",
+    "url": "https://a398769-research.luke-royle.chatgpt.site",
+    "version_id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_06a07593c86c819199e0d152b094c18c"
+  },
+  "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+  "saved_version": {
+    "archive_storage": {
+      "archive_format": "tar",
+      "content_hash": "sha256:dc756af6692631b51b41106093f7ec704d117220c28743c497de65f549f9b035",
+      "file_count": 101,
+      "sediment_file_id": "file_00000000719c82108b97cc65362fde38",
+      "size_bytes": 1290240
+    },
+    "deployment_id": "appgdep_6b190dc96bb08191be4aaf6c4417401f",
+    "id": "appgprj_6b0fe2005e4c8191982e890b4127db58~appgver_06a07593c86c819199e0d152b094c18c",
+    "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+    "screenshot_url": null,
+    "source": {
+      "commit_sha": "037be5a410dc09d3dc4b34ff333c35d93841efa2"
+    },
+    "version_number": 16
+  },
+  "source_commit": "037be5a410dc09d3dc4b34ff333c35d93841efa2",
+  "status": "succeeded",
+  "url": "https://a398769-research.luke-royle.chatgpt.site",
+  "version": 16
+}

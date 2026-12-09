@@ -1,0 +1,17 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "primitive-denominator-review",
+  "cycle": "controller-48793f8333614d3297eacd5b2e5e855e",
+  "review_event": "controller-48793f8333614d3297eacd5b2e5e855e:review-1",
+  "reviewed_at": "2026-12-09T08:12:59.952611+00:00",
+  "source_revision": "7b595625f3709bf4340bde58327bf5499c3842b3",
+  "mathematical_review_sha256": "fe5a6dcf688c15cc4b0473f7e7c6ecf3db2ab6b3f075c482c3d970131667b5f4",
+  "finding_sha256": "da20fdfc078af61d0d157d9f157d2fb892c37b77ea6bb430ed898ab228aa2980",
+  "evidence_sha256": "bd8acabc6fd209eac1ae8f5c4fdb0b8f69aed833a92cdf2445ce84e4a2951cf4",
+  "checks": [
+    "Fetched the six artifacts from GitHub at the pinned source commit. Each base64 payload and Git blob identity matched the exact independently reviewed local bytes. The five scientific artifact digests and mathematical receipt were rechecked after publication.",
+    "The sanitized finding states the high-degree and low-degree obstructions at a fixed word. It separates 29 finite denominator certificates from the single infinite Farey-tail exclusion. It preserves the original 727-digit valuation, the necessary signed predecessor restriction and the unearned milestone."
+  ],
+  "scope": "Exact finding reviewed for private Site delivery."
+}
