@@ -1,0 +1,233 @@
+{
+  "forced_itinerary": {
+    "C_mod81": 70,
+    "control_type": "symbolic forced path, not an observed rare word",
+    "lambda_mod81": 64,
+    "two_symbolic_cycles": [
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 2,
+        "branch": 17,
+        "depth": 1,
+        "state": 7
+      },
+      {
+        "after_shift_mod3": 1,
+        "after_shift_order": 0,
+        "branch": -1,
+        "depth": 2,
+        "state": 2
+      },
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 1,
+        "branch": 8,
+        "depth": 3,
+        "state": 4
+      },
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 1,
+        "branch": -1,
+        "depth": 4,
+        "state": 1
+      },
+      {
+        "after_shift_mod3": 1,
+        "after_shift_order": 0,
+        "branch": 26,
+        "depth": 5,
+        "state": 11
+      },
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 2,
+        "branch": 8,
+        "depth": 6,
+        "state": 7
+      },
+      {
+        "after_shift_mod3": 1,
+        "after_shift_order": 0,
+        "branch": -1,
+        "depth": 7,
+        "state": 2
+      },
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 1,
+        "branch": 8,
+        "depth": 8,
+        "state": 4
+      },
+      {
+        "after_shift_mod3": 0,
+        "after_shift_order": 1,
+        "branch": -1,
+        "depth": 9,
+        "state": 1
+      },
+      {
+        "after_shift_mod3": 1,
+        "after_shift_order": 0,
+        "branch": 26,
+        "depth": 10,
+        "state": 11
+      }
+    ]
+  },
+  "high_branch": [
+    {
+      "admissible_max_decimal_digits": 8,
+      "inverse_decimal_digits": 119,
+      "n": 9,
+      "ordinary_interval_excluded": true,
+      "quadratic_needed": true,
+      "selection_scope": "conditional high branch, not the actual canonical transition at this parent"
+    },
+    {
+      "admissible_max_decimal_digits": 26,
+      "inverse_decimal_digits": 351,
+      "n": 27,
+      "ordinary_interval_excluded": true,
+      "quadratic_needed": true,
+      "selection_scope": "conditional high branch, not the actual canonical transition at this parent"
+    }
+  ],
+  "original_and_formal": {
+    "actual": [
+      {
+        "K": 84,
+        "a": 4,
+        "length": 79,
+        "m_val": 6,
+        "pass": false,
+        "position": 66
+      },
+      {
+        "K": 247,
+        "a": 5,
+        "length": 241,
+        "m_val": 8,
+        "pass": false,
+        "position": 57
+      },
+      {
+        "K": 734,
+        "a": 6,
+        "length": 727,
+        "m_val": 8,
+        "pass": false,
+        "position": 516
+      }
+    ],
+    "actual_transitions": [
+      {
+        "branch": -1,
+        "child_valuation": 8,
+        "correction_unit_mod_9": 8,
+        "orders_before_dividing_by_three": [
+          0,
+          0
+        ],
+        "parent": 4,
+        "physical_selector_trit": 1
+      },
+      {
+        "branch": 17,
+        "child_valuation": 8,
+        "correction_unit_mod_9": 7,
+        "orders_before_dividing_by_three": [
+          1,
+          1
+        ],
+        "parent": 5,
+        "physical_selector_trit": 0
+      }
+    ],
+    "formal_controls": [
+      {
+        "formal_terminal_m_valuation": 733,
+        "passes_valuation": false
+      },
+      {
+        "formal_terminal_m_valuation": 734,
+        "passes_valuation": true
+      },
+      {
+        "formal_terminal_m_valuation": 735,
+        "passes_valuation": true
+      }
+    ],
+    "formal_scope": "Positive integral residuals preserve selected branches and seven suffix digits; the altered seed is not the original word."
+  },
+  "positive_control": 135,
+  "quotient_cases": [
+    {
+      "last_digit_excludes": true,
+      "length": 4
+    },
+    {
+      "last_digit_excludes": true,
+      "length": 13
+    },
+    {
+      "bands": [
+        {
+          "empty": true,
+          "first_q_mod101": 35,
+          "positions": [
+            0,
+            20
+          ]
+        },
+        {
+          "empty": true,
+          "first_q_mod101": 25,
+          "positions": [
+            21,
+            41
+          ]
+        },
+        {
+          "empty": true,
+          "first_q_mod101": 81,
+          "positions": [
+            42,
+            60
+          ]
+        }
+      ],
+      "length": 61
+    },
+    {
+      "bands": [
+        {
+          "empty": true,
+          "first_q_mod101": 91,
+          "positions": [
+            0,
+            242
+          ]
+        },
+        {
+          "empty": true,
+          "first_q_mod101": 33,
+          "positions": [
+            243,
+            485
+          ]
+        },
+        {
+          "empty": true,
+          "first_q_mod101": 25,
+          "positions": [
+            486,
+            726
+          ]
+        }
+      ],
+      "length": 727
+    }
+  ]
+}

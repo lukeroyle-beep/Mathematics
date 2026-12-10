@@ -1,0 +1,34 @@
+{
+  "accepted": true,
+  "independent": true,
+  "reviewer": "signed-residual-review",
+  "cycle": "controller-cd79e49754f94e79914df80fa2d8909f",
+  "review_event": "controller-cd79e49754f94e79914df80fa2d8909f:review-1",
+  "reviewed_at": "2026-12-09T20:12:42.409869+00:00",
+  "source_baseline": "7b595625f3709bf4340bde58327bf5499c3842b3",
+  "parent_tree_before_review": "8b68423afcfb7f544ef3eae667291b2d97651c4f",
+  "files_sha256": {
+    "SIGNED_LIFT.md": "176a48eeb73f11536f3d52a7fc619292c1c16401da869eeccd11a54f4c842c57",
+    "check_lift.py": "095320070ac30cadb4beb2d16a0e06a8ba85a425a960d64f5111c79ab543751a",
+    "controls.json": "dfc1548d422b9c3005e16bd2dc32e6de1393af052d66e1df345537166619fd3f",
+    "independent_controls.py": "a4efbf1abe33e43f2d5dd0a5e8af7ab329ed1a8879dd7fe9f42320641cb2c2c2",
+    "independent-controls.json": "06c0f72a97c9c90c17fe5719019d411769cebfc3e8057e487dc74b83d0e11634"
+  },
+  "inherited_sources_sha256": {
+    "research/a398769/reviews/2026-12-09/REDUCED_SUM.md": "2f479f6ae9d3f8c50f5068c729e626258d1b340c250b72ad56668e9aaa6de5b3",
+    "research/a398769/reviews/2026-12-08/CANDIDATE_GAPS.md": "072e23f9a9844f237878d63c3274a3692ea1d66d07dcec6c5bec263bad7495bb",
+    "research/a398769/reviews/2026-12-07-evening/FIXED_INDEX.md": "a947caddba83596d8f3bdeff289d49c9fbb20f5055b74443dcffced638121664"
+  },
+  "checks": [
+    "Independently recovered the normalized original-word recurrence and the integrality test for each physical branch. The two lifts in residue class one differ by exactly the next period and the physical cutoff is inclusive on s=A/9 for the negative branch. Positions are multiples of three, so the two exterior residues cannot be selected.",
+    "Each permitted residue-class branch maps bijectively onto the 3-adic integers. Iterating preserves every physical branch after an initial change by 3^h times a unit-variable. The original a=4,5,6 decimal words and their full divisors give valuations 6,8,8. Two independent exact controls, in both ordinary and optimized Python, preserve the numerical branch path 66,57,516 and seven decimal suffix digits but attain the formal terminal orders 733,734,735, including equality. They change the true seed and do not preserve every observed signed unit.",
+    "For Z=(J-eta)/A, direct subtraction yields the same selector with additive digits -1,10,21,32. The zero comparison path cycles through the integer states 7,2,4,1,11 after its first step. The ordinary position invariant distinguishes the two trit-one lifts. Taking differences proves the exact a-2 common steps and signed exit equivalence at v3(m)>2a. The stronger starting condition gives the exact exit valuations via C=70 mod81; I computed that residue via modular powers independently of the logarithm series. This is a conditional implication for future physical words and cannot by itself rule out an isolated starting word.",
+    "For arbitrary length and any position, D=3^(L+3)(L+2) is three times the actual digit-product-times-digit-sum divisor. If coprime to ten, its inverse gives the quotient residue modulo the common decimal suffix. On each of at most three bands, the real interval has width strictly smaller than the period, and the final exact power-of-ten check is necessary and sufficient including both endpoints. Independently checked all three bands at L=727 and the mixed-prime length L=61, plus 2 and 5 obstruction controls.",
+    "Independently reread Bugeaud and Laurent, Corollary 2 (printed page 5) and its lower-bound-only heights and weighted exponent definition on page 4. Verified principal units, multiplicative independence, dominance of rational heights and positive exponents for both endpoint applications. At interior p/q the pinned polynomial proof counts precisely the contributing roots and controls their field degrees and heights; the increased free height 4L/(Cq D) is admissible. Substitution gives 324*144<50000 and 432*169<100000; 13+2 log H<=13 sqrt(H) for H>=1. These provide effective fixed positive-width proportional exclusion neighborhoods, with unproved positions remaining.",
+    "On the upper branch, M=81N*3^(27N), d is the actual parent position with 0<=d<=N-3, and the selected position passes precisely when the reduced inverse equals 10^(N-2)+18*10^d. This lies below M. The inverse cube formula follows in the 3-adic units from divisibility of M^3 by the next modulus. Both named inverses exceed their entire intervals; separately verified dropping the quadratic term would give the wrong lift at both named N. Both proof code files reproduce their exact JSON byte-for-byte with and without optimization."
+  ],
+  "limitations": [
+    "Formal terminal states and the zero comparison trajectory are not passing decimal words. The signed necessary conditions, universal quotient test at an individual length, and two named inverse checks leave a uniform bound for the actual selected word open.",
+    "No worker search, exclusion endpoint extension, closure of either full digit family or second milestone follows."
+  ]
+}
