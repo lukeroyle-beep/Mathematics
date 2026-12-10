@@ -7,11 +7,11 @@ This is a bounded trial of priorities inside the existing 08:00 and 20:00 Europe
 | Trial day | 08:00 lead | 20:00 lead |
 | --- | --- | --- |
 | 1 | Analytical: single-nine effective cutoff | Wider: mixed suffix plus independent divisibility |
-| 2 | Analytical: coprime two-five lift deadline | Alternative: rotation, eliminate the final start |
+| 2 | Analytical: coprime two-five lift deadline | Alternative: [fresh single-nine cutoff review](FRESH_PROOF_REVIEWS_20261210.md#first-alternative-lead-day-2-an-independent-attack-on-the-single-nine-cutoff) |
 | 3 | Analytical: single-nine physical index | Wider: mixed count/composition class |
 | 4 | Analytical: single-nine, try a genuinely different argument | Computational: one preregistered discriminator |
 | 5 | Analytical: coprime two-five lift deadline | Wider: test transfer to another mixed family |
-| 6 | Analytical: best remaining single-nine argument | Alternative: common-factor deficit or structural bypass |
+| 6 | Analytical: best remaining single-nine argument | Alternative: [shared reduction audit](FRESH_PROOF_REVIEWS_20261210.md#second-alternative-lead-day-6-map-a-shared-bottleneck-across-digit-families) |
 | 7 | Wider: beyond one nine in the {3,9} family | Independent verification, synthesis and next allocation |
 
 This assigns 6 analytical, 2 alternative, 1 computational, 4 wider, and 1 dedicated verification/synthesis lead (43/14/7/29/7 percent, rounded). These are slot shares, not proof progress or measured resource shares. Independent review remains mandatory for every substantive result. Computation may support another strand only when its result changes a stated proof decision and fits the existing worker budget.
