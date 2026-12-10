@@ -8,6 +8,10 @@ Codex thread heartbeat. The existing numerical LaunchAgent still checks every
 900 seconds. This document supersedes the manual reasoning/approval gates and
 obsolete model-call ceilings in CONTINUATION.md and historical receipts.
 
+## Current proof-focus trial
+
+Load [the seven-day proof-first allocation](PROOF_FIRST_TRIAL_20261210.md) at the beginning of each scheduled cycle while the trial is pending or active. Its MCP acceptance gate and review priorities do not change the standing limits or override pending evidence and ownership gates.
+
 ## Authority and limits
 
 The controller may choose research goals, inspect evidence, develop new arguments
