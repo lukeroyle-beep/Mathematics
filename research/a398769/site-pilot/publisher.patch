@@ -1,0 +1,297 @@
+diff --git a/.gitignore b/.gitignore
+index a0fc37c..8315ab9 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -7,2 +7,4 @@ node_modules/
+
+ .openai/import.lock
++
++/dist/
+diff --git a/.openai/hosting.json b/.openai/hosting.json
+index ea79db1..d0be7f4 100644
+--- a/.openai/hosting.json
++++ b/.openai/hosting.json
+@@ -1,6 +1,6 @@
+ {
+   "project_id": "appgprj_6b0fe2005e4c8191982e890b4127db58",
+-  "static": {
+-    "directory": "dist"
+-  }
++  "capabilities": [
++    "mcp"
++  ]
+ }
+diff --git a/AUTOMATIC_UPDATES.md b/AUTOMATIC_UPDATES.md
+index ab9e5f9..facfb27 100644
+--- a/AUTOMATIC_UPDATES.md
++++ b/AUTOMATIC_UPDATES.md
+@@ -20,5 +20,14 @@ persistent credential to work around a missing capability.
+    Failure is a blocked import, not permission to widen allowlists. New job
+    templates require reviewed importer logic and tests before publication.
+-4. Run `python3 -B scripts/prepare-update.py`. It reads status, receipts and the
++4. Update the existing dashboard sources under `dashboard/`. Keep reviewed private
++   proof assets under `dashboard/reviews/`. Run `python3 -B scripts/prepare-update.py`.
++   Add `--review-evidence DIR` for a completed review whose receipts are still
++   in the current turn's evidence directory. The importer checks their hashes
++   against the existing supervisor ledger. Missing receipts produce unknowns.
++   Publication time comes from the last recorded successful native deployment
++   and can only appear in a subsequent snapshot. The build embeds the dashboard
++   and the read-only MCP endpoint in one owner-guarded Worker. Verify the saved
++   owner email digest against the sole owner in the native access policy before
++   packaging. If ownership, tests or identity checks fail, stop the publication. It reads status, receipts and the
+    observed supervisor record, imports immutable evidence and the snapshot,
+    then runs the Python and Node suites. Its final JSON contains `dataRevision`
+@@ -30,5 +39,7 @@ persistent credential to work around a missing capability.
+    repeated local import; it does not establish that a prior publish succeeded.
+ 6. For changed content, obtain a fresh source-write credential through Sites.
+-   Keep it only in memory and the helper's hidden stdin. Package using the
++   On macOS, launch the Sites helper with `COPYFILE_DISABLE=1` so tar omits
++   filesystem sidecars. Run the pilot archive check before the native save.
++   Keep the credential only in memory and the helper's hidden stdin. Package using the
+    source helper with the existing project, the opening result, `commands: []`
+    (checks already passed) and an archive path outside the checkout. Publish
+diff --git a/DATA.md b/DATA.md
+index c667592..db65b5a 100644
+--- a/DATA.md
++++ b/DATA.md
+@@ -16,5 +16,5 @@ The only accepted runtime is the inspected A398769 directory embedded in the imp
+ All validation finishes before any output changes. A failed read or validation returns a nonzero exit and preserves the last-good snapshot. The importer checks bounded file sizes, no symlink inputs, known revision/job/state allowlists, GMT/BST observation parsing, future timestamp rejection, receipt envelope hashes, producer/verifier linkage, matching provenance/specification hashes, complete ordered input lists, expected row counts and privacy-safe mathematical fields. These are integrity checks of retained independently verified computations, not a fresh replay of their arithmetic. The Site explicitly labels that limit.
+
+-Outputs are `dist/data/mac-snapshot.json`, original safe mathematical certificate/receipt envelopes in `dist/evidence/`, and a sanitised runtime observation with hashes. Hostnames, paths, process IDs, service fingerprints, resource logs, credentials, raw runtime configuration and model event details are omitted. `dataRevision` hashes the source observation, verified receipt summaries and optional closed database snapshot; `importedAt` does not itself change that revision. The mathematical research record stays pinned to canonical main separately from the active runtime source revision.
++Outputs are `dashboard/data/mac-snapshot.json`, original safe mathematical certificate/receipt envelopes in `dashboard/evidence/`, and a sanitised runtime observation with hashes. Hostnames, paths, process IDs, service fingerprints, resource logs, credentials, raw runtime configuration and model event details are omitted. `dataRevision` hashes the source observation, verified receipt summaries and optional closed database snapshot; `importedAt` does not itself change that revision. The mathematical research record stays pinned to canonical main separately from the active runtime source revision.
+
+ To update the hosted Site, import, validate and publish the resulting static Site version through the supported Sites source-helper and private deployment workflow. Reloading or pressing Refresh only fetches the last published snapshot; it cannot read the Mac directly or republish it. The Site should show the producer timestamp, last import and browser fetch time separately. A new import must be published before visitors can fetch it. Neither import nor refresh grants authority for research execution.
+diff --git a/README.md b/README.md
+index 6157d01..818a1a0 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # A398769 Research
+
+-Private ChatGPT Site for Luke. Buildless HTML, CSS and JavaScript; no application dependencies, research controls or model calls. Production assets are exclusively in `dist/`. The ChatGPT Sites owner-only access policy provides authentication; do not change the audience.
++Private ChatGPT Site for Luke. HTML, CSS and JavaScript bundled into a Sites Worker; no application dependencies, research controls or model calls. Dashboard sources are in `dashboard/`. The publisher builds the private Worker in `dist/server/`. The ChatGPT Sites owner-only access policy provides authentication; do not change the audience.
+
+ ## Research provenance
+@@ -9,5 +9,5 @@ Canonical main was fetched and confirmed as `bd164ed8afd487a0af5a0a9a1a9bc8bc19f
+ Published but unmerged PR #33 at `4ef2ea806947f0540f2720372ee17257315a262f` is distinctly labelled. It contains six-batch reconciliation, the reviewed 1561 threshold addendum and continuation evidence. Runtime implementation `26705f52e33bf0f5883342468c7faf6fc8f0ccee` is separately identified. New runtime observations never promote mathematical milestones.
+
+-`research-audit.json` is the reviewed content source, mirrored to `dist/data/research.json`. Research edits require renewed source/claim checks. The Site does not fetch mutable GitHub main to change its verdict automatically. Exact links remain pinned to inspected revisions. The original statement is linked to OEIS A398769, whose internal record confirms the digit-1 conjecture. mathlib is linked at its recorded dependency revision.
++`research-audit.json` is the reviewed content source, mirrored to `dashboard/data/research.json`. Research edits require renewed source/claim checks. The Site does not fetch mutable GitHub main to change its verdict automatically. Exact links remain pinned to inspected revisions. The original statement is linked to OEIS A398769, whose internal record confirms the digit-1 conjecture. mathlib is linked at its recorded dependency revision.
+
+ ## Validate and preview
+@@ -31,11 +31,11 @@ Rubric `solution-milestones-v1` has five equal solution-level milestones. Initia
+ Retain `.openai/hosting.json` and its exact project ID. Reuse the existing Site; never create another to publish updates.
+
+-1. Import any newer runtime observation, run the tests and review any research-content changes.
++1. Run `python3 -B scripts/prepare-update.py` to import reviewed inputs, rebuild the Worker and run both test suites.
+ 2. Through the Sites connector obtain the current owner-only access state and a short-lived source-repository credential for this same project.
+-3. Run the Sites `site-workflow.mjs --project-id <ID>` helper from this checkout with a TTY. After its hidden-stdin prompt, provide one JSON object containing `credential`, `commands: []` and an absolute `archivePath` outside the checkout. Credentials must stay in session memory and stdin, never source, files, command arguments or logs.
++3. On macOS set `COPYFILE_DISABLE=1` for this command. Run the Sites `site-workflow.mjs --project-id <ID>` helper from this checkout with a TTY. After its hidden-stdin prompt, provide one JSON object containing `credential`, `commands: []` and an absolute `archivePath` outside the checkout. Credentials must stay in session memory and stdin, never source, files, command arguments or logs.
+ 4. Pass the helper's exact `project_id`, `commit_sha` and unchanged archive to `save_site_version`; deploy that saved version with `deploy_private_site_version`. Poll only a nonterminal deployment. A successful response supplies the production URL.
+ 5. Check the published experience if browser access is available. Do not change access policy or bypass sign-in to test.
+
+-The supported helper is supplied by the Sites plugin; read the installed Sites SKILL.md for the current path and workflow. The manifest declares static output `dist`; no environment secrets or private tunnel is required.
++The supported helper is supplied by the Sites plugin; read the installed Sites SKILL.md for the current path and workflow. The manifest declares the MCP capability; the publisher builds the Worker at `dist/server/index.js`; no environment secrets or private tunnel is required.
+
+ No scheduler, research queue, worker limits, paid services or subscriptions are changed by this Site. All testing fixtures and QA artifacts stay outside `dist/`.
+diff --git a/dist/app.js b/dist/app.js
+index cf87680..6d4b6d8 100644
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -1,3 +1,4 @@
+-import {london,progress,freshness,workingLabel,queueLabel,reasoningLabel,validateSnapshot,escapeHtml as e} from './core.js';
++import {london,freshness,workingLabel,queueLabel,reasoningLabel,validateSnapshot,escapeHtml as e} from './core.js';
++import {milestoneScore,researchStatus} from './research-status.js';
+ const MAIN='bd164ed8afd487a0af5a0a9a1a9bc8bc19f36234', REVIEWED='4ef2ea806947f0540f2720372ee17257315a262f';
+ const base=`https://github.com/lukeroyle-beep/Mathematics/blob/${MAIN}/`;
+@@ -42,5 +43,5 @@ function renderResearch(data){
+  research=data;
+  const assessment={milestones:data.milestones||[],resolution:data.resolution};
+- const score=progress(assessment);
++ const score=milestoneScore(assessment);
+  byId('percent').textContent=score.percent===null?'Awaiting assessment':score.percent+'%';
+  byId('progress-fill').style.width=(score.percent||0)+'%';
+@@ -82,5 +83,10 @@ function jobSummary(job){return `<p class="label">${e(job.strand||'Shared worker
+ function renderAutonomy(){
+  const a=snapshot?.autonomy;
+- content('autonomy',`<article class="panel"><p class="eyebrow">Research supervision</p><h3>${e(reasoningLabel(snapshot,Date.now(),disconnected))}</h3>${a?`<p class="metadata">Observed ${e(london(a.observedAt))}<br>Review cadence: ${e(a.cadenceSeconds/60)} minutes<br>Last started: ${e(london(a.lastStartedAt))}<br>Last completed: ${e(london(a.lastCompletedAt))}<br>Next review target: ${e(london(a.nextReviewAt))}</p><p class="muted">A review target is a schedule, not a guarantee of execution. A completed supervisor turn is not a verified mathematical result.</p>`:'<p>No supervisor observation has been imported.</p>'}${links(snapshot?.reasoningLane?.evidence)}</article>`);
++ const status=researchStatus(snapshot,research);
++ const receipt=status.lastVerifiedReview;
++ const completed=receipt ? london(receipt.completedAt) + ' · ' + receipt.findingId : 'Unknown';
++ const publication=status.latestVerifiedSitePublication;
++ const published=publication ? london(publication.publishedAt) + ' (v' + publication.version + ')' : 'Unknown';
++ content('autonomy',`<article class="panel"><p class="eyebrow">Research supervision</p><h3>${e(reasoningLabel(snapshot,Date.now(),disconnected))}</h3>${a?`<p class="metadata">Observed ${e(london(a.observedAt))}<br>Review cadence: ${e(a.cadenceSeconds/60)} minutes<br>Independently verified review: ${e(completed)}<br>Latest evidenced Site publication at snapshot preparation: ${e(published)}<br>Last started: ${e(london(a.lastStartedAt))}<br>Supervisor finished: ${e(london(a.lastCompletedAt))}<br>Next review target: ${e(london(a.nextReviewAt))}</p><p class="muted">A review target is a schedule, not a guarantee of execution. A completed supervisor turn is not a verified mathematical result.</p>`:'<p>No supervisor observation has been imported.</p>'}${links(snapshot?.reasoningLane?.evidence)}</article>`);
+  const labels={proposed:'Proposed research',under_review:'Under review',reviewed:'Reviewed research note',verified_finite:'Finite-result note',rejected:'Rejected approach'};
+  content('findings',(a?.findings||[]).map(f=>`<article class="panel"><h3>${e(f.title)}</h3>${badge(labels[f.status])}<p>${e(f.summary)}</p>${links(f.evidence)}<p class="metadata">Source ${e(f.sourceRevision.slice(0,12))}</p></article>`).join('')||'<p class="muted">No new research notes are recorded. Runtime computations and their verifier receipts remain listed separately.</p>');
+diff --git a/dist/core.js b/dist/core.js
+index 009ebb1..14e7d1b 100644
+--- a/dist/core.js
++++ b/dist/core.js
+@@ -34,5 +34,5 @@ export function queueLabel(snapshot) {
+   return snapshot.queuedJobs.length ? `${snapshot.queuedJobs.length} jobs queued at observation` : 'No job queued';
+ }
+-export function validateSnapshot(value,previous=null) {
++export function validateSnapshot(value,previous=null,now=Date.now()) {
+   const date=v=>v===null || (typeof v==='string' && Number.isFinite(Date.parse(v)) && /(?:Z|[+-]\d\d:\d\d)$/.test(v));
+   const refs=items=>Array.isArray(items)&&items.every(x=>x&&typeof x==='object'&&typeof x.label==='string'&&typeof (x.href||x.url)==='string');
+@@ -40,5 +40,5 @@ export function validateSnapshot(value,previous=null) {
+   if(!date(value.producedAt)) throw Error('Invalid producer timestamp.');
+   if(!value.importedAt||!date(value.importedAt)) throw Error('Missing import time.');
+-  if(value.producedAt&&Date.parse(value.producedAt)>Date.now()+60000) throw Error('Producer time is in the future.');
++  if(value.producedAt&&Date.parse(value.producedAt)>now+60000) throw Error('Producer time is in the future.');
+   if(value.freshnessPolicyVersion===2) {
+     const c=value.publicationCadenceSeconds;
+@@ -50,5 +50,5 @@ export function validateSnapshot(value,previous=null) {
+     const a=value.autonomy,states=['scheduled','running','deferred','attention_required','stopped','commissioning'];
+     if(!states.includes(a.state)||!a.observedAt||!date(a.observedAt)||!Number.isInteger(a.cadenceSeconds)||a.cadenceSeconds!==value.publicationCadenceSeconds||!date(a.lastStartedAt)||!date(a.lastCompletedAt)||!date(a.nextReviewAt)||!Array.isArray(a.findings)||a.findings.length>100)throw Error('Invalid supervisor observation.');
+-    if(Date.parse(a.observedAt)>Date.now()+60000)throw Error('Future supervisor observation.');
++    if(Date.parse(a.observedAt)>now+60000)throw Error('Future supervisor observation.');
+     if(previous?.autonomy?.observedAt&&Date.parse(a.observedAt)<Date.parse(previous.autonomy.observedAt))throw Error('Older supervisor observation rejected.');
+     const ids=new Set();
+diff --git a/package.json b/package.json
+index 034cca4..e401c91 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1 @@
+-{"name":"a398769-research","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","preview":"python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"}}
++{"name":"a398769-research","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","preview":"python3 -m http.server 4173 --bind 127.0.0.1 --directory dashboard"}}
+diff --git a/qa/README.md b/qa/README.md
+index 95b5a4e..a7af4df 100644
+--- a/qa/README.md
++++ b/qa/README.md
+@@ -7,5 +7,5 @@ python3 qa/server.py --port 4174
+ ```
+
+-Open `http://127.0.0.1:4174/`. Static HTML/CSS/JS and research content come from the actual `dist/` directory. Only `/data/mac-snapshot.json` is replaced by a clearly synthetic fixture; `/__qa__/evidence.json` identifies it. No files in `dist/` are written and no runtime/control/job access occurs. Nothing under `qa/` is included in the static deployment archive.
++Open `http://127.0.0.1:4174/`. Static HTML/CSS/JS and research content come from the actual `dashboard/` directory. Only `/data/mac-snapshot.json` is replaced by a clearly synthetic fixture; `/__qa__/evidence.json` identifies it. No files in `dist/` are written and no runtime/control/job access occurs. Nothing under `qa/` is included in the static deployment archive.
+
+ Change `qa/scenario.txt` to exactly one of:
+@@ -23,3 +23,3 @@ Use the Site's **Use published snapshot** button (`clear-import`) after changing
+ For the disconnected-retention case, first select `fresh`, use **Use published snapshot**, and confirm the synthetic record loaded. Then select `disconnected` and press **Refresh snapshot** without clearing. The previous observation and its producer timestamp should remain while the banner becomes disconnected/stale and current activity becomes unknown. Reload at the same 4174 origin to verify persistence. The 4174 localStorage is separate from the 4173 preview and hosted Site origins.
+
+-All fixture tasks/evidence/data revisions say QA or synthetic. Never run this server as a published application; deploy only `dist/` through the existing static hosting workflow.
++All fixture tasks/evidence/data revisions say QA or synthetic. Never run this server as a published application; deploy only `dist/` through the existing private hosting workflow.
+diff --git a/qa/audit-local.py b/qa/audit-local.py
+index 6818b62..9bdeb22 100644
+--- a/qa/audit-local.py
++++ b/qa/audit-local.py
+@@ -7,5 +7,5 @@ def run(args):
+  r=subprocess.run(args,cwd=ROOT,capture_output=True,text=True)
+  return {'command':args,'exitCode':r.returncode,'stdout':r.stdout,'stderr':r.stderr}
+-paths=sorted(p for sub in ('dist','scripts','tests','.openai') for p in (ROOT/sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
++paths=sorted(p for sub in ('dashboard','scripts','tests','.openai') for p in (ROOT/sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+ paths += [ROOT/p for p in ('package.json','README.md','DATA.md','research-audit.json')]
+ hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+@@ -19,6 +19,6 @@ def walk(o):
+  elif isinstance(o,list):
+   for v in o:walk(v)
+-for p in (ROOT/'dist/data').glob('*.json'):walk(json.loads(p.read_text()))
+-js=(ROOT/'dist/app.js').read_text()
++for p in (ROOT/'dashboard/data').glob('*.json'):walk(json.loads(p.read_text()))
++js=(ROOT/'dashboard/app.js').read_text()
+ links += [f'https://github.com/lukeroyle-beep/Mathematics/blob/{MAIN}/'+s for s in re.findall(r"ref\('([^']+)'",js)]
+ link_errors=[];checked=0
+@@ -32,13 +32,13 @@ for u in sorted(set(links)):
+  elif u.startswith('evidence/'):
+   checked+=1
+-  if not (ROOT/'dist'/u).is_file():link_errors.append([u,'missing local evidence'])
++  if not (ROOT/'dashboard'/u).is_file():link_errors.append([u,'missing local evidence'])
+ privacy=[]
+ pattern=re.compile(r'/Users/|/private/|Mac-mini\.local|192\.168\.|10\.0\.|api[_-]?key|credential|bearer|token|research_pids|service_fingerprints|ha_body_sha256|fixture|test-data',re.I)
+-for p in (ROOT/'dist').rglob('*'):
++for p in (ROOT/'dashboard').rglob('*'):
+  if p.is_file() and pattern.search(p.read_text()):privacy.append(str(p.relative_to(ROOT)))
+ R=lambda a:7*624000**61*(a+20)**122
+ constants={'1561_base':3**1561>R(1561),'1560_fails':3**1560<=R(1560),'1555_fails':3**1555<=R(1555),'monotonic_step':3*1581**122>1582**122,'finite_remainder':len(range(31,1561,6))==255}
+-research=json.loads((ROOT/'dist/data/research.json').read_text());snapshot=json.loads((ROOT/'dist/data/mac-snapshot.json').read_text())
+-result={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stateIdentifier':fingerprint,'sourceHashes':hashes,'tests':[run(['npm','test']),run(['python3','-m','unittest','discover','-s','tests','-p','test_import_snapshot.py']),run(['node','--check','dist/app.js']),run(['node','--check','dist/core.js'])],'links':{'unique':len(set(links)),'checkedExactRevisionOrLocal':checked,'errors':link_errors},'privacyMatches':privacy,'thresholdChecks':constants,'content':{'strandShares':[s['effort'] for s in research['strands']],'topics':[t['id'] for t in research['topics']],'experiments':[x['id'] for x in research['experiments']],'milestones':[(m['id'],m['verified']) for m in research['milestones']],'researchMirrorIdentical':json.loads((ROOT/'research-audit.json').read_text())==research},'snapshot':{'producedAt':snapshot['producedAt'],'importedAt':snapshot['importedAt'],'dataRevision':snapshot['dataRevision'],'verifiedBatches':snapshot['counts']['verifiedBatches'],'queuedJobs':snapshot['queuedJobs']}}
++research=json.loads((ROOT/'dashboard/data/research.json').read_text());snapshot=json.loads((ROOT/'dashboard/data/mac-snapshot.json').read_text())
++result={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stateIdentifier':fingerprint,'sourceHashes':hashes,'tests':[run(['npm','test']),run(['python3','-m','unittest','discover','-s','tests','-p','test_import_snapshot.py']),run(['node','--check','dashboard/app.js']),run(['node','--check','dashboard/core.js'])],'links':{'unique':len(set(links)),'checkedExactRevisionOrLocal':checked,'errors':link_errors},'privacyMatches':privacy,'thresholdChecks':constants,'content':{'strandShares':[s['effort'] for s in research['strands']],'topics':[t['id'] for t in research['topics']],'experiments':[x['id'] for x in research['experiments']],'milestones':[(m['id'],m['verified']) for m in research['milestones']],'researchMirrorIdentical':json.loads((ROOT/'research-audit.json').read_text())==research},'snapshot':{'producedAt':snapshot['producedAt'],'importedAt':snapshot['importedAt'],'dataRevision':snapshot['dataRevision'],'verifiedBatches':snapshot['counts']['verifiedBatches'],'queuedJobs':snapshot['queuedJobs']}}
+ (ROOT/'qa/audit-local-evidence.json').write_text(json.dumps(result,indent=2)+'\n')
+ print(json.dumps({k:v for k,v in result.items() if k not in ('sourceHashes','tests')},indent=2))
+diff --git a/qa/server.py b/qa/server.py
+index ddf3406..db0086d 100644
+--- a/qa/server.py
++++ b/qa/server.py
+@@ -16,5 +16,5 @@ def iso(value):return value.isoformat().replace('+00:00','Z')
+
+ def fixture(scenario):
+-    base=json.loads((BASE/'dist/data/mac-snapshot.json').read_text())
++    base=json.loads((BASE/'dashboard/data/mac-snapshot.json').read_text())
+     now=dt.datetime.now(dt.timezone.utc)
+     observed=None if scenario=='missing-observation' else '2000-01-01T00:00:00Z' if scenario=='stale' else iso(now-dt.timedelta(seconds=20))
+@@ -38,5 +38,5 @@ def fixture(scenario):
+
+ class Handler(http.server.SimpleHTTPRequestHandler):
+-    def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(BASE/'dist'),**kwargs)
++    def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(BASE/'dashboard'),**kwargs)
+     def scenario(self):
+         value=(QA/'scenario.txt').read_text().strip()
+diff --git a/scripts/import-snapshot.py b/scripts/import-snapshot.py
+index 6329021..fdf9ae8 100644
+--- a/scripts/import-snapshot.py
++++ b/scripts/import-snapshot.py
+@@ -311,5 +311,5 @@ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--runtime',type=Path,default=ROOT,help='Only the inspected runtime directory is accepted.')
+-    parser.add_argument('--output',type=Path,default=BASE/'dist')
++    parser.add_argument('--output',type=Path,default=BASE/'dashboard')
+     args=parser.parse_args()
+     require(args.runtime.resolve()==ROOT.resolve(),'Only the inspected A398769 runtime is allowlisted')
+diff --git a/scripts/prepare-update.py b/scripts/prepare-update.py
+index 9dc1a5b..37ba585 100644
+--- a/scripts/prepare-update.py
++++ b/scripts/prepare-update.py
+@@ -1,4 +1,5 @@
+ #!/usr/bin/env python3
+ """Prepare and validate Site data; never obtain credentials or deploy."""
++import argparse
+ import fcntl
+ import importlib.util
+@@ -8,4 +9,6 @@ import subprocess
+ import sys
+
++from review_evidence import attach, receipt_dirs
++
+ BASE=Path(__file__).resolve().parent.parent
+ spec=importlib.util.spec_from_file_location('snapshot_import',BASE/'scripts/import-snapshot.py')
+@@ -20,4 +23,8 @@ def content_hash(directory):
+
+ def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--review-evidence', type=Path, help='Current review receipts before archival')
++    args=parser.parse_args()
++    dashboard=BASE/'dashboard'
+     # The supervising turn owns the wider publication lock; this prevents two
+     # local preparation processes from racing on the snapshot pointer.
+@@ -25,5 +32,7 @@ def main():
+         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+         snapshot,objects=m.build()
+-        changed=m.write_snapshot(snapshot,objects,BASE/'dist')
++        attach(snapshot, objects, m, receipt_dirs(BASE.parent, args.review_evidence), dashboard)
++        changed=m.write_snapshot(snapshot,objects,dashboard)
++        subprocess.run(['node','scripts/build-worker.mjs'],cwd=BASE,check=True)
+         subprocess.run(['node','--test',*[str(p) for p in sorted((BASE/'tests').glob('*.test.mjs'))]],cwd=BASE,check=True,stdout=sys.stderr)
+         subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','tests','-p','test*.py'],cwd=BASE,check=True,stdout=sys.stderr)
+diff --git a/tests/core.test.mjs b/tests/core.test.mjs
+index 368c91e..09fc810 100644
+--- a/tests/core.test.mjs
++++ b/tests/core.test.mjs
+@@ -1,5 +1,5 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {progress,freshness,workingLabel,queueLabel,reasoningLabel,validateSnapshot,london} from '../dist/core.js';
++import {progress,freshness,workingLabel,queueLabel,reasoningLabel,validateSnapshot,london} from '../dashboard/core.js';
+ const time=Date.parse('2026-12-02T09:20:00Z');
+ const s={schemaVersion:1,mode:'imported-snapshot',producedAt:'2026-12-02T09:12:55Z',importedAt:'2026-12-02T09:19:00Z',cadenceSeconds:900,staleAfterSeconds:2700,jobs:[],queuedJobs:[],counts:{verifiedBatches:0,queuedComputeJobs:0},evidence:[],workingNow:{},proposedTarget:null};
+diff --git a/tests/test_import_snapshot.py b/tests/test_import_snapshot.py
+index 953a914..0c1d45a 100644
+--- a/tests/test_import_snapshot.py
++++ b/tests/test_import_snapshot.py
+@@ -21,5 +21,5 @@ class ImportTests(unittest.TestCase):
+         self.write_status()
+         for name in ('overlap-small.json','overlap-small-verify.json'):
+-            shutil.copyfile(src/'dist/evidence'/name,self.root/'results'/name)
++            shutil.copyfile(src/'dashboard/evidence'/name,self.root/'results'/name)
+         shutil.copyfile(fixture/'overlap-small-spec.json',self.root/'specs/overlap-small.json')
+     def tearDown(self):self.tmp.cleanup()

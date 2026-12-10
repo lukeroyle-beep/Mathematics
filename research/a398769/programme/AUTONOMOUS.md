@@ -126,8 +126,9 @@ is not a universal proof. Preserve nonzero positive and original-predicate contr
 
 ## Automatic Site publication
 
-The current Site is static, so routine updates use its existing import/test/
-private-publication path. A server/storage rewrite is unnecessary for this loop.
+Use the existing Site publisher for routine updates. The private MCP pilot is
+installed in that publisher only after owner approval. When its manifest declares
+MCP, build and check its owner-guarded Worker as described in the Site checkout.
 Follow the Site checkout's AUTOMATIC_UPDATES.md (or current README/DATA guidance)
 and the Sites skill. Each cycle:
 
