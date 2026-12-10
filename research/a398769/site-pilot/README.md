@@ -10,17 +10,30 @@ the private publisher checkout or existing private evidence archive.
 ## What the tool reads
 
 The regular `scripts/prepare-update.py` importer validates the existing Mac snapshot.
-Its publisher-only receipt join adds two optional fields to that same snapshot
+Its publisher-only receipt join enriches that same snapshot
 before computing the content revision. A completed independent review requires a
 completed review invocation and controller run, an accepted independent decision
 receipt matching the ledger digest, the reviewed finding in the sanitized
 snapshot, and proof objects at the exact reviewed Git commit. The independent
-review's completion timestamp comes from that receipt. A private supplement has
+review's completion timestamp comes from that receipt. The most recent completed
+controller run has a separate time and verification status. An unverified
+successor retains an older review only while its receipt, finding and immutable
+proof bytes still validate. A private supplement has
 its own reviewed source commit and links when its proof bytes can be verified.
 The native successful deployment receipt is joined separately by digest, Site,
 version, deployment ID, content and source. Its timestamp describes the latest
 verified publication available **at build time**. A publication cannot attest to
-its own completion inside the archive being published.
+its own completion inside the archive being published. A publication receipt on
+its own leaves the served snapshot at the last genuine release.
+
+The whole-ledger digest guards a consistent local read. The served evidence
+contains the research fields read from that ledger. On a repeat preparation the
+publisher rebuilds using the acknowledged snapshot's publication annotation and
+requires both its data revision and its release content SHA-256 to match the
+validated native receipt before returning `no_change`. A change to the UI,
+Worker, owner binding, manifest or research inputs requires a fresh comparison
+and publication. The submitted archive's exact byte SHA-256 is checked and
+recorded separately in that release's receipt.
 
 The Worker serves the dashboard and reads its two packaged JSON assets in memory.
 The browser and tool share the freshness and milestone functions. The producer
@@ -69,7 +82,18 @@ the MCP capability provisions or refreshes the existing Site's own private plugi
    owner email. It checks the exact Worker and manifest, replays authorized and
    denied requests against the extracted module, compares every dashboard asset,
    checks dashboard/tool parity at two times and checks snapshot bytes after
-   calls. Identity headers in this test are fixtures.
+   calls. Identity headers in this test are fixtures. Preserve the printed
+   `archiveSha256` as `archive_sha256` in the receipt. After native success,
+   run the same command with `--receipt RECEIPT --prepared PREPARATION` before
+   recording it with the supervisor.
+
+To reproduce the refresh regression, run
+`python3 -B rehearse-refresh.py PRIVATE_STATIC_CHECKOUT SITES_PLUGIN/scripts/package-site.mjs`.
+It clones the Site into temporary storage with a fixture owner, creates an
+isolated ledger and proof repository, runs the normal publisher and packager,
+checks the extracted endpoint, and records and closes simulated successes using
+the supervisor. An optional `--evidence NEW_DIRECTORY` retains the two tested
+private archives and their hashes.
 
 ## Owner acceptance and rollback
 

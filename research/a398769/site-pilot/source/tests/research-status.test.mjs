@@ -19,6 +19,7 @@ function sample() {
     lastStartedAt:null,lastCompletedAt:null,nextReviewAt:null,findings:[
       {id:reviewed.findingId,title:'Reviewed fixture',summary:'Finite check',sourceRevision:revision,
         status:'reviewed',evidence:[{label:'Proof',url}]}]};
+  s.latestCompletedRun={completedAt:'2026-01-01T08:06:00Z',reviewStatus:'verified'};
   s.verifiedReview=structuredClone(reviewed);s.verifiedPublication=structuredClone(publication);
   return s;
 }
@@ -37,7 +38,7 @@ test('missing or malformed evidence has field-scoped unknowns', () => {
   const s=sample(), now=Date.parse(s.importedAt);
   for (const bad of [null, {}, {...s,counts:{}}, {...s,cadenceSeconds:1}]) {
     const out=researchStatus(bad,null,now);
-    assert.deepEqual(out,{observedAt:null,snapshotAgeSeconds:null,freshness:'unknown',lastVerifiedReview:null,
+    assert.deepEqual(out,{observedAt:null,snapshotAgeSeconds:null,freshness:'unknown',latestCompletedRun:null,lastVerifiedReview:null,
       verifiedMilestoneCount:null,latestVerifiedSitePublication:null});
   }
   for (const bad of [{}, {...reviewed,proofLinks:['file:///bad']}, {...reviewed,completedAt:'tomorrow'},
@@ -98,7 +99,7 @@ test('owner can list and call exactly one read-only tool; arguments cannot selec
     assert.equal(status.lastVerifiedReview.completedAt,reviewed.completedAt);
     assert.equal(status.observedAt,JSON.parse(before).producedAt);
     assert.deepEqual(status.latestVerifiedSitePublication,publication);
-    assert.deepEqual(Object.keys(status).sort(),['freshness','lastVerifiedReview','latestVerifiedSitePublication',
+    assert.deepEqual(Object.keys(status).sort(),['freshness','lastVerifiedReview','latestCompletedRun','latestVerifiedSitePublication',
       'observedAt','snapshotAgeSeconds','verifiedMilestoneCount'].sort());
     assert.equal(await (await request(site,'/data/mac-snapshot.json',owner)).text(),before);
   }
@@ -112,4 +113,13 @@ test('extra receipt and snapshot fields never enter the tool response',()=>{
   s.verifiedPublication.token='private-value'; s.autonomy.findings[0].summary='private-value';
   assert.deepEqual(researchStatus(s,assessment,now),expected);
   assert.ok(!JSON.stringify(expected).includes('private-value'));
+});
+
+test('newer unverified completion and older verified evidence have independent dates',()=>{
+  const s=sample(), now=Date.parse(s.importedAt);
+  s.latestCompletedRun={completedAt:'2026-01-01T08:14:00Z',reviewStatus:'unverified'};
+  s.autonomy.findings=[];
+  const out=researchStatus(s,assessment,now);
+  assert.deepEqual(out.latestCompletedRun,s.latestCompletedRun);
+  assert.deepEqual(out.lastVerifiedReview,reviewed);
 });

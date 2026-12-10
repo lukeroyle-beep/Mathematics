@@ -76,66 +76,103 @@ def private_proof(folder, decision_review, event, dist, read, repository):
     return None
 
 
-def review(db, snapshot, archives, dist, read, repository):
-    # A running review cannot hide or advance the last completed review.
+def checked_review(db, snapshot, folder, evidence, when, run, dist, read, repository):
+    event = evidence.get('review_event')
     row = db.execute("""
-        SELECT cr.cycle, cr.event, mi.reserved, mi.ended, run.ended AS finished
-        FROM controller_reviews cr JOIN model_invocations mi ON mi.event = cr.event
-        JOIN controller_runs run ON run.id = cr.cycle
-        WHERE mi.role = 'review' AND mi.state = 'completed' AND mi.ended IS NOT NULL
-          AND run.state = 'completed' AND run.ended IS NOT NULL
-        ORDER BY mi.ended DESC, cr.event DESC LIMIT 1
-    """).fetchone()
-    if not row:
+        SELECT mi.reserved, mi.ended, fd.payload FROM controller_reviews cr
+        JOIN model_invocations mi ON mi.event=cr.event
+        JOIN feedback_decisions fd ON fd.cycle=cr.cycle
+        WHERE cr.cycle=? AND cr.event=? AND mi.role='review' AND mi.state='completed'
+          AND mi.ended IS NOT NULL AND fd.review_sha256=?
+    """, (run['id'], event, receipt_digest(evidence))).fetchone()
+    if not row or not row['reserved'] <= when.timestamp() <= row['ended'] <= run['ended']:
         return None
-    decisions = dict(db.execute('SELECT review_sha256, payload FROM feedback_decisions WHERE cycle=?',
-                                (row['cycle'],)))
-    valid = []
+    decision = json.loads(row['payload'])
+    if evidence.get('decision_sha256') != receipt_digest(decision):
+        return None
+    record = db.execute('SELECT payload, payload_sha256, review_sha256 FROM controller_findings WHERE id=?',
+                        (decision['finding'],)).fetchone()
+    if not record or not record['review_sha256']:
+        return None
+    finding = json.loads(record['payload'])
+    ident, revision = finding['id'], finding['source_revision']
+    if not (re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}', ident) and re.fullmatch(r'[0-9a-f]{40}', revision)
+            and finding['status'] == 'reviewed' and ident == decision['finding']
+            and evidence.get('finding_sha256') == record['payload_sha256'] == receipt_digest(finding)
+            and revision == decision['source_revision'] == evidence['source_revision']
+            and finding['evidence'] == decision['evidence']):
+        return None
+    # The current supervisor export is bounded. Revalidate an older finding from
+    # its signed-off ledger payload even when it has rolled out of the visible list.
+    visible = next((f for f in (snapshot.get('autonomy') or {}).get('findings', []) if f['id'] == ident), None)
+    if visible and (visible['status'], visible['sourceRevision'], visible['evidence']) != ('reviewed', revision, finding['evidence']):
+        return None
+    prefix = REPO + revision + '/research/a398769/'
+    links = [item['url'] for item in finding['evidence']
+             if item['url'].startswith(prefix) and re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/[A-Za-z0-9_-]+\.(?:md|json|lean)', item['url'][len(prefix):])]
+    root = REPO + revision + '/'
+    blobs = {link: git_blob(repository, revision, link[len(root):]) for link in links}
+    if not all(blobs.values()) or not any(
+            link.endswith('/independent-review.json') and hashlib.sha256(blob).hexdigest() == evidence.get('mathematical_review_sha256')
+            for link, blob in blobs.items()):
+        return None
+    try:
+        supplement = private_proof(folder, evidence, event, dist, read, repository)
+    except (ValueError, KeyError, TypeError, OSError):
+        supplement = None
+    return {'findingId': ident, 'sourceCommit': revision, 'proofLinks': links, 'supplement': supplement,
+            'completedAt': when.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
+
+
+def reviews(db, snapshot, archives, dist, read, repository):
+    by_cycle = {}
     for folder, evidence in candidates(archives, 'decision-review.json', read):
-        payload = decisions.get(receipt_digest(evidence))
-        if not payload or evidence.get('accepted') is not True or evidence.get('independent') is not True:
-            continue
-        decision = json.loads(payload)
-        when = timestamp(evidence.get('reviewed_at'))
-        if not (evidence.get('review_event') == row['event'] and evidence.get('cycle') == row['cycle']
-                and evidence.get('decision_sha256') == receipt_digest(decision)
-                and row['reserved'] <= when.timestamp() <= row['ended'] <= row['finished']):
-            continue
-        finding = next((f for f in (snapshot.get('autonomy') or {}).get('findings', [])
-                        if f['id'] == decision.get('finding') and f['status'] == 'reviewed'), None)
-        if not finding:
-            continue
-        revision = finding['sourceRevision']
-        record = db.execute('SELECT payload, payload_sha256, review_sha256 FROM controller_findings WHERE id=?',
-                            (finding['id'],)).fetchone()
-        if not record or not record['review_sha256']:
-            continue
-        original = json.loads(record['payload'])
-        if not (evidence.get('finding_sha256') == record['payload_sha256'] == receipt_digest(original)
-                and original['source_revision'] == revision == decision['source_revision'] == evidence['source_revision']
-                and original['evidence'] == finding['evidence'] == decision['evidence']):
-            continue
-        prefix = REPO + revision + '/research/a398769/'
-        links = [item['url'] for item in finding['evidence']
-                 if item['url'].startswith(prefix) and re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/[A-Za-z0-9_-]+\.(?:md|json|lean)', item['url'][len(prefix):])]
-        if not links:
-            continue
-        # The ledger binds the review to the exact public proof tree, even when
-        # the working branch is now ahead. Never follow a branch or fetch a URL.
-        root = REPO + revision + '/'
-        blobs = {link: git_blob(repository, revision, link[len(root):]) for link in links}
-        if not all(blobs.values()) or not any(
-                link.endswith('/independent-review.json') and hashlib.sha256(blob).hexdigest() == evidence.get('mathematical_review_sha256')
-                for link, blob in blobs.items()):
-            continue
-        result = {'findingId': finding['id'], 'sourceCommit': revision, 'proofLinks': links,
-                  'completedAt': when.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
-        try:
-            result['supplement'] = private_proof(folder, evidence, row['event'], dist, read, repository)
-        except (ValueError, KeyError, TypeError, OSError):
-            result['supplement'] = None
-        valid.append((when, result))
-    return max(valid, key=lambda item: item[0])[1] if valid else None
+        if evidence.get('accepted') is True and evidence.get('independent') is True:
+            try:
+                when = timestamp(evidence.get('reviewed_at'))
+                by_cycle.setdefault(evidence['cycle'], []).append((when, folder, evidence))
+            except (KeyError, TypeError, ValueError):
+                continue
+    latest = None
+    runs = db.execute("SELECT id, ended FROM controller_runs WHERE state='completed' AND ended IS NOT NULL ORDER BY ended DESC, id DESC")
+    for run in runs:
+        is_latest = latest is None
+        if is_latest:
+            ended = dt.datetime.fromtimestamp(run['ended'], dt.timezone.utc)
+            latest = {'completedAt': ended.isoformat().replace('+00:00', 'Z'), 'reviewStatus': 'unverified'}
+        for when, folder, evidence in sorted(by_cycle.get(run['id'], []), key=lambda item: item[0], reverse=True):
+            try:
+                verified = checked_review(db, snapshot, folder, evidence, when, run, dist, read, repository)
+            except (ValueError, KeyError, TypeError, OSError):
+                continue
+            if verified:
+                if is_latest:
+                    latest['reviewStatus'] = 'verified'
+                return verified, latest
+    return None, latest
+
+
+def validate_publication(receipt, row):
+    native, saved = receipt['native_deployment'], receipt['saved_version']
+    if not (native['project_id'] == saved['project_id'] == receipt['project_id'] == PROJECT
+            and receipt['status'] == native['status'] == 'succeeded' and native['type'] == 'publish'
+            and native['id'] == receipt['deployment_id'] == saved['deployment_id'] == row['deployment_id']
+            and saved['version_number'] == receipt['version'] == row['version']
+            and native['version_id'] == saved['id'] and receipt['url'] == native['url'] == ORIGIN
+            and saved['source']['commit_sha'] == receipt['source_commit']
+            and re.fullmatch(r'[0-9a-f]{40}', receipt['source_commit'])
+            and receipt['data_revision'] == row['data_revision']
+            and receipt['content_sha256'] == row['content_sha256']):
+        raise ValueError('Native Site receipt does not match this release')
+    when = timestamp(native['updated_at'])
+    if when.timestamp() > row['updated']:
+        raise ValueError('Native publication time is later than receipt observation')
+    archive_hash = receipt.get('archive_sha256')
+    if native.get('has_mcp') is True and not re.fullmatch(r'[0-9a-f]{64}', archive_hash or ''):
+        raise ValueError('Missing exact MCP archive digest')
+    return {'publishedAt': when.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z'),
+            'version': row['version'], 'dataRevision': row['data_revision'],
+            'contentSha256': row['content_sha256'], 'archiveSha256': archive_hash}
 
 
 def publication(db, archives, read):
@@ -143,56 +180,42 @@ def publication(db, archives, read):
         SELECT * FROM controller_publications WHERE site_id=? AND state='succeeded'
         ORDER BY version DESC, updated DESC LIMIT 1
     """, (PROJECT,)).fetchone()
-    if not row:
-        return None
-    for _, receipt in candidates(archives, 'publication-receipt.json', read):
-        if receipt_digest(receipt) != row['receipt_sha256']:
-            continue
-        native, saved = receipt['native_deployment'], receipt['saved_version']
-        if not (native['project_id'] == saved['project_id'] == receipt['project_id'] == PROJECT
-                and receipt['status'] == native['status'] == 'succeeded' and native['type'] == 'publish'
-                and native['id'] == receipt['deployment_id'] == saved['deployment_id'] == row['deployment_id']
-                and saved['version_number'] == receipt['version'] == row['version']
-                and native['version_id'] == saved['id'] and native['url'] == ORIGIN
-                and saved['source']['commit_sha'] == receipt['source_commit']
-                and receipt['data_revision'] == row['data_revision']
-                and receipt['content_sha256'] == row['content_sha256']):
-            return None
-        when = timestamp(native['updated_at'])
-        if when.timestamp() > row['updated']:
-            return None
-        return {'publishedAt': when.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z'),
-                'version': row['version']}
+    if row:
+        for _, receipt in candidates(archives, 'publication-receipt.json', read):
+            if receipt_digest(receipt) == row['receipt_sha256']:
+                try:
+                    return validate_publication(receipt, row)
+                except (ValueError, KeyError, TypeError):
+                    return None
     return None
 
 
-def attach(snapshot, objects, importer, archives, dist):
-    snapshot.update(verifiedReview=None, verifiedPublication=None)
-    for_ref = next((x['href'] for x in snapshot['evidence'] if x['label'] == 'Sanitised Mac observation'), None)
-    if for_ref:
-        observation = json.loads(objects[for_ref.removeprefix('evidence/')])
-        path = importer.ROOT / 'state.sqlite3'
-        wal = path.with_name(path.name + '-wal')
-        expected = observation.get('databaseSha256')
-        if expected and not wal.exists():
-            def check_ledger():
-                importer.require(not wal.exists() and importer.sha(importer.read_bytes(path)) == expected,
-                                 'Receipt ledger changed during snapshot preparation')
-            check_ledger()
-            db = sqlite3.connect(path.as_uri() + '?mode=ro&immutable=1', uri=True)
-            db.row_factory = sqlite3.Row
-            try:
-                for key, reader in [('verifiedReview', lambda: review(db, snapshot, archives, dist, importer.read_bytes, importer.BASE.parent / 'a398769-campaign')),
-                                    ('verifiedPublication', lambda: publication(db, archives, importer.read_bytes))]:
-                    try:
-                        snapshot[key] = reader()
-                    except (KeyError, TypeError, ValueError):
-                        snapshot[key] = None
-            finally:
-                db.close()
-            check_ledger()
-    snapshot['dataRevision'] = importer.digest({k: v for k, v in snapshot.items()
-                                                if k not in {'importedAt', 'dataRevision'}})
+def attach(snapshot, importer, runtime, expected, archives, dist):
+    snapshot.update(verifiedReview=None, latestCompletedRun=None, verifiedPublication=None)
+    path = runtime / 'state.sqlite3'
+    wal = path.with_name(path.name + '-wal')
+
+    def check_ledger():
+        importer.require(expected and not wal.exists() and importer.sha(importer.read_bytes(path)) == expected,
+                         'Closed receipt ledger unavailable or changed during preparation')
+
+    check_ledger()
+    db = sqlite3.connect(path.as_uri() + '?mode=ro&immutable=1', uri=True)
+    db.row_factory = sqlite3.Row
+    try:
+        snapshot['verifiedReview'], snapshot['latestCompletedRun'] = reviews(
+            db, snapshot, archives, dist, importer.read_bytes, importer.BASE.parent / 'a398769-campaign')
+        importer.require(not db.execute("SELECT 1 FROM controller_publications WHERE site_id=? AND state='pending'", (PROJECT,)).fetchone(),
+                         'Reconcile pending Site publication before preparing a release')
+        acknowledged = publication(db, archives, importer.read_bytes)
+        if acknowledged:
+            snapshot['verifiedPublication'] = {k: acknowledged[k] for k in ('publishedAt', 'version')}
+        elif db.execute("SELECT 1 FROM controller_publications WHERE site_id=? AND state='succeeded'", (PROJECT,)).fetchone():
+            raise ValueError('Reconcile missing or invalid native publication receipt before publishing')
+    finally:
+        db.close()
+    check_ledger()
+    return acknowledged
 
 
 def receipt_dirs(workspace, current=None):

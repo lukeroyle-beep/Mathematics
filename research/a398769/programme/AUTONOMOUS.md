@@ -142,12 +142,15 @@ and the Sites skill. Each cycle:
 - Prepare the sanitized snapshot and findings, run the importer/Node checks, and
   compare its data revision and contentSha256 with the supervisor's publication
   ledger. Skip only the exact pair already acknowledged as successfully deployed.
-  UI changes may require publication even when the data is unchanged.
+  For an installed MCP pilot use the publisher's validated `publicationDecision`.
+  A receipt-only change preserves the last published bytes. UI changes may
+  require publication even when the research inputs are unchanged.
 - If a saved version/deployment is pending or the previous response was ambiguous,
   read that exact native deployment status before retrying. Keep the last good
   published version when import, test or deployment fails.
 - Package the exact pushed Site source through the Sites helper. Use the native
-  owner-private save/deploy operation. Record data revision, content SHA-256,
+  owner-private save/deploy operation. For the MCP pilot, validate the retained
+  exact archive SHA-256 against the receipt before recording it. Record data revision, content SHA-256,
   version, deployment ID and actual outcome with `supervisor record-publication`. Do not claim upload
   success from a Git push or local file write alone.
 - After terminal readback, call `supervisor close-publication --cycle ID

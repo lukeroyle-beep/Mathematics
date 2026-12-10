@@ -2,7 +2,7 @@
 // The builder supplies only the fixed Site assets and the private owner's email digest.
 const tool = {
   name: 'get_research_status',
-  description: 'Read the last receipt-backed review, proof links, milestone count, observation age and last known publication. Null means unknown.',
+  description: 'Read the latest completed run and its verification status, the last receipt-backed review, proof links, milestone count, observation age and last known publication. Null means unknown.',
   inputSchema: {type: 'object', properties: {}, additionalProperties: false},
   annotations: {readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false}
 };

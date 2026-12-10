@@ -14,17 +14,17 @@ const linksMatch = (links, check) => Array.isArray(links) && links.length > 0 &&
 
 function verifiedReview(snapshot, now) {
   const r = snapshot.verifiedReview;
-  if (!r || !validTime(r.completedAt, now) || !commit(r.sourceCommit) ||
+  if (!r || typeof r.findingId !== 'string' || !validTime(r.completedAt, now) || !commit(r.sourceCommit) ||
       !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(r.findingId)) return null;
   const finding = snapshot.autonomy?.findings?.find(f => f.id === r.findingId);
   const prefix = repo + r.sourceCommit + '/research/a398769/';
-  if (finding?.status !== 'reviewed' || finding.sourceRevision !== r.sourceCommit ||
+  if ((finding && (finding.status !== 'reviewed' || finding.sourceRevision !== r.sourceCommit)) ||
       !linksMatch(r.proofLinks, link => link.startsWith(prefix) && proofPath.test(link.slice(prefix.length)) &&
-        finding.evidence.some(ref => ref.url === link))) return null;
+        (!finding || finding.evidence.some(ref => ref.url === link)))) return null;
   const s = r.supplement;
   const supplement = s && commit(s.sourceCommit) && linksMatch(s.proofLinks, link => privateLink.test(link))
     ? {sourceCommit: s.sourceCommit, proofLinks: [...s.proofLinks]} : null;
-  return {findingId: finding.id, completedAt: r.completedAt, sourceCommit: finding.sourceRevision,
+  return {findingId: r.findingId, completedAt: r.completedAt, sourceCommit: r.sourceCommit,
     proofLinks: [...r.proofLinks], supplement};
 }
 
@@ -41,7 +41,7 @@ export function milestoneScore(research) {
 }
 
 export function researchStatus(snapshot, research, now = Date.now()) {
-  const output = {lastVerifiedReview: null, verifiedMilestoneCount: milestoneScore(research).count,
+  const output = {latestCompletedRun: null, lastVerifiedReview: null, verifiedMilestoneCount: milestoneScore(research).count,
     observedAt: null, snapshotAgeSeconds: null, freshness: 'unknown', latestVerifiedSitePublication: null};
   try {
     validateSnapshot(snapshot, null, now);
@@ -55,6 +55,12 @@ export function researchStatus(snapshot, research, now = Date.now()) {
     output.freshness = state.kind;
   }
   output.lastVerifiedReview = verifiedReview(snapshot, now);
+  const run = snapshot.latestCompletedRun;
+  if (run && validTime(run.completedAt, now) && ['verified', 'unverified'].includes(run.reviewStatus)) {
+    const validReview = output.lastVerifiedReview && Date.parse(output.lastVerifiedReview.completedAt) <= Date.parse(run.completedAt);
+    output.latestCompletedRun = {completedAt: run.completedAt,
+      reviewStatus: run.reviewStatus === 'verified' && validReview ? 'verified' : 'unverified'};
+  }
   const p = snapshot.verifiedPublication;
   if (p && validTime(p.publishedAt, now) && Number.isSafeInteger(p.version) && p.version > 0) {
     output.latestVerifiedSitePublication = {version: p.version, publishedAt: p.publishedAt};

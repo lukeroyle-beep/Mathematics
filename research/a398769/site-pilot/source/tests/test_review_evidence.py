@@ -30,7 +30,7 @@ class ReviewReceipts(unittest.TestCase):
         """)
         self.revision = 'a' * 40
         self.url = ev.REPO + self.revision + '/research/a398769/reviews/day/independent-review.json'
-        finding = {'id':'prior-finding','source_revision':self.revision,'evidence':[{'url':self.url}]}
+        finding = {'id':'prior-finding','status':'reviewed','source_revision':self.revision,'evidence':[{'url':self.url}]}
         self.snapshot = {'autonomy':{'findings':[dict(id=finding['id'], sourceRevision=self.revision,
                                                     status='reviewed', evidence=finding['evidence'])]}}
         decision = {'finding':finding['id'],'source_revision':self.revision,'evidence':finding['evidence']}
@@ -50,7 +50,7 @@ class ReviewReceipts(unittest.TestCase):
             if commit == (revision or self.revision) and name.endswith('/independent-review.json'):
                 return b'verified bytes'
         with patch.object(ev, 'git_blob', side_effect=immutable_object):
-            return ev.review(self.db, self.snapshot, [self.folder], self.folder, Path.read_bytes, self.folder)
+            return ev.reviews(self.db, self.snapshot, [self.folder], self.folder, Path.read_bytes, self.folder)
 
     def test_completion_is_receipt_time_during_active_successor(self):
         self.db.executescript("""
@@ -59,37 +59,54 @@ class ReviewReceipts(unittest.TestCase):
             INSERT INTO model_invocations VALUES ('active:review','review',180,null,'reserved');
         """)
         self.snapshot['canonicalRevision'] = 'b' * 40
-        result = self.read_review()
+        result, run = self.read_review()
+        self.assertEqual(run['reviewStatus'], 'verified')
         self.assertEqual(result['completedAt'],'1970-01-01T00:01:20Z')
         self.assertEqual(result['sourceCommit'],self.revision)
         self.assertEqual(result['proofLinks'],[self.url])
 
     def test_missing_malformed_tampered_and_unpinned_evidence(self):
-        self.assertIsNone(self.read_review(revision='b'*40))
+        self.assertIsNone(self.read_review(revision='b'*40)[0])
         for data in ['{', json.dumps(dict(self.review, accepted=False)),
                      json.dumps(dict(self.review, reviewed_at='1970-01-01T00:01:21Z'))]:
             self.path.write_text(data)
-            self.assertIsNone(self.read_review())
+            self.assertIsNone(self.read_review()[0])
         self.path.unlink()
-        self.assertIsNone(self.read_review())
+        self.assertIsNone(self.read_review()[0])
 
     def test_reserved_or_unfinished_only_is_unknown(self):
         self.db.execute("UPDATE model_invocations SET state='reserved'")
-        self.assertIsNone(self.read_review())
+        self.assertIsNone(self.read_review()[0])
+
+    def test_completed_successor_without_accepted_receipt_keeps_valid_prior_proof(self):
+        self.db.execute("INSERT INTO controller_runs VALUES ('new','completed',210)")
+        for with_review in (False, True):
+            if with_review:
+                self.db.execute("INSERT INTO controller_reviews VALUES ('new','new:review')")
+                self.db.execute("INSERT INTO model_invocations VALUES ('new:review','review',170,205,'completed')")
+            verified, run = self.read_review()
+            self.assertEqual(run, {'reviewStatus':'unverified','completedAt':'1970-01-01T00:03:30Z'})
+            self.assertEqual(verified['completedAt'], '1970-01-01T00:01:20Z')
+            self.assertEqual(verified['sourceCommit'], self.revision)
+            self.assertEqual(verified['proofLinks'], [self.url])
+        self.snapshot['autonomy']['findings'] = []
+        self.assertEqual(self.read_review()[0], verified)
+        self.assertIsNone(self.read_review(revision='b'*40)[0])
 
     def test_publication_requires_exact_native_success_for_this_site(self):
         native = dict(id='dep', version_id='ver', project_id=ev.PROJECT, type='publish', url=ev.ORIGIN,
                       status='succeeded', updated_at='1970-01-01T00:02:30Z')
         saved = dict(id='ver', deployment_id='dep', project_id=ev.PROJECT, version_number=7,
                      source={'commit_sha':'f'*40})
-        receipt = dict(status='succeeded', project_id=ev.PROJECT, native_deployment=native, saved_version=saved,
+        receipt = dict(status='succeeded', url=ev.ORIGIN, project_id=ev.PROJECT, native_deployment=native, saved_version=saved,
                        data_revision='data',content_sha256='content',source_commit='f'*40,deployment_id='dep',version=7)
         path = self.folder/'publication-receipt.json'
         path.write_text(json.dumps(receipt))
         self.db.execute('INSERT INTO controller_publications VALUES (?,?,?,?,?,?,?,?)',
                         (ev.PROJECT, 'succeeded', 7, 160, ev.receipt_digest(receipt), 'dep','data','content'))
         read = lambda: ev.publication(self.db,[self.folder],Path.read_bytes)
-        self.assertEqual(read(),{'version':7,'publishedAt':'1970-01-01T00:02:30Z'})
+        self.assertEqual(read(),{'version':7,'publishedAt':'1970-01-01T00:02:30Z','dataRevision':'data',
+                                 'contentSha256':'content','archiveSha256':None})
         self.db.execute("UPDATE controller_publications SET state='pending'")
         self.assertIsNone(read())
         self.db.execute("UPDATE controller_publications SET state='succeeded'")

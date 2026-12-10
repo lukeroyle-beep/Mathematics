@@ -22,10 +22,10 @@ index ea79db1..d0be7f4 100644
 +  ]
  }
 diff --git a/AUTOMATIC_UPDATES.md b/AUTOMATIC_UPDATES.md
-index ab9e5f9..facfb27 100644
+index ab9e5f9..9355ba8 100644
 --- a/AUTOMATIC_UPDATES.md
 +++ b/AUTOMATIC_UPDATES.md
-@@ -20,5 +20,14 @@ persistent credential to work around a missing capability.
+@@ -20,15 +20,28 @@ persistent credential to work around a missing capability.
     Failure is a blocked import, not permission to widen allowlists. New job
     templates require reviewed importer logic and tests before publication.
 -4. Run `python3 -B scripts/prepare-update.py`. It reads status, receipts and the
@@ -38,11 +38,21 @@ index ab9e5f9..facfb27 100644
 +   and can only appear in a subsequent snapshot. The build embeds the dashboard
 +   and the read-only MCP endpoint in one owner-guarded Worker. Verify the saved
 +   owner email digest against the sole owner in the native access policy before
-+   packaging. If ownership, tests or identity checks fail, stop the publication. It reads status, receipts and the
++   packaging. If ownership, tests or identity checks fail, stop the publication. The publisher reads status, receipts and the
     observed supervisor record, imports immutable evidence and the snapshot,
     then runs the Python and Node suites. Its final JSON contains `dataRevision`
-@@ -30,5 +39,7 @@ persistent credential to work around a missing capability.
-    repeated local import; it does not establish that a prior publish succeeded.
+    and `contentSha256`; only exit zero with `testsPassed: true` is publishable.
+    It never starts research, invokes a model, obtains credentials or deploys.
+-5. Compare these identities with the last **successful native deployment** in
+-   the separate supervisor ledger. Skip publication only when content identity
+-   matches an acknowledged successful deployment. `changed: false` means a
+-   repeated local import; it does not establish that a prior publish succeeded.
++5. Use the publisher's `publicationDecision`. On `no_change`, close with the
++   returned exact data revision and content SHA-256. A validated native receipt
++   and both matching digests are required. Rebuilding with the previously
++   published annotation preserves the exact content bytes on this path.
++   A genuine release includes the latest validated publication then available.
++   A pending deployment or inconsistent success receipt requires reconciliation.
  6. For changed content, obtain a fresh source-write credential through Sites.
 -   Keep it only in memory and the helper's hidden stdin. Package using the
 +   On macOS, launch the Sites helper with `COPYFILE_DISABLE=1` so tar omits
@@ -50,15 +60,24 @@ index ab9e5f9..facfb27 100644
 +   Keep the credential only in memory and the helper's hidden stdin. Package using the
     source helper with the existing project, the opening result, `commands: []`
     (checks already passed) and an archive path outside the checkout. Publish
+@@ -39,4 +52,8 @@ persistent credential to work around a missing capability.
+    exact version/deployment before retrying; never blindly duplicate it.
+ 8. Retain the successful native response and source commit in a local receipt.
++   Include the checked exact local archive SHA-256 as `archive_sha256` in the
++   receipt, preserving the native archive identity separately. Run the pilot
++   `check-archive.py SITE ARCHIVE --receipt RECEIPT --prepared PREPARATION`
++   against the same source and archive before recording the terminal success.
+    Record its digest, `dataRevision`, `contentSha256`, version and deployment
+    in the supervisor ledger. Do not
 diff --git a/DATA.md b/DATA.md
-index c667592..db65b5a 100644
+index c667592..4e71f28 100644
 --- a/DATA.md
 +++ b/DATA.md
 @@ -16,5 +16,5 @@ The only accepted runtime is the inspected A398769 directory embedded in the imp
  All validation finishes before any output changes. A failed read or validation returns a nonzero exit and preserves the last-good snapshot. The importer checks bounded file sizes, no symlink inputs, known revision/job/state allowlists, GMT/BST observation parsing, future timestamp rejection, receipt envelope hashes, producer/verifier linkage, matching provenance/specification hashes, complete ordered input lists, expected row counts and privacy-safe mathematical fields. These are integrity checks of retained independently verified computations, not a fresh replay of their arithmetic. The Site explicitly labels that limit.
 
 -Outputs are `dist/data/mac-snapshot.json`, original safe mathematical certificate/receipt envelopes in `dist/evidence/`, and a sanitised runtime observation with hashes. Hostnames, paths, process IDs, service fingerprints, resource logs, credentials, raw runtime configuration and model event details are omitted. `dataRevision` hashes the source observation, verified receipt summaries and optional closed database snapshot; `importedAt` does not itself change that revision. The mathematical research record stays pinned to canonical main separately from the active runtime source revision.
-+Outputs are `dashboard/data/mac-snapshot.json`, original safe mathematical certificate/receipt envelopes in `dashboard/evidence/`, and a sanitised runtime observation with hashes. Hostnames, paths, process IDs, service fingerprints, resource logs, credentials, raw runtime configuration and model event details are omitted. `dataRevision` hashes the source observation, verified receipt summaries and optional closed database snapshot; `importedAt` does not itself change that revision. The mathematical research record stays pinned to canonical main separately from the active runtime source revision.
++Outputs are `dashboard/data/mac-snapshot.json`, original safe mathematical certificate/receipt envelopes in `dashboard/evidence/`, and a sanitised runtime observation with hashes. Hostnames, paths, process IDs, service fingerprints, resource logs, credentials, raw runtime configuration and model event details are omitted. `dataRevision` hashes the source observation, verified receipt summaries and validated research fields from the closed ledger; `importedAt` does not itself change that revision. The mathematical research record stays pinned to canonical main separately from the active runtime source revision.
 
  To update the hosted Site, import, validate and publish the resulting static Site version through the supported Sites source-helper and private deployment workflow. Reloading or pressing Refresh only fetches the last published snapshot; it cannot read the Mac directly or republish it. The Site should show the producer timestamp, last import and browser fetch time separately. A new import must be published before visitors can fetch it. Neither import nor refresh grants authority for research execution.
 diff --git a/README.md b/README.md
@@ -95,7 +114,7 @@ index 6157d01..818a1a0 100644
 
  No scheduler, research queue, worker limits, paid services or subscriptions are changed by this Site. All testing fixtures and QA artifacts stay outside `dist/`.
 diff --git a/dist/app.js b/dist/app.js
-index cf87680..6d4b6d8 100644
+index cf87680..5ce07ee 100644
 --- a/dist/app.js
 +++ b/dist/app.js
 @@ -1,3 +1,4 @@
@@ -111,16 +130,18 @@ index cf87680..6d4b6d8 100644
 + const score=milestoneScore(assessment);
   byId('percent').textContent=score.percent===null?'Awaiting assessment':score.percent+'%';
   byId('progress-fill').style.width=(score.percent||0)+'%';
-@@ -82,5 +83,10 @@ function jobSummary(job){return `<p class="label">${e(job.strand||'Shared worker
+@@ -82,5 +83,12 @@ function jobSummary(job){return `<p class="label">${e(job.strand||'Shared worker
  function renderAutonomy(){
   const a=snapshot?.autonomy;
 - content('autonomy',`<article class="panel"><p class="eyebrow">Research supervision</p><h3>${e(reasoningLabel(snapshot,Date.now(),disconnected))}</h3>${a?`<p class="metadata">Observed ${e(london(a.observedAt))}<br>Review cadence: ${e(a.cadenceSeconds/60)} minutes<br>Last started: ${e(london(a.lastStartedAt))}<br>Last completed: ${e(london(a.lastCompletedAt))}<br>Next review target: ${e(london(a.nextReviewAt))}</p><p class="muted">A review target is a schedule, not a guarantee of execution. A completed supervisor turn is not a verified mathematical result.</p>`:'<p>No supervisor observation has been imported.</p>'}${links(snapshot?.reasoningLane?.evidence)}</article>`);
 + const status=researchStatus(snapshot,research);
 + const receipt=status.lastVerifiedReview;
 + const completed=receipt ? london(receipt.completedAt) + ' · ' + receipt.findingId : 'Unknown';
++ const run=status.latestCompletedRun;
++ const runLabel=run ? london(run.completedAt) + ' · ' + run.reviewStatus : 'Unknown';
 + const publication=status.latestVerifiedSitePublication;
 + const published=publication ? london(publication.publishedAt) + ' (v' + publication.version + ')' : 'Unknown';
-+ content('autonomy',`<article class="panel"><p class="eyebrow">Research supervision</p><h3>${e(reasoningLabel(snapshot,Date.now(),disconnected))}</h3>${a?`<p class="metadata">Observed ${e(london(a.observedAt))}<br>Review cadence: ${e(a.cadenceSeconds/60)} minutes<br>Independently verified review: ${e(completed)}<br>Latest evidenced Site publication at snapshot preparation: ${e(published)}<br>Last started: ${e(london(a.lastStartedAt))}<br>Supervisor finished: ${e(london(a.lastCompletedAt))}<br>Next review target: ${e(london(a.nextReviewAt))}</p><p class="muted">A review target is a schedule, not a guarantee of execution. A completed supervisor turn is not a verified mathematical result.</p>`:'<p>No supervisor observation has been imported.</p>'}${links(snapshot?.reasoningLane?.evidence)}</article>`);
++ content('autonomy',`<article class="panel"><p class="eyebrow">Research supervision</p><h3>${e(reasoningLabel(snapshot,Date.now(),disconnected))}</h3>${a?`<p class="metadata">Observed ${e(london(a.observedAt))}<br>Review cadence: ${e(a.cadenceSeconds/60)} minutes<br>Latest completed run: ${e(runLabel)}<br>Independently verified review: ${e(completed)}<br>Latest evidenced Site publication at snapshot preparation: ${e(published)}<br>Last started: ${e(london(a.lastStartedAt))}<br>Supervisor finished: ${e(london(a.lastCompletedAt))}<br>Next review target: ${e(london(a.nextReviewAt))}</p><p class="muted">A review target is a schedule, not a guarantee of execution. A completed supervisor turn is not a verified mathematical result.</p>`:'<p>No supervisor observation has been imported.</p>'}${links(snapshot?.reasoningLane?.evidence)}</article>`);
   const labels={proposed:'Proposed research',under_review:'Under review',reviewed:'Reviewed research note',verified_finite:'Finite-result note',rejected:'Rejected approach'};
   content('findings',(a?.findings||[]).map(f=>`<article class="panel"><h3>${e(f.title)}</h3>${badge(labels[f.status])}<p>${e(f.summary)}</p>${links(f.evidence)}<p class="metadata">Source ${e(f.sourceRevision.slice(0,12))}</p></article>`).join('')||'<p class="muted">No new research notes are recorded. Runtime computations and their verifier receipts remain listed separately.</p>');
 diff --git a/dist/core.js b/dist/core.js
@@ -228,10 +249,34 @@ index ddf3406..db0086d 100644
      def scenario(self):
          value=(QA/'scenario.txt').read_text().strip()
 diff --git a/scripts/import-snapshot.py b/scripts/import-snapshot.py
-index 6329021..fdf9ae8 100644
+index 6329021..6333123 100644
 --- a/scripts/import-snapshot.py
 +++ b/scripts/import-snapshot.py
-@@ -311,5 +311,5 @@ def main():
+@@ -173,4 +173,9 @@ def timestamps(root):
+
+ def build(root=ROOT,now=None):
++    snapshot, objects, _ = build_with_ledger(root, now)
++    return snapshot, objects
++
++
++def build_with_ledger(root=ROOT,now=None):
+     root=Path(root)
+     observed_raw=read_bytes(root/'status.json'); status=json.loads(observed_raw)
+@@ -240,5 +245,5 @@ def build(root=ROOT,now=None):
+     if produced is None: reason_active='Current activity unknown'
+     proposed={'kind':'proposed','task':'Find a universal lift deadline','strand':STRANDS[1],'obligations':['O1','O2'],'objective':'Prove that every remaining eligible position fails a power-of-seven test before it could support a counterexample.','state':'awaiting-reasoning','observedAt':produced,'evidence':[{'label':'Open obligations O1 and O2','href':f'https://github.com/lukeroyle-beep/Mathematics/blob/{CANONICAL_REVISION}/research/a398769/programme/LEDGER.md'}]}
+-    safe_observation={'producedAt':produced,'runtimeRevision':status['revision'],'paused':bool(status.get('paused')),'jobs':[{'id':k,'state':v} for k,v in states.items()],'rawSourceSha256':sha(observed_raw),'databaseSha256':db_hash,'completedAt':finished}
++    safe_observation={'producedAt':produced,'runtimeRevision':status['revision'],'paused':bool(status.get('paused')),'jobs':[{'id':k,'state':v} for k,v in states.items()],'rawSourceSha256':sha(observed_raw),'completedAt':finished}
+     artifacts['runtime-observation.json']=encoded(safe_observation)
+     revision=sha(encoded({'observation':sha(observed_raw),'receipts':receipts,'db':db_hash}))
+@@ -275,5 +280,5 @@ def build(root=ROOT,now=None):
+     snapshot=remap(snapshot)
+     snapshot['dataRevision']=sha(encoded({k:v for k,v in snapshot.items() if k not in {'importedAt','dataRevision'}}))
+-    return snapshot,{object_paths[name][9:]:raw for name,raw in artifacts.items()}
++    return snapshot,{object_paths[name][9:]:raw for name,raw in artifacts.items()},db_hash
+
+
+@@ -311,5 +316,5 @@ def main():
      parser=argparse.ArgumentParser(description=__doc__)
      parser.add_argument('--runtime',type=Path,default=ROOT,help='Only the inspected runtime directory is accepted.')
 -    parser.add_argument('--output',type=Path,default=BASE/'dist')
@@ -239,7 +284,7 @@ index 6329021..fdf9ae8 100644
      args=parser.parse_args()
      require(args.runtime.resolve()==ROOT.resolve(),'Only the inspected A398769 runtime is allowlisted')
 diff --git a/scripts/prepare-update.py b/scripts/prepare-update.py
-index 9dc1a5b..37ba585 100644
+index 9dc1a5b..7f0d2cf 100644
 --- a/scripts/prepare-update.py
 +++ b/scripts/prepare-update.py
 @@ -1,4 +1,5 @@
@@ -255,24 +300,79 @@ index 9dc1a5b..37ba585 100644
 +
  BASE=Path(__file__).resolve().parent.parent
  spec=importlib.util.spec_from_file_location('snapshot_import',BASE/'scripts/import-snapshot.py')
-@@ -20,4 +23,8 @@ def content_hash(directory):
+@@ -13,20 +16,58 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
- def main():
-+    parser=argparse.ArgumentParser(description=__doc__)
-+    parser.add_argument('--review-evidence', type=Path, help='Current review receipts before archival')
-+    args=parser.parse_args()
-+    dashboard=BASE/'dashboard'
-     # The supervising turn owns the wider publication lock; this prevents two
-     # local preparation processes from racing on the snapshot pointer.
-@@ -25,5 +32,7 @@ def main():
-         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-         snapshot,objects=m.build()
+
+-def content_hash(directory):
+-    directory=Path(directory)
+-    files={str(p.relative_to(directory)):m.sha(m.read_bytes(p)) for p in directory.rglob('*') if p.is_file()}
++def build_release():
++    subprocess.run(['node', 'scripts/build-worker.mjs'], cwd=BASE, check=True)
++    directory = BASE / 'dist'
++    files = {str(p.relative_to(directory)): m.sha(m.read_bytes(p))
++             for p in directory.rglob('*') if p.is_file()}
++    files['.openai/hosting.json'] = m.sha(m.read_bytes(BASE / '.openai/hosting.json'))
+     return m.digest(files)
+
+
+-def main():
+-    # The supervising turn owns the wider publication lock; this prevents two
+-    # local preparation processes from racing on the snapshot pointer.
+-    with (BASE/'.openai/import.lock').open('a+') as lock:
+-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-        snapshot,objects=m.build()
 -        changed=m.write_snapshot(snapshot,objects,BASE/'dist')
-+        attach(snapshot, objects, m, receipt_dirs(BASE.parent, args.review_evidence), dashboard)
-+        changed=m.write_snapshot(snapshot,objects,dashboard)
-+        subprocess.run(['node','scripts/build-worker.mjs'],cwd=BASE,check=True)
-         subprocess.run(['node','--test',*[str(p) for p in sorted((BASE/'tests').glob('*.test.mjs'))]],cwd=BASE,check=True,stdout=sys.stderr)
-         subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','tests','-p','test*.py'],cwd=BASE,check=True,stdout=sys.stderr)
+-        subprocess.run(['node','--test',*[str(p) for p in sorted((BASE/'tests').glob('*.test.mjs'))]],cwd=BASE,check=True,stdout=sys.stderr)
+-        subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','tests','-p','test*.py'],cwd=BASE,check=True,stdout=sys.stderr)
+-        print(json.dumps({'projectId':'appgprj_6b0fe2005e4c8191982e890b4127db58','changed':changed,'dataRevision':snapshot['dataRevision'],'contentSha256':content_hash(BASE/'dist'),'producedAt':snapshot['producedAt'],'supervisorObservedAt':snapshot.get('autonomy',{}).get('observedAt') if snapshot.get('autonomy') else None,'testsPassed':True}))
++def revision(snapshot):
++    return m.digest({k: v for k, v in snapshot.items() if k not in {'importedAt', 'dataRevision'}})
++
++
++def prepare(runtime, current=None):
++    dashboard = BASE / 'dashboard'
++    pointer = dashboard / 'data/mac-snapshot.json'
++    with (BASE / '.openai/import.lock').open('a+') as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        snapshot, objects, ledger_hash = m.build_with_ledger(runtime)
++        acknowledged = attach(snapshot, m, runtime, ledger_hash, receipt_dirs(BASE.parent, current), dashboard)
++        previous = json.loads(m.read_bytes(pointer)) if pointer.exists() else {}
++        content = None
++        changed = False
++        # Rebuild the acknowledged release with its original publication annotation.
++        # Only a byte-matching content hash AND an equal research revision can skip.
++        if acknowledged and previous.get('dataRevision') == acknowledged['dataRevision']:
++            retained = dict(snapshot, verifiedPublication=previous.get('verifiedPublication'))
++            retained['dataRevision'] = revision(retained)
++            if retained['dataRevision'] == acknowledged['dataRevision']:
++                m.write_snapshot(retained, objects, dashboard)
++                if build_release() == acknowledged['contentSha256']:
++                    snapshot = retained
++                    content = acknowledged['contentSha256']
++        if content is None:
++            snapshot['dataRevision'] = revision(snapshot)
++            changed = m.write_snapshot(snapshot, objects, dashboard)
++            content = build_release()
++        matches = (acknowledged is not None and snapshot['dataRevision'] == acknowledged['dataRevision']
++                   and content == acknowledged['contentSha256'])
++        tests = sorted((BASE / 'tests').glob('*.test.mjs'))
++        subprocess.run(['node', '--test', *map(str, tests)], cwd=BASE, check=True, stdout=sys.stderr)
++        subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test*.py'],
++                       cwd=BASE, check=True, stdout=sys.stderr)
++        return {'projectId': 'appgprj_6b0fe2005e4c8191982e890b4127db58', 'changed': changed,
++                'publicationDecision': 'no_change' if matches else 'publish',
++                'dataRevision': snapshot['dataRevision'], 'contentSha256': content,
++                'acknowledgedArchiveSha256': acknowledged['archiveSha256'] if matches else None,
++                'producedAt': snapshot['producedAt'], 'supervisorObservedAt': (snapshot.get('autonomy') or {}).get('observedAt'),
++                'testsPassed': True}
++
+
+-if __name__=='__main__':main()
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--review-evidence', type=Path, help='Current review receipts before archival')
++    args = parser.parse_args()
++    print(json.dumps(prepare(m.ROOT, args.review_evidence)))
 diff --git a/tests/core.test.mjs b/tests/core.test.mjs
 index 368c91e..09fc810 100644
 --- a/tests/core.test.mjs
