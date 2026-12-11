@@ -1,0 +1,38 @@
+# Christmas proof target (11–24 December 2026, UK)
+
+Luke asked to pause PDAC and make A398769 the priority for the released
+capacity, aiming for a solution by Christmas. Treat 24 December as the target
+for an independently checked full proof or counterexample, not as a promised
+result. This is a priority change, not a hardware or model-budget increase.
+
+## Use the released capacity
+
+- A398769 is the sole active research programme of this pair during the PDAC
+  pause. Put its proof-directed numerical jobs first for the existing Mac
+  worker. Keep the shared lock, 15-minute dispatcher, one worker, all host
+  thresholds, and existing spend and review limits. Do not assume PDAC's release
+  gives extra cores or Codex calls. Leave capacity idle if no job earns it.
+- Keep the five-strand trial and its 08:00/20:00 slots. During the 11 December
+  20:00 mixed-digit review, decide whether to submit a small discriminator now,
+  rather than wait for the dedicated computation slot. Do not displace the mixed
+  lead or review gates. Use the retained length-245 survivor and length-359
+  exclusion at digit sum 1125. Look for a new same-word restriction that cuts
+  the actual residual space beyond the shallow test; preregister a finite input
+  set and a decision threshold. If the restriction rejects the known shallow
+  survivor, carry it to a second composition and seek a uniform argument. If
+  that survivor passes, record the exact limits of the restriction and drop
+  it unless it rules out a different justified domain. No open-ended search.
+- For one nine, keep the physical exponent fixed in the least-residue test
+  from the 11 December review. The freely lifted exponent reproduces the local
+  orders and is an adversarial control, not the target. For two fives, require
+  the same actual position and full lift threshold. Keep wider mixed counts
+  and multiple nines on the proof map; closing a subclass is not a full proof.
+- At the 18 December synthesis, name the first unsupported implication in each
+  open family; put the remaining regular slots through 24 December on the
+  strongest argument that can remove a whole open class, and preserve one
+  independent proof audit. If an exact counterexample appears, verify the
+  original decimal digits and product-times-sum divisor independently at once.
+  Otherwise report verified progress and the first remaining gap on 24
+  December. Do not inflate the milestone count or waive any evidence gate.
+- Christmas is a checkpoint, not an instruction to restart PDAC, change Site
+  permissions, or add another worker or schedule.

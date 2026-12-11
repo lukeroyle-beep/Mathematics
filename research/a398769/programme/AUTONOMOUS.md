@@ -12,6 +12,8 @@ obsolete model-call ceilings in CONTINUATION.md and historical receipts.
 
 Load [the seven-day proof-first allocation](PROOF_FIRST_TRIAL_20261210.md) at the beginning of each scheduled cycle while the trial is pending or active. Its MCP acceptance gate and review priorities do not change the standing limits or override pending evidence and ownership gates.
 
+Through 24 December 2026 also load the [Christmas proof focus](CHRISTMAS_FOCUS_20261211.md). It preserves the trial and operating limits while giving proof-directed A398769 computation priority during the PDAC pause.
+
 ## Authority and limits
 
 The controller may choose research goals, inspect evidence, develop new arguments
