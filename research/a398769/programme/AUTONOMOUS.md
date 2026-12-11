@@ -14,6 +14,8 @@ Load [the seven-day proof-first allocation](PROOF_FIRST_TRIAL_20261210.md) at th
 
 Through 24 December 2026 also load the [Christmas proof focus](CHRISTMAS_FOCUS_20261211.md). It preserves the trial and operating limits while giving proof-directed A398769 computation priority during the PDAC pause.
 
+Through the Christmas objective, read the [adversarial investigation](../reviews/2026-12-11-adversarial/README.md), [claim ledger](../reviews/2026-12-11-adversarial/REVIEW.md) and [revised proof questions](../reviews/2026-12-11-adversarial/NEXT.md) in each controller cycle. Follow the existing supervisor successor and consult the dated handoff in the sibling private evidence directory before assigning a replay. Preserve the adversarial section in private Site refreshes.
+
 For the next normal private Site publication use the [strand display acceptance](SITE_STRAND_READBACK_20261211.md); this is separate from mathematical progress.
 
 ## Authority and limits

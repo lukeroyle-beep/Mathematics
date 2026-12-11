@@ -63,3 +63,7 @@ automatic refill is disabled by the reviewed cutover. The next autonomous
 objective is an argument linking the fixed-kappa ternary increment to the
 seven-adic carry coefficient. See SCHEDULED_REVIEW_20261202.md for exact scope,
 evidence, retained limits and the first missing implication.
+
+## 11 December source integration
+
+PR 38 entered main at 563a474d546daf2b5195ba8b8248d0b40c2c343b. The [source ledger](../reviews/2026-12-11-adversarial/REVIEW.md) maps the reported full-alphabet and no-seven computations, the exponent-1687 certificate, mixed compositions and analytical drafts to the programme obligations. The [revised strategy](../reviews/2026-12-11-adversarial/NEXT.md) records the proposed uniform three-adic deficit and its seven-adic complement, the actual coprime position and the questions for one and several nines. Independent dispositions and follow-up evidence belong in the dated local research record and the existing private Site.
