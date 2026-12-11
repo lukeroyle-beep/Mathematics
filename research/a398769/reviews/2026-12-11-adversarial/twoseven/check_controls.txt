@@ -1,0 +1,4 @@
+1000100071681 117405095007 digit sum 7000700501763 exact seven-adic depth 3 first nonzero decimal remainder 1715
+1035103598139 921441935319 digit sum 7245725186969 exact seven-adic depth 3 first nonzero decimal remainder 1029
+1865186509183 176215181559 digit sum 13056305564277 exact seven-adic depth 3 first nonzero decimal remainder 1029
+1905190530001 1751922891597 digit sum 13336333710003 exact seven-adic depth 4 first nonzero decimal remainder 14406

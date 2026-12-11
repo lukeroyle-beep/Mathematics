@@ -1,0 +1,7 @@
+1579 v7 1 mod 49 residue 14 gcd 1
+1603 v7 1 mod 49 residue 35 gcd 1
+power family 279 miss 90 inside 189 coprime 187 v7 Counter({1: 162, 2: 23, 3: 3, 4: 1})
+tail [[1609, 'in', 2, 196], [1615, 'in', 1, 28], [1621, 'in', 2, 49], [1627, 'in', 1, 14], [1633, 'in', 1, 7], [1639, 'in', 1, 28], [1645, 'in', 1, 28], [1651, 'in', 2, 294], [1657, 'in', 1, 7], [1663, 'in', 2, 294], [1669, 'outside', 0, 0], [1675, 'outside', 0, 0], [1681, 'in', 1, 28], [1687, 'outside', 0, 0], [1693, 'outside', 0, 0], [1699, 'outside', 0, 0]]
+first a with comparison true 1561
+middle nine 158803250869 0
+terminal nine 43046704 0

@@ -1,0 +1,5 @@
+Archive hash, 27 members, candidate file, uniqueness verified.
+All 74,601 failed the digit sum. Valuations [(22, 63974), (23, 9161), (24, 1272), (25, 162), (26, 29), (27, 3)]
+Rebuilding floor-sum scanner 7bea2299a8bd9d1051fca2ee4e0e8c9272336f3c07eef1b9c6999a5d52bf8a49
+Summary B 1000000000000 seeds 121060821 rectangular 1044321 domainDepth 21 domainCount 522020 pass22 74601 sig 18130229677626043502
+Exact set match, 74,601 pairs.

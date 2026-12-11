@@ -1,0 +1,4 @@
+suffix length 97 fixed nines 28 switches 149972 short swaps 2
+suffix length 97 fixed nines 26 switches 149974 short swaps 2
+suffix length 98 fixed nines 26 switches 149974 short swaps 1
+Verified numerical constants. No orientation search.

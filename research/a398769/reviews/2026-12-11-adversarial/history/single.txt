@@ -1,0 +1,4 @@
+Selected 79 66 orders (0, 65) needed 67 66 v3(n/3) 6 needed 84
+Selected 727 516 orders (387, 386) needed 517 516 v3(n/3) 8 needed 734
+Upper move 241 orders (2, 189) minimum needed 238 237
+Upper move 727 orders (0, 567) minimum needed 706 705
