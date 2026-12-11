@@ -14,6 +14,8 @@ Load [the seven-day proof-first allocation](PROOF_FIRST_TRIAL_20261210.md) at th
 
 Through 24 December 2026 also load the [Christmas proof focus](CHRISTMAS_FOCUS_20261211.md). It preserves the trial and operating limits while giving proof-directed A398769 computation priority during the PDAC pause.
 
+For the next normal private Site publication use the [strand display acceptance](SITE_STRAND_READBACK_20261211.md); this is separate from mathematical progress.
+
 ## Authority and limits
 
 The controller may choose research goals, inspect evidence, develop new arguments
