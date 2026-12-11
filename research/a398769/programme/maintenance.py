@@ -20,6 +20,7 @@ def run(action, root=runner.DEFAULT_ROOT):
     commands={
       "tests":[runner.PYTHON,"-B","-m","pytest","-q",*tests,"-p","no:cacheprovider"],
       "optimized-tests":[runner.PYTHON,"-O","-B","-m","pytest","-q",*tests,"-p","no:cacheprovider"],
+      "build-replay47":[runner.PYTHON,"-B",str(source/"replay47_build.py"),str(root)],
       "model-probe":[runner.PYTHON,"-B",str(source/"model_route.py")],
       "controls":[runner.PYTHON,"-B","-c","from verifiers import controls,check_increment; from experiments import increment; controls(); [check_increment(a,increment(a),lambda:None) for a in (37,43)]; print('controls and distinct increment arithmetic passed')"],
     }
@@ -70,5 +71,5 @@ def run(action, root=runner.DEFAULT_ROOT):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser();parser.add_argument("action",choices=("tests","optimized-tests","model-probe","controls"))
+    parser=argparse.ArgumentParser();parser.add_argument("action",choices=("tests","optimized-tests","model-probe","controls","build-replay47"))
     raise SystemExit(run(parser.parse_args().action))

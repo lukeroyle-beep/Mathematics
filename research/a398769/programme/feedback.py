@@ -131,6 +131,9 @@ def validate_decision(value,review,config,now,p):
     if value['action']=='assign':
         spec=validate(value['specification'])
         require(spec.get('template') and spec.get('scientific_key'),'successor must be a registered reviewed template')
+        if spec['type']=='full-alphabet-replay':
+            require(all(config['source_hashes'].get(k)==v for k,v in spec['native_sha256'].items()),
+                    'replay tools are absent or differ from installed manifest')
         require(value['source_revision']==config['revision'],'successor source is not installed')
         require(spec['provenance']=={'revision':config['revision'],'source_manifest':digest(config['source_hashes']),
                 'environment':digest(config['environment']),'template':spec['template']},'successor provenance differs from installed source')

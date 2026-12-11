@@ -146,5 +146,8 @@ def increment(a, tick=lambda: None):
 
 REGISTERED["increment"] = increment
 
+from replay47 import KIND as REPLAY47, forward as replay47_forward
+REGISTERED[REPLAY47] = replay47_forward
+
 from local_information import phase_map, prefix_compat
 REGISTERED.update({"phase-map":phase_map,"prefix-compat":prefix_compat})

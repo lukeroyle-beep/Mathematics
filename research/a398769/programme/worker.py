@@ -37,6 +37,9 @@ def execute(root, job_id, mode):
                 "source_manifest": digest(config["source_hashes"]),
                 "environment": digest(config["environment"]), "template": spec["template"]},
                 "generated specification source/environment drift")
+    if spec["type"] == "full-alphabet-replay":
+        require(all(config["source_hashes"].get(k) == v for k, v in spec["native_sha256"].items()),
+                "native tools differ from reviewed specification")
     provenance = {"revision": config["revision"], "source_manifest": digest(config["source_hashes"]),
                   "environment": digest(config["environment"]), "specification": digest(spec)}
     checkpoint = root / "checkpoints" / (job_id + ".json")

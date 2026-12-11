@@ -124,10 +124,24 @@ def rebind_unstarted(root,db,plan,config):
             require(changed==2,"queued pair changed during cutover")
 
 
-def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False,decouple_household=False):
+def native_replay_payload(bundle, review):
+    if bundle is None:
+        return {}
+    from replay47 import NATIVE
+    hashes = review.get("replay47_native_sha256")
+    require(isinstance(hashes, dict) and set(hashes) == set(NATIVE.values()), "native tools lack independent receipt")
+    payload = {name:(Path(bundle)/name).read_bytes() for name in NATIVE.values()}
+    import hashlib
+    require(all(hashlib.sha256(data).hexdigest()==hashes[name] for name,data in payload.items()),
+            "native replay build changed after review")
+    return payload
+
+
+def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False,decouple_household=False,replay47_bundle=None):
     root=Path(root)
     require(SOURCE.parents[2].is_dir(),"repository path")
     review=read(review_path);validate_review(review)
+    native = native_replay_payload(replay47_bundle, review)
     git=lambda *args:subprocess.check_output(["git","-C",str(SOURCE.parents[2]),*args],text=True).strip()
     require(not git("status","--porcelain"),"commit reviewed source before activation")
     revision=git("rev-parse","HEAD")
@@ -183,6 +197,9 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             for p in SOURCE.iterdir():
                 if p.is_file() and (p.suffix in (".py",".md",".json") or p.name=="Snakefile"):
                     shutil.copyfile(p,snapshot/p.name);(snapshot/p.name).chmod(0o444)
+            for name, data in native.items():
+                (snapshot/name).write_bytes(data)
+                (snapshot/name).chmod(0o555)
             hashes={p.name:file_hash(p) for p in snapshot.iterdir()};snapshot.chmod(0o555)
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
@@ -248,4 +265,5 @@ if __name__=="__main__":
     p.add_argument("--migrate-unstarted",action="store_true",help="rebind never-started generated pairs for the named policy-only predecessor")
     p.add_argument("--adopt-recorded-health-hold",action="store_true",help="classify the exact inspected legacy timeout as automatically recoverable")
     p.add_argument("--decouple-household",action="store_true",help="reviewed retirement of1687 and migration of untouched1693/1699, with no household dependencies")
-    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted,adopt_recorded_health_hold=args.adopt_recorded_health_hold,decouple_household=args.decouple_household)
+    p.add_argument("--replay47-bundle",type=Path,help="two native tools bound to the independent review")
+    args=p.parse_args();activate(args.review,args.models,migrate_unstarted=args.migrate_unstarted,adopt_recorded_health_hold=args.adopt_recorded_health_hold,decouple_household=args.decouple_household,replay47_bundle=args.replay47_bundle)

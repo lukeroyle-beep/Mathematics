@@ -205,10 +205,16 @@ def check_certificate(certificate, spec, provenance, tick=lambda: None):
     require(payload["provenance"] == provenance, "wrong revision/environment")
     values = spec["parameters"]["values"]
     require(len(payload["rows"]) == len(values), "missing or duplicate cases")
-    for value, row in zip(values, payload["rows"]):
-        CHECKERS[spec["type"]](value, row, tick)
-    return {"verified": True, "cases": len(values), "certificate_sha256": certificate["sha256"],
-            "kind": "independently_verified_finite_computation", "theorem_promotion": False}
+    result = {"verified": True, "cases": len(values), "certificate_sha256": certificate["sha256"],
+              "kind": "independently_verified_finite_computation", "theorem_promotion": False}
+    cases = zip(values, payload["rows"])
+    if spec["type"] == "full-alphabet-replay":
+        from replay47 import verify
+        result["quotient_replay"] = [verify(value, row, tick) for value, row in cases]
+    else:
+        for value, row in cases:
+            CHECKERS[spec["type"]](value, row, tick)
+    return result
 
 
 def controls():
