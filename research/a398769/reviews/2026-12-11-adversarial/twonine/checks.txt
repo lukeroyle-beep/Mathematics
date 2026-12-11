@@ -1,0 +1,9 @@
+survivor 185 103 174 13 13
+Counter({'pairs': 2283872, 'moment_words': 174762, 'shallow_survivors': 1})
+L = 77, all pair valuations Counter({4: 76, 5: 23, 6: 6, 7: 4, 8: 1}) palindromic Counter({4: 26, 5: 12})
+L, K, largest unordered group 9 7 2
+L, K, largest unordered group 27 9 2
+L, K, largest unordered group 81 11 3
+L, K, largest unordered group 243 13 3
+L, K, largest unordered group 729 15 4
+Counter({'pairs_by_target': 298386, 'ordered_triples': 106744})

@@ -1,0 +1,4 @@
+Lengths 3 through 9,999, including even lengths
+Pairs checked 49985000
+Retained by both prefilters 464
+Full seven-power hits []

@@ -1,0 +1,2 @@
+nine101-output.txt excluded parity/sum/5/size [2600, 2351, 59, 8] searched 234 states 209865832 max stored 11576916 all cumulative counts and error bounds agree
+comp101-output.txt excluded parity/sum/5/size [2600, 2351, 59, 8] searched 234 states 245803088 max stored 12236830 all cumulative counts and error bounds agree

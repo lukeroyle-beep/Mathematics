@@ -1,0 +1,3 @@
+Direct controls (length, multiset count, hits) [(1, 5, 1), (3, 35, 2), (5, 126, 1), (7, 330, 3), (9, 715, 6), (23, 1, 10)]
+Multisets, front probes, reverse suffixes, reverse full checks, hits
+130000 7283082579 7282164141 124389720 0
