@@ -101,7 +101,7 @@ def execute(root, job_id, mode):
             certificate = read(source)
             source_job = db.execute("select * from jobs where id=?", (row["dependency"],)).fetchone()
             require(source_job["state"] == "completed-unverified" and source_job["result_hash"] == digest(certificate), "producer result/provenance changed")
-            result = check_certificate(certificate, spec, provenance, tick)
+            result = check_certificate(certificate, spec, provenance, tick, checkpoint=checkpoint)
             result.update(provenance=provenance, controls=controls())
             atomic(output, envelope(result))
             with db:

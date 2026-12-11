@@ -196,7 +196,7 @@ def check_increment(a, row, tick):
 CHECKERS["increment"] = check_increment
 
 
-def check_certificate(certificate, spec, provenance, tick=lambda: None):
+def check_certificate(certificate, spec, provenance, tick=lambda: None, *, checkpoint=None):
     validate(spec)
     payload = unseal(certificate)
     require(set(payload) == {"schema", "complete", "spec", "provenance", "rows"}, "unexpected certificate fields")
@@ -209,8 +209,8 @@ def check_certificate(certificate, spec, provenance, tick=lambda: None):
               "kind": "independently_verified_finite_computation", "theorem_promotion": False}
     cases = zip(values, payload["rows"])
     if spec["type"] == "full-alphabet-replay":
-        from replay47 import verify
-        result["quotient_replay"] = [verify(value, row, tick) for value, row in cases]
+        from replay47 import verify_groups
+        result["quotient_replay"] = verify_groups(list(cases), certificate["sha256"], provenance, checkpoint, tick)
     else:
         for value, row in cases:
             CHECKERS[spec["type"]](value, row, tick)

@@ -7,7 +7,7 @@ from math import comb
 from pathlib import Path
 import subprocess
 
-from common import digest, file_hash, original, require
+from common import atomic, digest, envelope, file_hash, original, read, require, unseal
 
 KIND = "full-alphabet-replay"
 TEMPLATE = "full-alphabet-47-v1"
@@ -105,14 +105,16 @@ def forward(group, tick):
     return run_group("front", group, tick)
 
 
-def verify(group, row, tick):
+def check_pair(group, row, back):
     expected = {"last", "source", "binary_sha256", "csv"}
     if group == min(GROUPS):
         expected.add("positive_control_csv")
     require(set(row) == expected and row["last"] == group and row["source"] == SOURCE_REVISION,
             "producer row identity")
     require(row["binary_sha256"] == file_hash(Path(__file__).with_name(NATIVE["front"])), "producer tool identity")
-    back = run_group("back", group, tick)
+    require(set(back) == expected and back["last"] == group and back["source"] == SOURCE_REVISION,
+            "quotient row identity")
+    require(back["binary_sha256"] == file_hash(Path(__file__).with_name(NATIVE["back"])), "quotient tool identity")
     require(checked_output("front", group, row["csv"]) == checked_output("back", group, back["csv"]),
             "independent search counts disagree")
     if group == min(GROUPS):
@@ -121,4 +123,24 @@ def verify(group, row, tick):
         hits = sum(original(int("".join("3" if i in sites else "1" for i in range(23))))["qualifies"]
                    for sites in combinations(range(23), 2))
         require(hits == 10 and not original(333)["qualifies"], "literal full-divisor positive and negative controls")
-    return back
+
+
+def verify_groups(cases, certificate_hash, provenance, checkpoint, tick):
+    identity = {"certificate_sha256": certificate_hash, "provenance": provenance}
+    done = []
+    if checkpoint is not None and checkpoint.exists():
+        saved = unseal(read(checkpoint))
+        require(set(saved) == {"identity", "rows"} and saved["identity"] == identity,
+                "quotient checkpoint belongs to a different certificate or source")
+        done = saved["rows"]
+        require(isinstance(done, list) and len(done) <= len(cases), "invalid quotient checkpoint length")
+    for index, (group, front) in enumerate(cases):
+        tick()
+        restored = index < len(done)
+        back = done[index] if restored else run_group("back", group, tick)
+        check_pair(group, front, back)
+        if not restored:
+            done.append(back)
+            if checkpoint is not None:
+                atomic(checkpoint, envelope({"identity": identity, "rows": done}))
+    return done
