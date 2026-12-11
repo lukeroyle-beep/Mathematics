@@ -36,3 +36,17 @@ result. This is a priority change, not a hardware or model-budget increase.
   December. Do not inflate the milestone count or waive any evidence gate.
 - Christmas is a checkpoint, not an instruction to restart PDAC, change Site
   permissions, or add another worker or schedule.
+
+## 11 December mixed-digit preflight
+
+Before queuing a discriminator, replay the three exact spread-out shallow
+survivors in the existing sibling private evidence directory
+`a398769-private-evidence/2026-12-11-mixed-preflight/spread-controls.json`.
+Keep the original length-245 baseline and verified length-359 negative.
+The old positive's non-suffix nines span 126 places; a new rule rejecting
+only it may duplicate the existing cluster filter. The new controls span
+241 or 243, pass the full 625 and 7 gates, and attain exact three-adic depths
+32/34 at length 245 and 34 at length 247. The required depths are 309/310.
+A discriminator merits worker time only if it exposes a structural restriction
+or distinguishes competing proof paths, rather than merely adding depth.
+No full-length exclusion or milestone credit; leave the Day 2 blind brief alone.
