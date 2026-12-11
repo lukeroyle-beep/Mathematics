@@ -1,0 +1,2 @@
+All arithmetic checks passed. 9840 short run expansions tested.
+Upper bound: 305183788000000000000000000000000000000000000000

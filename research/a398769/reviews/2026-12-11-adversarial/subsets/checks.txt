@@ -1,0 +1,4 @@
+Unique multiple of 625 among all 256 suffixes: 9375
+11 lengths verified for counts and zero hits, 130444136179934 arrangements
+L=129, modulus 3^13: complete agreement on all 161 modular matches
+L=365, modulus 3^13: complete agreement on all 122 modular matches
