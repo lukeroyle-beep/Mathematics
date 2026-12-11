@@ -161,6 +161,7 @@ and the Sites skill. Each cycle:
   exact archive SHA-256 against the receipt before recording it. Record data revision, content SHA-256,
   version, deployment ID and actual outcome with `supervisor record-publication`. Do not claim upload
   success from a Git push or local file write alone.
+- Run the permanent [authenticated Site publishing check](SITE_PUBLICATION_CHECK.md) after each normal publication or candidate no-change. Record display acceptance separately from exact native transport status; a successful deployment alone does not verify the page.
 - After terminal readback, call `supervisor close-publication --cycle ID
   --outcome succeeded|failed --data-revision HASH --content-sha256 HASH`.
   For an already successful exact pair, use `--outcome no_change` with both
