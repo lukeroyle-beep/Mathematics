@@ -249,7 +249,12 @@ def start(db,config,p,entry):
     return cycle,now
 
 
-def claim_result(db,cycle,entry):
+def claim_result(db,cycle,entry,status):
+    """The first durable observation of a non-timeout and its claim are atomic.
+
+    Even a sign-out concurrent with a pause must be retained. This only
+    records ownership. Work requires a new guard after commit.
+    """
     e,attempt,_,_,hashes=entry
     now=time.time()
     with db:
@@ -260,8 +265,10 @@ def claim_result(db,cycle,entry):
            join feedback_events f on f.id=t.event and f.state='pending' and f.owner is null
            where t.cycle=? and t.event=? and t.state='checking' and t.owner_pid=?""",
            (cycle,e["id"],os.getpid())).fetchone()
-        require(row and not numerical_work.hold(db) and not numerical_work.outstanding(db)
+        require(row and not numerical_work.outstanding(db)
                 and [r["id"] for r in feedback.pending(db)]==[e["id"]],"status ownership changed")
+        require(status["role"]=="design","wrong status claim")
+        supervisor.event(db,now,cycle,"result_status",status)
         rid=row["reservation"]
         db.execute("update result_preflights set state='claimed' where cycle=?",(cycle,))
         db.execute("""insert into result_wakes(event,cycle,job,attempt,reservation,state,owner_pid,detail)
@@ -290,7 +297,7 @@ class Watch:
             self.sample=time.monotonic()
 
 
-def status_check(db,cycle,role,watch):
+def status_check(db,cycle,role,watch,entry=None):
     watch()
     current=client.probe(guard=watch)
     phase=current.get("telemetry")
@@ -299,10 +306,17 @@ def status_check(db,cycle,role,watch):
     def observed(key):
         value=current.get(key)
         return value if type(value) is bool else None
-    log(db,cycle,"result_status",dict(role=role,phase=phase,timeout=current.get("status_timeout") is True,
+    record=dict(role=role,phase=phase,timeout=current.get("status_timeout") is True,
         seconds=current.get("elapsed_seconds"),signed_in=observed("chatgpt_login"),
-        ordinary=observed("ordinary_usage")))
+        ordinary=observed("ordinary_usage"))
+    if role=="design" and not retryable_status(current):
+        # Never commit a definitive denial while the input is still
+        # retryable. A crash after this transaction is a claimed interruption.
+        claim_result(db,cycle,entry,record)
+    else:
+        log(db,cycle,"result_status",record)
     watch()
+    require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
     return current
 
 
@@ -478,12 +492,11 @@ def run(root,db,config,p,inherited=()):
     watch=Watch(root,db,cycle,time.monotonic()+RESERVATION-20)
     detail=dict(parent=entry[4],worker_ended=entry[1]["ended"],started=started,dispatcher_pid=os.getpid())
     try:
-        current=status_check(db,cycle,"design",watch)
+        current=status_check(db,cycle,"design",watch,entry)
         if retryable_status(current):
             with db:
                 end_check(db,cycle,"timeout",time.time())
             return "pending"
-        claim_result(db,cycle,entry)
         return process(root,db,config,p,entry,cycle,watch,inherited,detail,current)
     except BaseException as exc:
         if db.execute("select 1 from result_preflights where cycle=? and state='checking'",(cycle,)).fetchone():

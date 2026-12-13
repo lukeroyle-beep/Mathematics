@@ -226,7 +226,7 @@ def test_interruption_preserves_charge_and_never_replays(ledger,monkeypatch):
     wake.schema(db)
     entry=wake.eligible(root,db,cfg,p,time.time())
     cycle,_=wake.start(db,cfg,p,entry)
-    wake.claim_result(db,cycle,entry)
+    wake.claim_result(db,cycle,entry,dict(role="design",phase="read_complete"))
     wake.campaign.reserve_model(db,cycle+":design","design","fixture",wake.MECHANISM)
     with pytest.raises(Discrepancy,match="still present"):
         wake.reclaim(db)
@@ -321,6 +321,60 @@ def test_denial_wins_over_later_timeout(ledger,monkeypatch,denial):
     require(wake.run(root,db,cfg,p)=="held" and not calls,"denial became a temporary timeout")
     monkeypatch.setattr(client,"probe",available)
     require(wake.run(root,db,cfg,p)=="idle" and not calls,"ignored retained denial on next wake")
+
+
+@pytest.mark.parametrize("boundary",["crash","guard","pause"])
+@pytest.mark.parametrize("denial",[
+    dict(telemetry="account",chatgpt_login=False),
+    dict(telemetry="catalog",chatgpt_login=True,catalog_complete=False,visible_model_ids=["fixture"]),
+    dict(available(),ordinary_usage=False),
+])
+def test_durable_denial_closes_retry_window(ledger,monkeypatch,boundary,denial):
+    import psutil
+    root,db,cfg,p,calls=ledger
+    def denied(**kw):
+        if boundary=="pause":
+            runner.set_control(db,paused=1,stop=1)
+        return denial
+    monkeypatch.setattr(client,"probe",denied)
+    if boundary=="crash":
+        # Leave the checkout exactly at the first committed status record,
+        # bypassing the normal in-process error handler as process death would.
+        wake.schema(db)
+        entry=wake.eligible(root,db,cfg,p,time.time())
+        cycle,_=wake.start(db,cfg,p,entry)
+        with pytest.raises(RuntimeError,match="post-commit"):
+            def interrupt():
+                if db.execute("select 1 from controller_events where cycle=? and kind='result_status'",
+                              (cycle,)).fetchone():
+                    require(not db.in_transaction,"external status not committed")
+                    raise RuntimeError("post-commit interruption")
+            wake.status_check(db,cycle,"design",interrupt,entry)
+        monkeypatch.setattr(psutil,"pid_exists",lambda pid:False)
+    else:
+        if boundary=="guard":
+            real=wake.Watch.__call__
+            def fail_watch(self,pid=None):
+                if db.execute("select 1 from controller_events where cycle=? and kind='result_status'",
+                              (self.cycle,)).fetchone():
+                    raise Discrepancy("resource guard after status")
+                real(self,pid)
+            monkeypatch.setattr(wake.Watch,"__call__",fail_watch)
+        require(wake.run(root,db,cfg,p)=="held","post-check denial lost")
+        if boundary=="pause":
+            require(runner.control(db)["stop"]=="1","operator stop erased")
+            runner.set_control(db,paused=0,stop=0)
+    monkeypatch.setattr(client,"probe",available)
+    with s.session(root) as (cold,policy):
+        require(wake.run(root,cold,cfg,policy)=="idle" and not calls,"resumed a denied result")
+        record,=wake.observe(cold)
+        event,=feedback.pending(cold)
+        charge=cold.execute("select c.* from coordination c join result_wakes w on w.reservation=c.id").fetchone()
+        require(event["state"]=="claimed" and event["owner"]==record["cycle"] and charge["ended"] and
+                not cold.execute("select 1 from jobs where state='queued'").fetchone(),"missing durable hold")
+        if boundary=="crash":
+            require(record["state"]=="interrupted" and charge["charged_seconds"]>=wake.RESERVATION,
+                    "lost crash reservation")
 
 
 def test_no_catalog_request_after_signout(tmp_path,monkeypatch):
