@@ -96,6 +96,20 @@ no design or review invocation was even reserved. Bind the held cycle as
 `recovery_of`, include separate builder and reviewer contexts and satisfy
 the same parent, proposal and dual-mode test requirements. Keep the original
 hold, charge and result intact. This assignment counts as commissioning.
+For a legacy stream rejected after a clean design process exit, preserve
+the failed call, its charge and the terminal hold. Never reissue that call.
+A separate native commissioning decision can use the underlying numerical
+evidence for a new independently proposed experiment after a reviewed
+source change. Require the digest of the closed rejection, the exact new
+proposal, source and controls, and no prior decision or review of that
+rejected stream. The automatic callback cannot use this route.
+
+Keep the ephemeral sessions limited to the data request. Disable optional
+execution, app, plugin and agent providers explicitly. A structurally valid
+CLI progress checklist is discarded without interpretation. The only
+accepted answer is a single final structured message. Commands, edits,
+MCP activity, searches, unknown items and incomplete turns are rejected.
+Record a bounded event class, never a tool payload or planning text.
 When adding a new method, include an appropriate result handler,
 bounded controls and a checked importer before activating the method.
 

@@ -628,6 +628,9 @@ def test_literal_join_controls_cover_domain_corners(ledger):
 
 def test_command_stream_is_bound_and_read_only(tmp_path):
     cmd=client.args(tmp_path,"fixture")
+    require("mcp_servers={}" in cmd and all("features."+name+"=false" in cmd for name in
+            ("plugins","remote_plugin","unified_exec","code_mode_host","in_app_browser","multi_agent_v2",
+             "multi_agent","skill_search","tool_suggest")),"optional tools still enabled")
     require("--ephemeral" in cmd and "read-only" in cmd and "features.shell_tool=false" in cmd and
             "--ignore-user-config" in cmd and "features.apps=false" in cmd,"unsafe model transport")
     events=[dict(type="thread.started",thread_id="fresh-session"),dict(type="turn.started"),
@@ -635,7 +638,56 @@ def test_command_stream_is_bound_and_read_only(tmp_path):
             dict(type="turn.completed",usage=dict(input_tokens=5,output_tokens=3))]
     def parse(stream):return client.decode("\n".join(map(json.dumps,stream)).encode())
     require(parse(events)["reply"]=={"answer":1},"lost final response")
+    progress=dict(type="todo_list",id="p",items=[dict(text="never retain plan text",completed=False)])
+    steps=[dict(type="item."+verb,item=progress) for verb in ("started","updated","completed")]
+    decoded=parse(events[:2]+steps+events[2:])
+    require(decoded["reply"]=={"answer":1} and "never retain" not in json.dumps(decoded),"progress leaked")
+    for invalid in (dict(progress,command="anything"),dict(progress,items=[{"text":123,"completed":True}]),
+                    dict(progress,items=[{"text":"ignored","completed":True,"tool":"bad"}]),
+                    dict(type="web_search"),dict(type="file_change"),dict(type="mcp_tool_call"),
+                    dict(type="error"),dict(type="collab_tool_call"),dict(type="not-for-the-log")):
+        with pytest.raises(Discrepancy,match="rejected Codex event") as rejected:
+            parse(events[:2]+[dict(type="item.completed",item=invalid)]+events[2:])
+        require("not-for-the-log" not in str(rejected.value),"unknown type leak")
     for stream in (events[:-1],events[:2]+events[2:3]+events[2:],events+[dict(type="error")],
                    events[:2]+[dict(type="item.started",item=dict(type="command_execution"))]+events[2:]):
         with pytest.raises(Discrepancy):
             parse(stream)
+
+
+@pytest.mark.parametrize("fault",["exact","digest","review","timeout","unchanged","partial"])
+def test_replacement_never_replays_an_incomplete_design(ledger,monkeypatch,fault):
+    root,db,cfg,p,calls=ledger
+    def legacy(*args):
+        calls.append("legacy")
+        raise Discrepancy("unexpected Codex tool activity" if fault!="timeout" else "Codex deadline")
+    monkeypatch.setattr(client,"invoke",legacy)
+    require(wake.run(root,db,cfg,p)=="held" and calls==["legacy"],"bad legacy control")
+    old,=wake.observe(db)
+    prior=old["cycle"]
+    event,=feedback.pending(db)
+    with db:
+        if fault=="partial":
+            db.execute("update model_invocations set ended=null,state='reserved' where event=?",(prior+":design",))
+        if fault=="review":
+            s.event(db,time.time(),prior,"result_call",dict(event=prior+":review"))
+    if fault in ("partial","timeout","review"):
+        with pytest.raises(Discrepancy):
+            wake.rejected_design(db,prior,event["id"],event["source_key"])
+        return
+    binding=wake.rejected_design(db,prior,event["id"],event["source_key"])
+    cycle=begin(root,trigger="commissioning",now=time.time())["cycle_id"]
+    s.feedback_action(root,cycle,"claim",event_id=event["id"])
+    claimed,=feedback.pending(db)
+    cfg=dict(cfg,revision=("f"*40 if fault!="unchanged" else cfg["revision"]))
+    _,history,parent=design.context(root,db,claimed["source_key"])
+    value=design.decision(proposed(),history,claimed["id"],cfg)
+    review=dict(cycle=cycle,recovery_of=prior,rejected_design_sha256=digest(binding) if fault!="digest" else "0"*64,
+                builder_context="builder",reviewer_context="reviewer",replacement="new reviewed native experiment",
+                source_revision=cfg["revision"],proposal=proposed(),parent=parent)
+    if fault=="exact":
+        wake.verify_repair(db,cycle,value,review,claimed)
+    else:
+        with pytest.raises(Discrepancy):
+            wake.verify_repair(db,cycle,value,review,claimed)
+    require(calls==["legacy"] and wake.observe(db)==[old],"replayed or mutated failed session")

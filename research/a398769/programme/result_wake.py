@@ -71,8 +71,37 @@ def since_review(db):
     return returns
 
 
+def rejected_design(db,prior,event,job):
+    """Bind a terminal stream rejection to its original call. No model retry."""
+    row=db.execute("""select w.*,r.started,r.ended from result_wakes w
+        join controller_runs r on r.id=w.cycle and r.trigger='result' and r.state='attention_required'
+        join coordination c on c.id=w.reservation and c.outcome='result:held' and c.ended=r.ended
+        join attempts a on a.id=w.attempt and a.job=w.job and a.outcome='closed' and a.ended<=r.started
+        where w.event=? and w.cycle=? and w.job=? and w.state='held' and w.model_group is null
+        and r.ended is not null and not exists (select 1 from controller_reviews where cycle=w.cycle)
+        and not exists (select 1 from feedback_decisions where event=w.event)""",(event,prior,job)).fetchone()
+    require(row,"no terminal rejected design")
+    detail=json.loads(row["detail"])
+    require(detail.get("diagnostic")=="unexpected Codex tool activity" and detail.get("failure")=="Discrepancy"
+            and set(detail)=={"parent","dispatcher_pid","started","worker_ended","failure","diagnostic"}
+            and detail["dispatcher_pid"]==row["owner_pid"] and detail["started"]==row["started"],
+            "only a closed legacy stream rejection can be replaced")
+    calls=db.execute("select * from model_invocations where event in (?,?)",(prior+":design",prior+":review")).fetchall()
+    require(len(calls)==1 and calls[0]["role"]=="design" and calls[0]["event"]==prior+":design" and
+            calls[0]["mechanism"]==MECHANISM and calls[0]["state"]=="failed" and
+            calls[0]["ended"] and row["started"]<=calls[0]["reserved"]<=calls[0]["ended"]<=row["ended"],
+            "missing exact failed design")
+    events=[dict(x) for x in db.execute("""select * from controller_events where cycle=?
+            and kind in ('result_call','result_call_closed') order by time""",(prior,))]
+    require([x["kind"] for x in events]==["result_call","result_call_closed"] and
+            json.loads(events[0]["data"])["event"]==prior+":design" and
+            json.loads(events[1]["data"])=={"event":prior+":design","outcome":"failed"},
+            "unconfirmed rejected stream")
+    return dict(held=dict(row),call=dict(calls[0]),events=events,parent=detail["parent"])
+
+
 def verify_repair(db,cycle,value,review,ancestor):
-    """An independent commissioning decision can take up an old zero-call hold.
+    """An independent commissioning decision can take up an old diagnosed hold.
 
     It is a new, reviewed experiment. The held callback stays terminal.
     """
@@ -82,6 +111,14 @@ def verify_repair(db,cycle,value,review,ancestor):
             review.get("cycle")==cycle and review.get("reviewer_context") and
             review.get("builder_context") and review["reviewer_context"]!=review["builder_context"],
             "commissioning requires an independent repair review")
+    if "rejected_design_sha256" in review:
+        rejected=rejected_design(db,prior,value["event"],ancestor["source_key"])
+        require(review["rejected_design_sha256"]==digest(rejected) and rejected["parent"]==review.get("parent")
+                and review.get("replacement")=="new reviewed native experiment"
+                and review.get("source_revision")==value["source_revision"]!=rejected["parent"]["source_revision"]
+                and review.get("proposal",{}).get("action")=="develop",
+                "replacement is not independently bound to a new release and rejected design")
+        return
     row=db.execute("""select w.detail from result_wakes w
         join controller_runs r on r.id=w.cycle and r.trigger='result' and r.state='attention_required'
         join coordination c on c.id=w.reservation and c.outcome='result:held' and c.ended=r.ended
@@ -392,7 +429,7 @@ def tests(spec,watch):
 
 
 def review_input(value,row,checks,answer,parent,history):
-    return ("Independent admission review. No tools. Return one JSON object. The exact candidate digest is "
+    return ("Independent admission review. No tools, plans or progress messages. Return only one final JSON object. The exact candidate digest is "
             +digest(value)+". Echo this digest verbatim in decision_sha256. Check the actual question, prior "
             "evidence, geometry, finite scope, budget and independent controls. Reject a duplicate, unbounded "
             "or vacuous experiment, any inference that a partial match is a witness, or a missing control. "

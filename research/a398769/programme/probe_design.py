@@ -11,7 +11,9 @@ PROGRAM = obj(head=NUM, outer=NUM, seven=BOOL, threes=NUM, positions=dict(type="
 DESIGN = obj(action=dict(type="string",enum=["develop","stop"]), program=PROGRAM,
              hypothesis=STRING, alternative=STRING, rationale=STRING, on_empty=STRING, on_survival=STRING)
 TEXT = ("hypothesis","alternative","rationale","on_empty","on_survival")
-GUIDE = """A398769. Use no tools. Design one useful new finite experiment from the verified return.
+GUIDE = """A398769. Respond with only the final JSON object. No commentary, progress updates,
+plans, tools or external actions. Do not compute the new answer. Design one useful new
+finite experiment from the verified return using the supplied values alone.
 Your JSON is the actual program, not a suggestion. No shell, paths, code, URLs or personal data.
 We study 157 decimal digits: one five, one seven, 108 nines and 47 threes. Sum 1125.
 D = product times sum = 4375 * 3^265. Last four digits forced to 9375.

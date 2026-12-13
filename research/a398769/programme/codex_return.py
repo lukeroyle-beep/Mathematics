@@ -23,6 +23,9 @@ def obj(**fields):
 
 STRING = {"type": "string"}
 CHECK = obj(accepted={"type": "boolean"}, decision_sha256=STRING, verdict=STRING)
+DISABLED=("shell_tool","unified_exec","shell_snapshot","code_mode_host","code_mode","apps",
+          "in_app_browser","plugins","remote_plugin","skill_search","tool_suggest",
+          "multi_agent","multi_agent_v2","memories")
 
 
 def available(status):
@@ -42,11 +45,27 @@ def args(scratch, model):
     return [str(CLI), "exec", "--ephemeral", "--json", "--sandbox", "read-only",
             "--ignore-user-config", "--skip-git-repo-check", "--model", model,
             "-c", 'forced_login_method="chatgpt"', "-c", 'model_provider="openai"',
-            "-c", "features.shell_tool=false", "-c", "features.apps=false",
-            "-c", "features.multi_agent=false", "-c", "features.memories=false",
+            *(arg for feature in DISABLED for arg in ("-c","features."+feature+"=false")),
+            "-c", "mcp_servers={}",
             "-c", 'web_search="disabled"', "-c", "analytics.enabled=false",
             "-c", "sqlite_home="+json.dumps(str(scratch)), "-c", "log_dir="+json.dumps(str(scratch)),
             "--output-schema", str(scratch / "reply.json"), "-"]
+
+
+def rejected_item(kind):
+    """Keep a useful class without copying any model text or unknown names."""
+    known={"command_execution","file_change","mcp_tool_call","web_search","error",
+           "collab_tool_call","image_view","dynamic_tool_call","todo_list","plan_update"}
+    return kind if type(kind) is str and kind in known else "unknown"
+
+
+def progress_only(item):
+    # CLI plan updates are passive progress records. Nothing in them enters
+    # the decision, the receipt or a second prompt. No action item is run.
+    return (set(item)=={"id","type","items"} and item["type"]=="todo_list"
+            and type(item["id"]) is str and type(item["items"]) is list and len(item["items"])<=24
+            and all(type(x) is dict and set(x)=={"text","completed"} and
+                    type(x["text"]) is str and type(x["completed"]) is bool for x in item["items"]))
 
 
 def decode(raw):
@@ -54,13 +73,17 @@ def decode(raw):
     events = [json.loads(line) for line in raw.splitlines() if line.strip()]
     kinds = [e.get("type") for e in events]
     require(kinds[:2] == ["thread.started", "turn.started"] and kinds[-1:] == ["turn.completed"] and
-            all(k in ("item.started","item.completed") for k in kinds[2:-1]), "incomplete or failed Codex stream")
+            all(k in ("item.started","item.updated","item.completed") for k in kinds[2:-1]), "incomplete or failed Codex stream")
     session = events[0].get("thread_id")
     require(isinstance(session, str) and re.fullmatch(r"[A-Za-z0-9_-]{8,100}", session), "missing Codex session")
     messages = []
     for e in events[2:-1]:
         item = e["item"]
-        require(item["type"] in ("reasoning", "agent_message"), "unexpected Codex tool activity")
+        require(type(item) is dict,"malformed Codex event")
+        if progress_only(item):
+            continue
+        require(e["type"]!="item.updated" and item.get("type") in ("reasoning", "agent_message"),
+                "rejected Codex event "+rejected_item(item.get("type")))
         if e["type"] == "item.completed" and item["type"] == "agent_message":
             messages.append(item["text"])
     usage = events[-1]["usage"]
@@ -69,6 +92,7 @@ def decode(raw):
     reply = json.loads(messages[0])
     require(type(reply) is dict, "Codex reply must be an object")
     return dict(session=session, input_tokens=usage["input_tokens"], output_tokens=usage["output_tokens"],
+                item_types=[e["item"]["type"] for e in events[2:-1]],
                 reply=reply, response_sha256=digest(reply))
 
 
