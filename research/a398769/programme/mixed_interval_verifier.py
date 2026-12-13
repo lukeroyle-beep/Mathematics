@@ -22,6 +22,15 @@ def admissible(middle, width, count):
     return least <= middle <= greatest
 
 
+def stop_on_full_hit(word):
+    """An unexpected hit belongs in the durable worker error, even on a different traversal."""
+    digits = list(map(int, word))
+    divisor = prod(digits) * sum(digits)
+    require(int(word) % divisor != 0,
+            "possible full-divisor witness, stop for immediate independent review: " + word)
+    return divisor
+
+
 def literal_blocks(tail, width, period, tick):
     """Split unknown low digits differently. Combine the head with the units side."""
     last = (tail - 12) // 2
@@ -80,16 +89,13 @@ def check_interval(length, row, tick, *, removed=1):
             continue
         word = head + str(middle) + low + "9375"
         require(len(word) == length and int(word) % (divisor // removed) == 0, "literal residue mismatch")
-        hit = set(str(middle)) <= {"3", "9"} and word.count("9") == nines
-        if hit:
-            original = list(map(int, word))
-            require(sum(original) == 1125 and prod(original) * sum(original) == divisor,
-                    "literal candidate inventory mismatch")
-            hit = int(word) % divisor == 0
+        if set(str(middle)) <= {"3", "9"} and word.count("9") == nines:
+            actual = stop_on_full_hit(word)
+            require(sum(map(int, word)) == 1125 and actual == divisor, "literal candidate inventory mismatch")
         trans = str.maketrans("39", "01")
         mask = str((middle - int("3" * width)) // 6).zfill(width)
         survivors.append({"prefix": head.translate(trans), "low": low.translate(trans),
-                          "middle": mask, "literal_hit": hit})
+                          "middle": mask, "literal_hit": False})
         # A single confirmed example suffices. Producer and verifier have
         # different traversal orders, so match the exact submitted example.
         if length == 157 and survivors[-1:] == row.get("survivors"):
@@ -107,8 +113,6 @@ def check_interval(length, row, tick, *, removed=1):
                 "outcome": ("calibration" if length == 155 else "interval_survives" if survivors else
                             "independent_of_seven" if removed == 7 else "composition_excluded")}
     require(encoded(row) == encoded(expected), "mixed interval certificate disagrees with literal computation")
-    require(not any(s["literal_hit"] for s in survivors),
-            "possible full-divisor witness retained in producer result, stop for immediate review")
 
 
 def check_seven_factor(length, row, tick):

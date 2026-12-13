@@ -64,6 +64,15 @@ def sync(root,db,now):
             add(db,'verified_result',r['job'],payload,now)
         elif r['state'] in ('failed','blocked'):
             add(db,'failed_result',r['job']+':'+r['state']+':'+str(r['attempts']),{'job':r['job'],'state':r['state'],'attempts':r['attempts'],'parent_decision':r['decision'],'generation':r['generation']},now)
+    # Verification can fail with a completed-unverified producer. Record a
+    # distinct incident, without crediting the producer or duplicating its failure.
+    for r in db.execute("""
+            select a.*,v.id,v.state,v.attempts from feedback_assignments a
+            join jobs j on j.id=a.job join jobs v on v.dependency=j.id and v.role='verify'
+            where j.state='completed-unverified' and v.state in ('failed','blocked')""").fetchall():
+        add(db,'failed_result',r['id']+':'+r['state']+':'+str(r['attempts']),
+            {'job':r['job'],'failed_job':r['id'],'state':r['state'],'attempts':r['attempts'],
+             'parent_decision':r['decision'],'generation':r['generation']},now)
     from supervisor import next_review,policy
     schedule=policy(root)
     for r in db.execute('select * from feedback_decisions where reconsider_at is not null').fetchall():

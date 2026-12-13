@@ -15,6 +15,18 @@ def outstanding(db):
             if r["state"] in LIVE_STATES]
 
 
+def hold(db):
+    failed = db.execute("""
+        select j.id, j.state from feedback_assignments a join jobs j on j.spec_id=a.job
+        where j.state in ('failed','blocked') order by j.rowid limit 1""").fetchone()
+    if failed:
+        return {"state": "hold", "kind": failed["state"], "job": failed["id"]}
+    control = dict(db.execute("select key, value from control"))
+    if control.get("paused") == "1" or control.get("stop") == "1":
+        return {"state": "hold", "kind": control.get("pause_kind") or "stop"}
+    return None
+
+
 def last_design(db):
     for row in db.execute("select payload from feedback_decisions order by created desc, rowid desc"):
         value = json.loads(row["payload"])
@@ -50,9 +62,9 @@ def calibrated(root, db):
 
 def plan(root, db, config):
     """A proposal is never a queued task. Recompute inside the admission transaction."""
-    control = dict(db.execute("select key, value from control"))
-    if control.get("paused") == "1" or control.get("stop") == "1":
-        return {"state": "hold", "kind": control.get("pause_kind") or "stop"}
+    held = hold(db)
+    if held:
+        return held
     jobs = outstanding(db)
     if jobs:
         return {"state": "in_flight", "jobs": jobs}
@@ -114,6 +126,19 @@ def draft(event, offer):
 def offer_for_inbox(root, db, cycle, events, now):
     from feedback import add, evidence_ancestor, pending
     offer = plan(root, db, read(Path(root) / "config.json"))
+    if offer["state"] == "hold" and not events:
+        # A stop may have arrived after the last healthy wait or assignment.
+        decisions = [json.loads(r[0]) for r in db.execute(
+            "select payload from feedback_decisions where cycle=? order by created,rowid", (cycle,))]
+        if decisions and not any(d.get("numerical_blocker") for d in decisions):
+            last = decisions[-1]
+            origin = db.execute("select payload from feedback_events where id=?", (last["event"],)).fetchone()
+            assigned = db.execute("select generation from feedback_assignments where decision=?", (last["id"],)).fetchone()
+            extra = {"cycle": cycle, "previous_decision": last["id"],
+                     "generation": assigned[0] if assigned else json.loads(origin[0]).get("generation", 0),
+                     "next_question": "Diagnose the worker hold and preserve its controls."}
+            add(db, "cycle_review", cycle + ":hold", extra, now)
+            events[:] = pending(db)
     if offer["state"] == "ready":
         for event in events:
             if offer["parent"]:
@@ -152,6 +177,7 @@ def admission(root, db, config, cycle, value, review, ancestor, now):
     """An assignment needs fresh review, exact provenance and the correct input."""
     action = value["action"]
     if action == "wait":
+        require(not hold(db), "cannot wait on held or failed work")
         return
     recorded = db.execute("""
         select mi.reserved, mi.ended from controller_reviews cr
@@ -188,8 +214,9 @@ def admission(root, db, config, cycle, value, review, ancestor, now):
 def finish(db, cycle):
     if db.execute("select trigger from controller_runs where id=?", (cycle,)).fetchone()[0] != "scheduled":
         return
-    if outstanding(db):
+    held = hold(db)
+    if outstanding(db) and not held:
         return
     decisions = [json.loads(r[0]) for r in db.execute("select payload from feedback_decisions where cycle=?", (cycle,))]
-    require(any(d["action"] == "assign" or d.get("numerical_blocker") for d in decisions),
+    require(any((d["action"] == "assign" and not held) or d.get("numerical_blocker") for d in decisions),
             "an idle scheduled cycle needs an independently reviewed numerical disposition")

@@ -44,6 +44,15 @@ def test_literal_nonzero_and_empty_controls():
     require(not literal.admissible(39, 2, -1), "impossible weight")
 
 
+@pytest.mark.parametrize("implementation", [m, literal])
+def test_unexpected_full_hit_is_retained_immediately(implementation):
+    # Unrestricted positive control. The production caller first checks the
+    # literal alphabet and counts. A later example must never erase a hit.
+    with pytest.raises(Discrepancy, match="immediate independent review: 111$"):
+        implementation.stop_on_full_hit("111")
+    implementation.stop_on_full_hit("357937935933375")
+
+
 @pytest.mark.parametrize("length,relaxed", [(155, False), (157, False), (157, True)])
 def test_spec_boundaries(length, relaxed):
     spec = m.make_spec(length, {"revision": "a"*40, "environment": {}, "source_hashes": {}}, omit_seven=relaxed)

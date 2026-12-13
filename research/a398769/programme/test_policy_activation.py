@@ -82,10 +82,26 @@ def fake_activation(migration,monkeypatch,*,fail_spec=False):
             return real_atomic(path,value)
         monkeypatch.setattr(activate,"atomic",fail)
     review=root/"review.json";models=root/"models.json"
+    import mixed_intervals as mixed
+    config=dict(old,revision=revision,source_hashes=activate.snapshot_files(source))
+    specs=[mixed.make_spec(155,config),mixed.make_spec(157,config),mixed.make_spec(157,config,omit_seven=True)]
     atomic(review,{"accepted":True,"independent":True,"executable_manifest":activate.executable_manifest(source),
+                   "source_revision":revision, "source_manifest_sha256":digest(config["source_hashes"]),
+                   "interval_specs":{s["id"]:digest(s) for s in specs},
                    "tests_passed":True,"optimized_tests_passed":True})
     atomic(models,{"calls":[]})
     return review,models,launches
+
+
+@pytest.mark.parametrize("field", ["source_revision","source_manifest_sha256","interval_specs","replay47_native_sha256"])
+def test_activation_rejects_unbound_numerical_release(migration,monkeypatch,field):
+    root,db,old,source=migration
+    path,models,launches=fake_activation(migration,monkeypatch)
+    atomic(path,dict(read(path),**{field:"changed"}))
+    with pytest.raises(Discrepancy,match="review"):
+        activate.activate(path,models,root,migrate_unstarted=True)
+    require(not launches and read(root/"config.json")==old and not list((root/"migrations").iterdir()),
+            "unreviewed migration attempted")
 
 
 def test_default_still_rejects_queued(migration,monkeypatch):

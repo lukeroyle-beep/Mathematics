@@ -137,6 +137,26 @@ def native_replay_payload(bundle, review):
     return payload
 
 
+def reviewed_snapshot(review, old, revision, source, native):
+    """Bind all copied bytes and the resulting job identities before cutover."""
+    import hashlib
+    import mixed_intervals as mixed
+    from replay47 import NATIVE
+    tools = {name: hashlib.sha256(data).hexdigest() for name, data in native.items()}
+    if set(NATIVE.values()) & set(old["source_hashes"]):
+        require(set(tools) == set(NATIVE.values()), "keep both reviewed native replay tools")
+    require(review.get("replay47_native_sha256", {}) == tools, "reviewed native payload differs")
+    hashes = dict(snapshot_files(source), **tools)
+    require(review.get("source_revision") == revision and review.get("source_manifest_sha256") == digest(hashes),
+            "review must bind published revision and complete snapshot")
+    config = dict(old, revision=revision, source_hashes=hashes)
+    specs = [mixed.make_spec(length, config) for length in mixed.LENGTHS]
+    specs.append(mixed.make_spec(157, config, omit_seven=True))
+    require(review.get("interval_specs") == {s["id"]: digest(s) for s in specs},
+            "review must bind exact numerical specifications")
+    return hashes
+
+
 def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted=False,adopt_recorded_health_hold=False,decouple_household=False,replay47_bundle=None):
     root=Path(root)
     require(SOURCE.parents[2].is_dir(),"repository path")
@@ -180,6 +200,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             require(not before.get("cleanup_group"),"unresolved mathematics process group")
             require(before.get("cleanup_groups","[]")=="[]","unresolved recovered process groups")
             require(runner.environment()==old["environment"],"environment drift")
+            intended = reviewed_snapshot(review, old, revision, SOURCE, native)
             # No existing health/operator/usage pause is released here.
             backup=root/"migrations"/str(time.time_ns());backup.mkdir(parents=True)
             atomic(backup/"config-before.json",old);atomic(backup/"control-before.json",before)
@@ -201,6 +222,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
                 (snapshot/name).write_bytes(data)
                 (snapshot/name).chmod(0o555)
             hashes={p.name:file_hash(p) for p in snapshot.iterdir()};snapshot.chmod(0o555)
+            require(hashes == intended and review == read(review_path), "candidate drift during snapshot copy")
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
                         model_lane="native_codex_heartbeat",subscription_reserve_percent=0,feedback_protocol=1,

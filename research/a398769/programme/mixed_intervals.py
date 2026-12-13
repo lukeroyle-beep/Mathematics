@@ -127,6 +127,11 @@ def interval_controls(tick):
     require(not list(matches(steps, 25, 101, 2, 1, tick)), "empty control")
 
 
+def stop_on_full_hit(word):
+    require(not original(int(word))["qualifies"],
+            "possible full-divisor witness, stop for immediate independent review: " + word)
+
+
 def investigate(length, tick, *, omit_seven=False):
     job_id(length, omit_seven=omit_seven)
     interval_controls(tick)
@@ -149,12 +154,11 @@ def investigate(length, tick, *, omit_seven=False):
         prefix = format(rank >> tail, f"0{PREFIX}b")
         low = format(rank % (1 << tail), f"0{tail}b")
         candidate = str(middle).zfill(middle_width)
-        hit = set(candidate) <= {"0", "1"} and candidate.count("1") == nines - 1 - rank.bit_count()
-        if hit:
+        if set(candidate) <= {"0", "1"} and candidate.count("1") == nines - 1 - rank.bit_count():
             word = (prefix + candidate + low).translate(str.maketrans("01", "39")) + "9375"
+            stop_on_full_hit(word)
             require(int(word) % (divisor // 7 if omit_seven else divisor) == 0, "literal residue mismatch")
-            hit = original(int(word))["counterexample"]
-        survivors.append({"prefix": prefix, "low": low, "middle": candidate, "literal_hit": hit})
+        survivors.append({"prefix": prefix, "low": low, "middle": candidate, "literal_hit": False})
         if length == 157:
             break
     complete = length == 155 or not survivors

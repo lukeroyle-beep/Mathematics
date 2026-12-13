@@ -1,4 +1,5 @@
 """Scheduled admission, return and interruption tests using isolated ledgers."""
+import json
 import pytest
 
 from common import Discrepancy, atomic, digest, envelope, read, require
@@ -136,3 +137,49 @@ def test_tampered_parent_rejected_at_admission(enabled):
     with pytest.raises(Discrepancy, match="hash drift"):
         resolve(enabled, cycle, draft, checked, now=2005)
     require(len(s.status(enabled)["feedback"]["assignments"]) == 1, "drift allowed assignment")
+
+
+@pytest.mark.parametrize("state", ["failed", "blocked"])
+def test_failed_verifier_is_an_incident_never_a_wait(enabled, state):
+    job = assign(enabled, 1000)
+    db = runner.connect(enabled)
+    with db:
+        db.execute("update jobs set state='completed-unverified' where id=?", (job,))
+        db.execute("update jobs set state=?,attempts=1 where id=?", (state, job+"-verify"))
+    if state == "failed":
+        runner.set_control(db, paused=1, stop=0, pause_kind="integrity")
+    db.close()
+    cycle, event, offer = intake(enabled, 2000)
+    require(event["kind"] == "failed_result" and json.loads(event["payload"])["failed_job"] == job+"-verify"
+            and offer == {"state": "hold", "kind": state, "job": job+"-verify"}, "missing verifier incident")
+    prior = s.status(enabled)["feedback"]["decisions"][0]["decision"]
+    wait = dict(prior, id="bad-wait", action="wait", specification=None, event=event["id"], wait_for=[job])
+    with pytest.raises(Discrepancy, match="cannot wait"):
+        resolve(enabled, cycle, wait, now=2003)
+    with pytest.raises(Discrepancy, match="unresolved research"):
+        s.finish(enabled, cycle, "No review", now=2004)
+    design = {key: "Investigate the failed verification and " + key for key in numerical_work.DESIGN_FIELDS}
+    decision = dict(wait, id="incident", action="defer", wait_for=[], numerical_blocker=design)
+    resolve(enabled, cycle, decision, receipt(enabled, cycle, decision, 2005), now=2010)
+    require(not s.feedback_action(enabled, cycle, "inbox", now=2011)["events"], "duplicated incident")
+    s.finish(enabled, cycle, "Retained worker incident", "deferred", now=2012)
+    require(s.status(enabled)["worker_paused"] == (state == "failed"), "changed hold")
+
+
+def test_operator_stop_after_wait_requires_fresh_disposition(enabled):
+    job = assign(enabled, 1000)
+    cycle, event, offer = intake(enabled, 2000)
+    prior = s.status(enabled)["feedback"]["decisions"][0]["decision"]
+    wait = dict(prior, id="healthy-wait", action="wait", specification=None, event=event["id"], wait_for=[job])
+    resolve(enabled, cycle, wait, now=2003)
+    db = runner.connect(enabled)
+    runner.set_control(db, paused=1, stop=1, pause_kind="operator")
+    db.close()
+    with pytest.raises(Discrepancy, match="independently reviewed"):
+        s.finish(enabled, cycle, "Worker was healthy", now=2004)
+    response = s.feedback_action(enabled, cycle, "inbox", now=2005)
+    incident, = response["events"]
+    require(response["numerical"]["state"] == "hold" and incident["id"] != event["id"], "missing new hold")
+    claim(enabled, cycle, incident["id"], now=2006)
+    with pytest.raises(Discrepancy, match="cannot wait"):
+        resolve(enabled, cycle, dict(wait, id="late-wait", event=incident["id"]), now=2007)
