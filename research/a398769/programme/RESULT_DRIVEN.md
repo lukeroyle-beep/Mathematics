@@ -34,10 +34,14 @@ source review, tests and installation before it can use this lane.
    ordinary wake checks again. Each event can have only one claimed result
    cycle. A login or quota denial stays held for a regular review. A late
    timeout after design never replays the design session.
-   Commit a definitive status and its claim in one transaction before
+   Commit a definitive denial and its claim in one transaction before
    the next resource check. A pause or process failure after a recorded
    denial cannot make that input eligible for automatic retry. A claim
    grants no permission to start a model while the worker is held.
+   A resource guard that interrupts a status read is not an account
+   decision. Keep the input unclaimed for the next healthy wake. Recheck
+   resources on success before taking ownership. An explicit pause
+   continues to block subsequent intake. Never repeat a model attempt.
 2. Check the ordinary ChatGPT allowance. The separate status probe
    cannot start a model turn. Use a fresh ephemeral Codex process,
    read-only sandbox, no shell or apps, structured response and bounded

@@ -27,15 +27,20 @@ def probe(executable=None,*,guard=None):
                             "-c","log_dir="+json.dumps(scratch),"-c","analytics.enabled=false"],
                            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=env,cwd=scratch)
         buffer=bytearray(); received=0;seq=0
+        checking_guard=False
         def request(method,params):
-            nonlocal seq,received
+            nonlocal seq,received,checking_guard
             if method not in METHODS:raise ValueError("status-only protocol")
             seq+=1;p.stdin.write((json.dumps({"id":seq,"method":method,"params":params})+"\n").encode());p.stdin.flush()
             with selectors.DefaultSelector() as selector:
                 selector.register(p.stdout,selectors.EVENT_READ)
                 while time.monotonic()<deadline:
                     if guard is not None:
+                        # The caller owns pause and resource exceptions, even
+                        # if they subclass a status parser error such as ValueError.
+                        checking_guard=True
                         guard()
+                        checking_guard=False
                     if b"\n" in buffer:
                         line,_,rest=buffer.partition(b"\n");buffer[:]=rest
                         value=json.loads(line)
@@ -81,6 +86,8 @@ def probe(executable=None,*,guard=None):
             result["weekly_observations"]=windows
             result["telemetry"]="read_complete"
         except (OSError,ValueError,TimeoutError,KeyError) as exc:
+            if checking_guard:
+                raise
             result["error"]=type(exc).__name__+": "+str(exc)
             if type(exc) is TimeoutError and str(exc)=="status timeout":
                 result["status_timeout"]=True

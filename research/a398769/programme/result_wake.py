@@ -8,7 +8,7 @@ import uuid
 
 import campaign
 import codex_return as client
-from common import digest, encoded, read, require
+from common import Discrepancy, digest, encoded, read, require
 from exclusive import peer_guard
 import feedback
 import mixed_probe
@@ -279,6 +279,10 @@ def claim_result(db,cycle,entry,status):
         supervisor.event(db,now,cycle,"feedback_claim",dict(event=e["id"],state="claimed",kind=e["kind"]))
 
 
+class ResourceHold(Discrepancy):
+    """A transient observation, distinct from a credential or protocol error."""
+
+
 class Watch:
     def __init__(self,root,db,cycle,deadline):
         self.root,self.db,self.cycle,self.deadline=root,db,cycle,deadline
@@ -293,7 +297,8 @@ class Watch:
         ctl=runner.control(self.db)
         require(ctl.get("paused")!="1" and ctl.get("stop")!="1","worker paused during result intake")
         if time.monotonic()-self.sample>=2:
-            require(not runner.violation(runner.observe_resources(self.root,pid)), "resource hold during result intake")
+            if runner.violation(runner.observe_resources(self.root,pid)):
+                raise ResourceHold("resource hold during result intake")
             self.sample=time.monotonic()
 
 
@@ -310,13 +315,22 @@ def status_check(db,cycle,role,watch,entry=None):
         seconds=current.get("elapsed_seconds"),signed_in=observed("chatgpt_login"),
         ordinary=observed("ordinary_usage"))
     if role=="design" and not retryable_status(current):
-        # Never commit a definitive denial while the input is still
-        # retryable. A crash after this transaction is a claimed interruption.
+        try:
+            client.available(current)
+        except Discrepancy:
+            # Never leave a committed denial retryable, even on a pause or
+            # crash at the next guard. A failed status never starts a model.
+            claim_result(db,cycle,entry,record)
+            watch()
+            raise
+        # A clean account check is still unclaimed if pressure intervenes.
+        watch()
+        require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
         claim_result(db,cycle,entry,record)
     else:
         log(db,cycle,"result_status",record)
-    watch()
-    require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
+        watch()
+        require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
     return current
 
 
@@ -487,7 +501,8 @@ def run(root,db,config,p,inherited=()):
     entry=eligible(root,db,config,p,now)
     if not entry:
         return "idle"
-    require(not runner.violation(runner.observe_resources(root)), "resource hold")
+    if runner.violation(runner.observe_resources(root)):
+        return "deferred"
     cycle,started=start(db,config,p,entry)
     watch=Watch(root,db,cycle,time.monotonic()+RESERVATION-20)
     detail=dict(parent=entry[4],worker_ended=entry[1]["ended"],started=started,dispatcher_pid=os.getpid())
@@ -502,6 +517,8 @@ def run(root,db,config,p,inherited=()):
         if db.execute("select 1 from result_preflights where cycle=? and state='checking'",(cycle,)).fetchone():
             with db:
                 end_check(db,cycle,"blocked",time.time())
+            if isinstance(exc,ResourceHold):
+                return "deferred"
             raise
         # No invented result or retry after an uncertain invocation. The normal
         # inbox can reclaim this event from an ended result owner.
@@ -541,6 +558,7 @@ def after_dispatch(root):
                     if not numerical_work.hold(db):
                         message={"assigned":"Codex developed, tested and queued a reviewed successor",
                                  "pending":"subscription status timed out before claim; check next wake",
+                                 "deferred":"temporary resource hold before claim; check next healthy wake",
                                  "stopped":"Codex returned a proof question to the scheduled review",
                                  "held":"result needs scheduled diagnosis"}[state]
                         with db:

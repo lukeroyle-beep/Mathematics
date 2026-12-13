@@ -398,6 +398,61 @@ for line in sys.stdin:
             not record.get("status_timeout") and not wake.retryable_status(record),"sign-out fell through to catalog")
 
 
+@pytest.mark.parametrize("exception",[Discrepancy("pause"),ValueError("resource"),OSError("monitor"),
+                                      TimeoutError("status timeout"),KeyError("sample")])
+def test_guard_exceptions_are_not_status_responses(ledger,tmp_path,monkeypatch,exception):
+    import model_route
+    fake=tmp_path/"quiet-status"
+    fake.write_text("#!"+sys.executable+"\nimport time\ntime.sleep(10)\n")
+    fake.chmod(0o700)
+    def guard():
+        raise exception
+    with pytest.raises(type(exception)) as exc:
+        model_route.probe(fake,guard=guard)
+    require(exc.value is exception,"converted guard error to a subscription response")
+
+
+@pytest.mark.parametrize("stage",["entry","during","persistent","after","operator"])
+def test_temporary_pressure_cannot_claim_or_impersonate_denial(ledger,tmp_path,monkeypatch,stage):
+    import model_route
+    root,db,cfg,p,calls=ledger
+    fake=tmp_path/"waiting-status"
+    fake.write_text("#!"+sys.executable+"\nimport time\ntime.sleep(10)\n")
+    fake.chmod(0o700)
+    samples=[]
+    def pressure(obs):
+        samples.append(True)
+        if stage=="entry":return len(samples)==1
+        return stage=="persistent" and len(samples)>=3 or stage in ("during","after") and len(samples)==3
+    monkeypatch.setattr(runner,"violation",pressure)
+    def account(*,guard):
+        # Force Watch's next real sample without waiting for the 2s interval.
+        guard.sample=0
+        if stage=="operator":
+            runner.set_control(db,paused=1,stop=1,pause_kind="operator")
+        if stage=="after":
+            return available()
+        return model_route.probe(fake,guard=guard)
+    monkeypatch.setattr(client,"probe",account)
+    if stage=="operator":
+        with pytest.raises(Discrepancy,match="paused"):
+            wake.run(root,db,cfg,p)
+        require(runner.control(db)["stop"]=="1" and wake.run(root,db,cfg,p)=="idle","operator stop lost")
+        runner.set_control(db,paused=0,stop=0,pause_kind="")
+    else:
+        require(wake.run(root,db,cfg,p)=="deferred","resource hold misclassified")
+    row,=feedback.pending(db)
+    require(not calls and row["state"]=="pending" and row["owner"] is None and not wake.observe(db)
+            and not db.execute("select 1 from coordination where ended is null").fetchone()
+            and not db.execute("select 1 from controller_events where kind='result_status'").fetchone(),
+            "claimed work or reported a login observation under pressure")
+    monkeypatch.setattr(client,"probe",available)
+    monkeypatch.setattr(runner,"violation",lambda *a:None)
+    with s.session(root) as (cold,policy):
+        require(wake.run(root,cold,cfg,policy)=="assigned" and len(calls)==2,"healthy retry never happened")
+        require(wake.run(root,cold,cfg,policy)=="idle" and len(calls)==2,"duplicate call on healthy retry")
+
+
 def test_late_status_timeout_never_repeats_design(ledger,monkeypatch):
     root,db,cfg,p,calls=ledger
     def probe(**kw):
