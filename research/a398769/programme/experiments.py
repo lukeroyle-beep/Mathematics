@@ -151,3 +151,7 @@ REGISTERED[REPLAY47] = replay47_forward
 
 from local_information import phase_map, prefix_compat
 REGISTERED.update({"phase-map":phase_map,"prefix-compat":prefix_compat})
+
+from mixed_intervals import KIND as MIXED_INTERVAL, DEPENDENCE, investigate, test_seven_factor
+REGISTERED[MIXED_INTERVAL] = investigate
+REGISTERED[DEPENDENCE] = test_seven_factor

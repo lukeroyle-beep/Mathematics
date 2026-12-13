@@ -114,6 +114,11 @@ def claim(db,cycle,event,now):
 def validate_decision(value,review,config,now,p):
     from supervisor import safe_text,safe_evidence,IDENT,REVISION,SHA
     fields={'id','event','action','rationale','source_revision','evidence','specification','finding','wait_for','next_question'}
+    if config.get("numerical_pipeline") == 1 and isinstance(value, dict) and "numerical_blocker" in value:
+        from numerical_work import check_design
+        require(value.get("action") in ("reason", "defer"), "unexpected numerical blocker")
+        check_design(value["numerical_blocker"])
+        fields.add("numerical_blocker")
     require(isinstance(value,dict) and set(value)==fields,'unknown feedback decision fields')
     require(isinstance(value['id'],str) and IDENT.fullmatch(value['id']),'invalid decision identity')
     require(isinstance(value['event'],str) and SHA.fullmatch(value['event']),'invalid decision event')
@@ -139,7 +144,8 @@ def validate_decision(value,review,config,now,p):
                 'environment':digest(config['environment']),'template':spec['template']},'successor provenance differs from installed source')
         require(review.get('source_manifest_sha256')==digest(config['source_hashes']),'decision review does not bind installed manifest')
     else:require(value['specification'] is None,'unexpected successor specification')
-    require((value['action']=='reason')==(value['finding'] is not None),'reasoning action requires one reviewed finding')
+    if value["action"] != "assign" or config.get("numerical_pipeline") != 1:
+        require((value['action']=='reason')==(value['finding'] is not None),'reasoning action requires one reviewed finding')
     require((value['action']=='wait')==bool(value['wait_for']),'wait requires existing unfinished jobs')
 
 
@@ -178,7 +184,10 @@ def resolve(root,db,cycle,value,review,now,p):
         request=db.execute('select * from reasoning_requests where event=?',(payload['request'],)).fetchone()
         require(request and digest(json.loads(request['evidence']))==payload['evidence_sha256'],'claimed request changed')
     action=value['action'];spec=value['specification']
-    if action=='reason':
+    if config.get("numerical_pipeline") == 1:
+        import numerical_work
+        numerical_work.admission(root, db, config, cycle, value, review, ancestor, now)
+    if value['finding'] is not None:
         finding=db.execute('select * from controller_findings where id=?',(value['finding'],)).fetchone()
         require(finding and finding['review_sha256'] and json.loads(finding['payload'])['status']=='reviewed','reasoning finding not independently reviewed')
         require(json.loads(finding['payload'])['source_revision']==value['source_revision'],'reasoning finding source mismatch')
@@ -236,6 +245,9 @@ def finish_guard(root,db,cycle,now,outcome):
     actions=[json.loads(r[0])['action'] for r in db.execute('select payload from feedback_decisions where cycle=?',(cycle,))]
     require(actions,'controller needs a concrete research disposition before finishing')
     require(outcome!='completed' or any(a!='defer' for a in actions),'blockers alone require a deferred or attention outcome')
+    if read(Path(root) / "config.json").get("numerical_pipeline") == 1:
+        from numerical_work import finish
+        finish(db, cycle)
 
 
 def status(db):

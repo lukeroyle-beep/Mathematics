@@ -248,3 +248,7 @@ def controls():
 
 from local_information_verifier import check_phase, check_prefix
 CHECKERS.update({"phase-map":check_phase,"prefix-compat":check_prefix})
+
+from mixed_interval_verifier import check_interval, check_seven_factor
+CHECKERS["mixed-interval"] = check_interval
+CHECKERS["mixed-seven-dependence"] = check_seven_factor

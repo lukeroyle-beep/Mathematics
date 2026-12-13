@@ -71,6 +71,14 @@ all reasoning uses the native Codex session and its actual available tools.
 
 ## Each scheduled cycle
 
+Apply the [numerical work protocol](NUMERICAL_WORK.md) at **every** review,
+including proof-led slots. Codex owns design, implementation, tests, independent
+review, release, assignment, result intake and private publication. Inspect the
+inbox's `numerical` entry before resolving its events. Admit qualified work in
+this cycle. If no method is ready, develop the next experiment in this cycle
+and record the exact impediment if it cannot yet run. A next question alone
+does not account for an idle worker. Preserve the protected blind stages.
+
 1. Read this mandate and the current runtime/supervisor state. Use native
    `read_thread` to obtain this thread's actual current turn ID. Run
    `supervisor begin --trigger scheduled --native-thread-id THREAD

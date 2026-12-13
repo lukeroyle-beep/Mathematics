@@ -67,6 +67,9 @@ def unseal(value):
 
 def validate(spec):
     require(isinstance(spec, dict), "spec must be an object")
+    if spec.get("type") in ("mixed-interval", "mixed-seven-dependence"):
+        from mixed_intervals import validate_spec
+        return validate_spec(spec)
     if spec.get("type") == "full-alphabet-replay":
         from replay47 import validate_spec
         return validate_spec(spec)

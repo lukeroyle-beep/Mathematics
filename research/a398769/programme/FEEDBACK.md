@@ -14,7 +14,12 @@ alone cannot release it. Native recovery retains the old event and owner history
 Resolve with `resolve-feedback --cycle ID --decision FILE --review FILE`.
 The exact decision contains id, event, action, rationale, source_revision,
 evidence, specification, finding, wait_for and next_question. Evidence uses
-pinned mathematics URLs. Actions are:
+pinned mathematics URLs. Under [the numerical protocol](NUMERICAL_WORK.md),
+read the numerical offer returned alongside the events. For every reviewed
+decision include the completed reservation's `review_event` in its receipt.
+An assignment can also cite a fresh reviewed finding from this cycle. For an
+idle scheduled decision that cannot assign, include the reviewed
+`numerical_blocker` in the exact decision before hashing. Actions are
 
 - `assign`: a fully registered template bound to the installed source and
   environment. An accepted independent review binds the exact decision and

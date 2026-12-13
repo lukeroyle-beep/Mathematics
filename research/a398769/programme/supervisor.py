@@ -505,7 +505,11 @@ def feedback_action(root,cycle,operation,event_id=None,value=None,review=None,no
         require(p["feedback_required"],"reviewed feedback protocol is not activated")
         with db:
             db.execute("begin immediate")
-            if operation=="inbox":result={"events":feedback.inbox(root,db,cycle,now)}
+            if operation=="inbox":
+                result={"events":feedback.inbox(root,db,cycle,now)}
+                if read(Path(root)/"config.json").get("numerical_pipeline") == 1:
+                    import numerical_work
+                    result["numerical"] = numerical_work.offer_for_inbox(root, db, cycle, result["events"], now)
             elif operation=="claim":result=feedback.claim(db,cycle,event_id,now)
             elif operation=="resolve":result=feedback.resolve(root,db,cycle,value,review,now,p)
             else:raise Discrepancy("unknown feedback operation")
