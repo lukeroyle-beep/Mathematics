@@ -22,7 +22,7 @@ def obj(**fields):
 
 
 STRING = {"type": "string"}
-CHECK = obj(accepted={"type": "boolean"}, decision_sha256=STRING, verdict=STRING)
+
 DISABLED=("shell_tool","unified_exec","shell_snapshot","code_mode_host","code_mode","apps",
           "in_app_browser","plugins","remote_plugin","skill_search","tool_suggest",
           "multi_agent","multi_agent_v2","memories")

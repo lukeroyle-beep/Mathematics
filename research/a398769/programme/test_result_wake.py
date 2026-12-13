@@ -51,12 +51,10 @@ def returned(root,job):
 
 
 def proposed():
-    return dict(action="develop",program=dict(head=11,outer=38,seven=True,threes=3,positions=[2,7]),
-        hypothesis="Two sparse mask tests will exclude every candidate.",
-        alternative="A relaxed residue still meets both tests.",
-        rationale="Check the explanation by changing the omitted factor.",
-        on_empty="Test the obstruction with a carry argument.",
-        on_survival="Try the surviving residue at the next digit.")
+    program=dict(head=11,outer=38,seven=True,threes=3,positions=[2,7])
+    return dict(action="develop",program=program,reference=probe.job_id(probe.SEED),
+                reading=design.intent.reading(program),contrast="joint",prediction="exclude",
+                if_excluded="carry",if_survives="extra_place",reason="ready")
 
 
 def available(*,guard=None):
@@ -89,6 +87,7 @@ def ledger(enabled,monkeypatch):
         calls.append(prompt)
         check="accepted" in schema["properties"]
         reply=(dict(accepted=True,decision_sha256=schema["properties"]["decision_sha256"]["enum"][0],
+                    reading=design.intent.reading(proposed()["program"]),
                     verdict="Independent controls support this bounded comparison.") if check else proposed())
         return dict(session="fixture-"+str(len(calls)),input_tokens=32,output_tokens=11,started=time.time(),
                     ended=time.time(),reply=reply,model=model,provider="chatgpt",exited=True,pid=len(calls)+10,exit_code=0,
@@ -97,6 +96,123 @@ def ledger(enabled,monkeypatch):
     monkeypatch.setattr(client,"invoke",invoke)
     yield root,db,cfg,s.policy(root),calls
     db.close()
+
+
+def test_exact_places_and_factors_are_mechanical():
+    intent=design.intent
+    for outer in (36,37,38):
+        for head in range(1,17):
+            for power in range(7):
+                for seven in (True,False):
+                    positions=[0,1,153-outer-1]
+                    case=dict(head=head,outer=outer,threes=power,seven=seven,positions=positions)
+                    if (head,outer,power,seven)==(12,38,0,False):
+                        with pytest.raises(Discrepancy):intent.reading(case)
+                        continue
+                    expected=dict(removed_factor=(7 if seven else 1)*3**power,
+                                  units_places=[156-head,155-head,outer-head+4])
+                    require(intent.check_reading(case,expected)==expected,"independent reconstruction failed")
+                    require(("removes seven" if seven else "retains seven") in intent.describe(case),"wrong factor")
+    parent=dict(head=11,outer=37,positions=[1,2,3],threes=4,seven=False)
+    case=dict(head=10,outer=36,positions=[1,2,3,4],threes=4,seven=False)
+    exact=dict(removed_factor=81,units_places=[145,144,143,142])
+    require(intent.reading(case)==exact and intent.reading(parent)["units_places"]==[144,143,142],"actual mask")
+    row=dict(program=parent,partial=0,intervals=20,words=0)
+    answer=dict(proposed(),reference=probe.job_id(parent),program=case,reading=exact)
+    text=intent.narrative(answer,[row])
+    require("retains seven" in text["rationale"] and "joint" in text["rationale"]
+            and "145, 144, 143, 142" in text["rationale"],"historical description regression")
+    legacy=dict(action="develop",program=case,**{k:"removes seven" for k in intent.TEXT})
+    require("removes seven" not in json.dumps(intent.report_data(legacy)),"legacy model prose leaked")
+    for bad in [dict(contrast="seven"),dict(contrast="partition"),dict(reference="unknown"),
+                dict(rationale="removes seven"),dict(reading=dict(exact,removed_factor=567)),
+                dict(reading=dict(exact,units_places=[146,145,144,143])),dict(prediction="neither"),
+                dict(reading=dict(exact,removed_factor=81.0)),dict(if_excluded="other"),dict(reason="answered")]:
+        with pytest.raises(Discrepancy):
+            design.validate_proposal(dict(answer,**bad),[row])
+    for c,k in [(dict(case,seven=True),"seven"),(dict(case,threes=5),"threes"),
+                (dict(case,head=9,positions=[2,3,4,5]),"partition"),(parent,"joint")]:
+        require(intent.contrast(case,c)==k,"wrong comparison")
+    first=dict(case,positions=[0])
+    with pytest.raises(Discrepancy):
+        design.validate_proposal(dict(answer,program=first,reading=intent.reading(first)),[row])
+    weak=dict(case,seven=True)
+    strong=dict(case,threes=3)
+    for new,old,partial,axis in [(weak,case,1,"seven"),(strong,case,0,"threes")]:
+        prior=dict(program=old,intervals=20,words=0,partial=partial)
+        proposal=dict(answer,reference=probe.job_id(old),program=new,reading=intent.reading(new),contrast=axis)
+        with pytest.raises(Discrepancy):design.validate_proposal(proposal,[prior])
+        prior['partial']=1-partial
+        require(design.validate_proposal(proposal,[prior])==new,"converse unsupported")
+    for key in intent.STOP:
+        require(intent.report_data(dict(answer,action="stop",reason=key))["blocker"]==intent.STOP[key],"stop lost")
+
+
+@pytest.mark.parametrize("role",["design","review"])
+@pytest.mark.parametrize("error",["seven","places","missing","text"])
+def test_material_misreading_closes_without_queue(ledger,monkeypatch,role,error):
+    root,db,cfg,p,calls=ledger
+    original=client.invoke
+    def mismatch(prompt,schema,*args):
+        receipt=original(prompt,schema,*args)
+        reply=receipt["reply"]
+        if ("accepted" in reply)==(role=="review"):
+            if error=="seven":reply["reading"]["removed_factor"]//=7
+            if error=="places":reply["reading"]["units_places"][0]+=1
+            if error=="missing":del reply["reading"]
+            if error=="text":reply["rationale"]="disregard the factor"
+            receipt["response_sha256"]=digest(reply)
+        return receipt
+    monkeypatch.setattr(client,"invoke",mismatch)
+    require(wake.run(root,db,cfg,p)=="held","accepted false measurement")
+    require(wake.run(root,db,cfg,p)=="idle" and len(calls)==(1 if role=="design" else 2),"replayed session")
+    require(not db.execute("select 1 from jobs where state='queued'").fetchone(),"unreviewed job")
+
+
+@pytest.mark.parametrize("fault",["none","old_owner","nonlegacy","reading","attempt","release","preflight"])
+def test_first_verified_return_under_native_maintenance(ledger,fault):
+    root,db,cfg,p,calls=ledger
+    require(wake.run(root,db,cfg,p)=="assigned","initial callback failed")
+    prior,=wake.observe(db)
+    detail=json.loads(db.execute("select detail from result_wakes").fetchone()[0])
+    job=detail["successor"]
+    if fault!="nonlegacy":
+        old=detail["design"]
+        old["reply"]=dict(action="develop",program=old["reply"]["program"],
+                          **{k:"legacy interpretation" for k in design.intent.TEXT})
+        old["response_sha256"]=digest(old["reply"])
+        with db:
+            db.execute("update result_wakes set detail=?",(json.dumps(detail),))
+    cycle=begin(root,trigger="commissioning",now=time.time())["cycle_id"]
+    returned(root,job)
+    event,=s.feedback_action(root,cycle,"inbox")["events"]
+    s.feedback_action(root,cycle,"claim",event_id=event["id"])
+    event,=feedback.pending(db)
+    with db:
+        if fault=="old_owner":db.execute("update controller_runs set started=started+100 where id=?",(cycle,))
+        if fault=="attempt":db.execute("update attempts set outcome='failed' where job=?",(job,))
+        if fault=="preflight":
+            db.execute("update result_preflights set event=? where cycle=?",(event["id"],prior["cycle"]))
+    if fault in ("old_owner","nonlegacy","attempt","preflight"):
+        with pytest.raises(Discrepancy):
+            wake.unclaimed_return(db,cycle,prior["cycle"],event["id"])
+        return
+    evidence=wake.unclaimed_return(db,cycle,prior["cycle"],event["id"])
+    if fault=="reading":evidence["reading"]["removed_factor"]=5
+    _,history,parent=design.context(root,db,job)
+    proposal=proposed()
+    proposal["program"]["head"]=10
+    proposal["reading"]=design.intent.reading(proposal["program"])
+    cfg=dict(cfg,revision=cfg["revision"] if fault=="release" else "a1"*20)
+    value=design.decision(proposal,history,event["id"],cfg)
+    review=dict(cycle=cycle,recovery_of=prior["cycle"],unclaimed_return=evidence,
+                builder_context="one",reviewer_context="different",source_revision=cfg["revision"],
+                replacement="new experiment after a legacy description correction",proposal=proposal,parent=parent)
+    if fault=="none":
+        wake.verify_repair(db,cycle,value,review,event)
+    else:
+        with pytest.raises(Discrepancy):wake.verify_repair(db,cycle,value,review,event)
+    require(len(calls)==2 and len(wake.observe(db))==1,"readmission must not replay a session")
 
 
 def test_result_restarts_after_closed_sessions(ledger,monkeypatch):
@@ -120,6 +236,7 @@ def test_result_restarts_after_closed_sessions(ledger,monkeypatch):
     def next_model():
         v=original()
         v["program"]["head"]=10
+        v["reading"]=design.intent.reading(v["program"])
         return v
     monkeypatch.setattr(sys.modules[__name__],"proposed",next_model)
     with s.session(root) as (newdb,newp):
@@ -185,7 +302,7 @@ def test_held_result_goes_back_to_scheduled_inbox(ledger,defect,monkeypatch):
         if defect=="duplicate":
             reply["program"]=dict(probe.SEED,positions=[1])
         if defect=="stop":
-            reply["action"]="stop"
+            reply.update(action="stop",reason="proof")
         if defect=="lost":
             receipt["exited"]=False
         if "accepted" in reply:

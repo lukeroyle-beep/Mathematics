@@ -113,6 +113,44 @@ Record a bounded event class, never a tool payload or planning text.
 When adding a new method, include an appropriate result handler,
 bounded controls and a checked importer before activating the method.
 
+## Checking what each experiment means
+
+The designer supplies the exact program, its predicted outcome, a verified
+control by job ID, the intended comparison, and which mathematical avenue
+to try after either outcome. `probe_intent.py` constructs the competing
+predictions and the description from those choices. A proposal cannot add
+free text to claim a factor change or a different position. The designer
+and the separate reviewer must each return the removed factor and the
+physical places of the new program in array order. Both are compared
+against the test input in the assignment transaction.
+
+`seven=false` **keeps** seven in the tested divisor. At four removed
+threes the divisor is D/81. With `seven=true` it is D/567. If h leading
+mask digits are fixed and i is the zero-based index in the free middle,
+its position from the units digit is 156 − h − i. Reconstruct the same
+index from the right using the four-digit suffix, tail length and width.
+For example, h = 10 and indices 1, 2, 3, 4 test positions 145, 144, 143,
+142. Changing h and keeping the same indices generally changes the
+physical test.
+
+A seven-only comparison must hold the split, power of three and physical
+test positions fixed. A three-power comparison fixes the split, seven and
+test positions. A partition comparison fixes the divisor and physical
+positions. Label other changes as joint and avoid attributing their
+effect to any one component. An empty interval set cannot support a
+digit-based explanation. Neither a partial count nor a relaxed complete
+word earns a milestone.
+
+Read old decisions and receipts unchanged. The regular inbox describes
+legacy assignments from the recorded specification and omits unverified
+model prose. A native maintenance cycle already in progress before a
+legacy job starts may own that job's first verified return while it
+corrects a description. It must bind the original decision and independent
+review, actual arithmetic, the previously untouched return and its exact
+time and attempt. A prior claim or model preflight, repeated attempt,
+unchanged release or absent independent approval bars this path. Any new
+assignment goes through the same tests and counts as commissioning.
+
 ## Experiment language and checks
 
 Take exactly one five, one seven, 108 nines and 47 threes. The original
