@@ -285,7 +285,7 @@ def test_native_can_handle_an_eligible_return_at_review_time(ledger):
 
 def test_timed_out_status_retains_unclaimed_return(ledger,monkeypatch):
     root,db,cfg,p,calls=ledger
-    monkeypatch.setattr(client,"probe",lambda **kw:dict(telemetry="catalog",status_timeout=True,
+    monkeypatch.setattr(client,"probe",lambda **kw:dict(telemetry="catalog",status_timeout=True,chatgpt_login=True,
                                                         error="private failure details",elapsed_seconds=60))
     require(wake.run(root,db,cfg,p)=="pending" and not calls,"status called a model")
     row=db.execute("select * from result_preflights").fetchone()
@@ -294,7 +294,8 @@ def test_timed_out_status_retains_unclaimed_return(ledger,monkeypatch):
             and entry["owner"] is None and not wake.observe(db),"timeout claimed a result")
     record=db.execute("select data from controller_events where cycle=? and kind='result_status'",
                       (row["cycle"],)).fetchone()[0]
-    require("private" not in record and json.loads(record)["phase"]=="catalog","unsafe status log")
+    require("private" not in record and json.loads(record)["phase"]=="catalog" and
+            json.loads(record)["ordinary"] is None,"ambiguous or unsafe status log")
     rid=row["reservation"]
     require(db.execute("""select 1 from coordination where id=? and charged_seconds>0 and ended is not null
             and outcome='status:timeout'""",(rid,)).fetchone(),"lost charge")
@@ -304,6 +305,43 @@ def test_timed_out_status_retains_unclaimed_return(ledger,monkeypatch):
     require(wake.run(root,db,cfg,p)=="idle" and len(calls)==2 and len(wake.observe(db))==1,"duplicate claim")
     require(db.execute("select count(*) from result_preflights where event=?",(entry["id"],)).fetchone()[0]==2,
             "lost check history")
+
+
+@pytest.mark.parametrize("denial",[
+    dict(telemetry="catalog",chatgpt_login=False),
+    dict(telemetry="allowance",chatgpt_login=True,catalog_complete=False,visible_model_ids=["fixture"]),
+    dict(telemetry="allowance",chatgpt_login=True,catalog_complete=True,visible_model_ids=[]),
+    dict(telemetry="allowance",chatgpt_login=True,catalog_complete=True,visible_model_ids=["fixture"],ordinary_usage=False),
+    dict(telemetry="allowance",chatgpt_login=True,catalog_complete=True,visible_model_ids=["fixture"],
+         weekly_observations=[dict(remaining_percent=0)]),
+])
+def test_denial_wins_over_later_timeout(ledger,monkeypatch,denial):
+    root,db,cfg,p,calls=ledger
+    monkeypatch.setattr(client,"probe",lambda **kw:dict(denial,status_timeout=True))
+    require(wake.run(root,db,cfg,p)=="held" and not calls,"denial became a temporary timeout")
+    monkeypatch.setattr(client,"probe",available)
+    require(wake.run(root,db,cfg,p)=="idle" and not calls,"ignored retained denial on next wake")
+
+
+def test_no_catalog_request_after_signout(tmp_path,monkeypatch):
+    import model_route
+    fake=tmp_path/"signed-out"
+    fake.write_text("#!"+sys.executable+"\n"+"""
+import sys,json,time
+for line in sys.stdin:
+    message=json.loads(line)
+    method=message["method"]
+    if method=="initialized":
+        continue
+    if method not in ("initialize","account/read"):
+        time.sleep(10)
+    print(json.dumps(dict(id=message['id'],result=dict(account=None))),flush=True)
+""")
+    fake.chmod(0o700)
+    monkeypatch.setattr(model_route,"STATUS_SECONDS",2)
+    record=model_route.probe(fake)
+    require(record.get("chatgpt_login") is False and record["telemetry"]=="account" and
+            not record.get("status_timeout") and not wake.retryable_status(record),"sign-out fell through to catalog")
 
 
 def test_late_status_timeout_never_repeats_design(ledger,monkeypatch):

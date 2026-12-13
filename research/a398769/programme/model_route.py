@@ -54,10 +54,14 @@ def probe(executable=None,*,guard=None):
             result["telemetry"]="account"
             account=request("account/read",{"refreshToken":False}).get("account")
             result["chatgpt_login"]=isinstance(account,dict) and account.get("type")=="chatgpt"
+            if not result["chatgpt_login"]:
+                raise ValueError("ordinary ChatGPT login required")
             result["telemetry"]="catalog"
             catalog=request("model/list",{"includeHidden":False,"limit":100})
             result["visible_model_ids"]=[m.get("id") for m in catalog.get("data",[]) if m.get("hidden") is False]
             result["catalog_complete"]=catalog.get("nextCursor") is None
+            if not result["catalog_complete"] or not result["visible_model_ids"]:
+                raise ValueError("complete visible model catalog required")
             result["telemetry"]="allowance"
             quota=request("account/rateLimits/read",{})
             windows=[]

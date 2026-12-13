@@ -296,11 +296,28 @@ def status_check(db,cycle,role,watch):
     phase=current.get("telemetry")
     if phase not in ("initialize","account","catalog","allowance","read_complete"):
         phase="unknown"
+    def observed(key):
+        value=current.get(key)
+        return value if type(value) is bool else None
     log(db,cycle,"result_status",dict(role=role,phase=phase,timeout=current.get("status_timeout") is True,
-        seconds=current.get("elapsed_seconds"),signed_in=current.get("chatgpt_login") is True,
-        ordinary=current.get("ordinary_usage") is True))
+        seconds=current.get("elapsed_seconds"),signed_in=observed("chatgpt_login"),
+        ordinary=observed("ordinary_usage")))
     watch()
     return current
+
+
+def retryable_status(current):
+    """A late timeout must never override an earlier definitive denial."""
+    phase=current.get("telemetry")
+    if current.get("status_timeout") is not True or phase not in ("initialize","account","catalog","allowance"):
+        return False
+    if any(k in current and current[k] is not True for k in ("chatgpt_login","catalog_complete","ordinary_usage")):
+        return False
+    if "weekly_observations" in current or ("visible_model_ids" in current and not current["visible_model_ids"]):
+        return False
+    if phase in ("catalog","allowance") and current.get("chatgpt_login") is not True:
+        return False
+    return phase!="allowance" or (current.get("catalog_complete") is True and bool(current.get("visible_model_ids")))
 
 
 def model(db,cycle,role,prompt,schema,watch,inherited,current):
@@ -462,7 +479,7 @@ def run(root,db,config,p,inherited=()):
     detail=dict(parent=entry[4],worker_ended=entry[1]["ended"],started=started,dispatcher_pid=os.getpid())
     try:
         current=status_check(db,cycle,"design",watch)
-        if current.get("status_timeout") is True:
+        if retryable_status(current):
             with db:
                 end_check(db,cycle,"timeout",time.time())
             return "pending"
