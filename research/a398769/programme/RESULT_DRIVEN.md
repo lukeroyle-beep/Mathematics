@@ -40,7 +40,9 @@ source review, tests and installation before it can use this lane.
    grants no permission to start a model while the worker is held.
    A resource guard that interrupts a status read is not an account
    decision. Keep the input unclaimed for the next healthy wake. Recheck
-   resources on success before taking ownership. An explicit pause
+   resources on success before taking ownership and before review,
+   regardless of the ordinary sampling interval. Missing or malformed
+   allowance data never authorizes a model. An explicit pause
    continues to block subsequent intake. Never repeat a model attempt.
 2. Check the ordinary ChatGPT allowance. The separate status probe
    cannot start a model turn. Use a fresh ephemeral Codex process,

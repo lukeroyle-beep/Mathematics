@@ -288,7 +288,7 @@ class Watch:
         self.root,self.db,self.cycle,self.deadline=root,db,cycle,deadline
         self.group=None
         self.sample=0
-    def __call__(self,pid=None):
+    def __call__(self,pid=None,*,force=False):
         if pid!=self.group:
             self.group=pid
             with self.db:
@@ -296,7 +296,7 @@ class Watch:
         require(time.monotonic()<self.deadline,"result processing deadline")
         ctl=runner.control(self.db)
         require(ctl.get("paused")!="1" and ctl.get("stop")!="1","worker paused during result intake")
-        if time.monotonic()-self.sample>=2:
+        if force or time.monotonic()-self.sample>=2:
             if runner.violation(runner.observe_resources(self.root,pid)):
                 raise ResourceHold("resource hold during result intake")
             self.sample=time.monotonic()
@@ -324,12 +324,12 @@ def status_check(db,cycle,role,watch,entry=None):
             watch()
             raise
         # A clean account check is still unclaimed if pressure intervenes.
-        watch()
+        watch(force=True)
         require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
         claim_result(db,cycle,entry,record)
     else:
         log(db,cycle,"result_status",record)
-        watch()
+        watch(force=True)
         require(not numerical_work.hold(db) and not numerical_work.outstanding(db),"worker held after status")
     return current
 

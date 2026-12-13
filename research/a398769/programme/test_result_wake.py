@@ -426,8 +426,8 @@ def test_temporary_pressure_cannot_claim_or_impersonate_denial(ledger,tmp_path,m
         return stage=="persistent" and len(samples)>=3 or stage in ("during","after") and len(samples)==3
     monkeypatch.setattr(runner,"violation",pressure)
     def account(*,guard):
-        # Force Watch's next real sample without waiting for the 2s interval.
-        guard.sample=0
+        if stage=="during" or stage=="persistent":
+            guard.sample=0
         if stage=="operator":
             runner.set_control(db,paused=1,stop=1,pause_kind="operator")
         if stage=="after":
@@ -451,6 +451,85 @@ def test_temporary_pressure_cannot_claim_or_impersonate_denial(ledger,tmp_path,m
     with s.session(root) as (cold,policy):
         require(wake.run(root,cold,cfg,policy)=="assigned" and len(calls)==2,"healthy retry never happened")
         require(wake.run(root,cold,cfg,policy)=="idle" and len(calls)==2,"duplicate call on healthy retry")
+
+
+WEEK=dict(usedPercent=99,windowDurationMins=10080)
+OPEN=dict(primary=WEEK)
+FULL=dict(primary=dict(WEEK,usedPercent=100))
+
+
+def status_peer(tmp_path,monkeypatch,method="",bad=None,pressure=None):
+    """Drive the installed parser with a real isolated stdio process."""
+    import model_route
+    replies={"initialize":{},"account/read":dict(account=dict(type="chatgpt")),
+             "model/list":dict(data=[dict(hidden=False,id="fixture")]),
+             "account/rateLimits/read":dict(rateLimitsByLimitId=dict(codex=OPEN),rateLimits=OPEN)}
+    if method:
+        replies[method]=bad
+    fake=tmp_path/"fresh-status"
+    fake.write_text("#!"+sys.executable+"\nreplies="+repr(replies)+"\n"+"""
+import sys,json
+for line in sys.stdin:
+    message=json.loads(line)
+    if "id" in message:
+        print(json.dumps(dict(id=message["id"],result=replies[message["method"]])),flush=True)
+""")
+    fake.chmod(0o700)
+    def probe(*,guard):
+        current=model_route.probe(fake,guard=guard)
+        if pressure is not None:
+            pressure.append(True)
+        return current
+    monkeypatch.setattr(client,"probe",probe)
+
+
+@pytest.mark.parametrize("method,bad",[
+    ("account/read",None),("account/read",[]),("model/list",[]),("model/list",dict(data=None)),
+    ("model/list",dict(data=[None])),("model/list",dict(data=[dict(hidden=False,id="")])),
+    ("model/list",dict(data=[dict(hidden=False,id="--help")])),
+    ("model/list",dict(data=[dict(hidden=False,id=42)])),("account/rateLimits/read",[]),
+    ("account/rateLimits/read",dict(ordinaryUsageAllowed=False,rateLimitsByLimitId=None)),
+    ("account/rateLimits/read",dict(ordinaryUsageAllowed=False,rateLimitsByLimitId=[])),
+    ("account/rateLimits/read",dict(rateLimitsByLimitId=dict(codex=[]),rateLimits=OPEN)),
+    ("account/rateLimits/read",dict(rateLimitsByLimitId=dict(codex={}),rateLimits=OPEN)),
+    ("account/rateLimits/read",dict(rateLimitsByLimitId=dict(codex=OPEN),rateLimits=FULL)),
+    ("account/rateLimits/read",dict(rateLimitsByLimitId=dict(codex=FULL),rateLimits=OPEN)),
+    ("account/rateLimits/read",dict(rateLimitsByLimitId=dict(codex=OPEN),rateLimits=dict(OPEN,spendControlReached=True))),
+])
+def test_invalid_status_peer_does_not_reserve_or_replay(ledger,tmp_path,monkeypatch,method,bad):
+    root,db,cfg,p,calls=ledger
+    status_peer(tmp_path,monkeypatch,method,bad)
+    require(wake.run(root,db,cfg,p)=="held" and not calls,"invalid status allowed")
+    held,=wake.observe(db)
+    require(not db.execute("select 1 from model_invocations where event like ?",(held["cycle"]+":%",)).fetchone(),
+            "invalid status reserved a model")
+    monkeypatch.setattr(client,"probe",available)
+    with s.session(root) as (cold,policy):
+        require(wake.run(root,cold,cfg,policy)=="idle" and not calls,"denial lost on restart")
+
+
+@pytest.mark.parametrize("role",["design","review"])
+def test_fast_status_always_resamples(ledger,tmp_path,monkeypatch,role):
+    root,db,cfg,p,calls=ledger
+    pressure=[]
+    status_peer(tmp_path,monkeypatch,pressure=pressure)
+    monkeypatch.setattr(runner,"violation",lambda obs:len(pressure)>=(1 if role=="design" else 2))
+    state=wake.run(root,db,cfg,p)
+    require((state,len(calls))==(("deferred",0) if role=="design" else ("held",1)),"skipped fresh sample")
+    monkeypatch.setattr(runner,"violation",lambda obs:None)
+    with s.session(root) as (cold,policy):
+        result=wake.run(root,cold,cfg,policy)
+        require((result,len(calls))==(("assigned",2) if role=="design" else ("idle",1)),"wrong recovery")
+
+
+def test_legacy_status_and_keyed_status():
+    import model_route
+    for quota in (dict(rateLimits=OPEN),dict(rateLimitsByLimitId=None,rateLimits=OPEN),
+                  dict(rateLimitsByLimitId=dict(codex=OPEN)),dict(rateLimitsByLimitId=dict(codex=OPEN),rateLimits=OPEN)):
+        require(model_route.allowance(quota)==(True,[dict(remaining_percent=1,resets_at=None)]),"legacy status")
+    for bad in (None,1,False,"",[],{},[None],dict(primary=True),dict(primary=dict(WEEK,usedPercent=True))):
+        require(not model_route.allowance(dict(rateLimitsByLimitId=dict(codex=bad),rateLimits=OPEN))[0],
+                "permissive fallback")
 
 
 def test_late_status_timeout_never_repeats_design(ledger,monkeypatch):

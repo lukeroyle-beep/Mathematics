@@ -10,7 +10,7 @@ import tempfile
 import time
 
 from common import digest, encoded, require
-from model_route import probe
+from model_route import probe, visible_id
 
 CLI = Path.home() / ".local/bin/codex"
 CALL_SECONDS = 270
@@ -26,15 +26,19 @@ CHECK = obj(accepted={"type": "boolean"}, decision_sha256=STRING, verdict=STRING
 
 
 def available(status):
+    ids=status.get("visible_model_ids")
+    windows=status.get("weekly_observations")
     require(status.get("chatgpt_login") is True and status.get("telemetry") == "read_complete" and
-            status.get("catalog_complete") and status.get("visible_model_ids") and
-            status.get("weekly_observations") and all(w["remaining_percent"] > 0 for w in status["weekly_observations"])
+            not status.get("status_timeout") and not status.get("error") and status.get("catalog_complete") is True and
+            type(ids) is list and ids and all(visible_id(x) for x in ids)
+            and type(windows) is list and windows and all(type(w) is dict and type(w.get("remaining_percent")) is int
+            and 0<w["remaining_percent"]<=100 for w in windows)
             and status.get("ordinary_usage") is True, "ChatGPT subscription unavailable or usage exhausted")
-    return status["visible_model_ids"][0]
+    return ids[0]
 
 
 def args(scratch, model):
-    require(re.fullmatch(r"[A-Za-z0-9.-]{1,72}", model), "invalid catalog model")
+    require(visible_id(model), "invalid catalog model")
     return [str(CLI), "exec", "--ephemeral", "--json", "--sandbox", "read-only",
             "--ignore-user-config", "--skip-git-repo-check", "--model", model,
             "-c", 'forced_login_method="chatgpt"', "-c", 'model_provider="openai"',
