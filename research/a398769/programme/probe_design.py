@@ -39,6 +39,11 @@ For planning only, a uniform-residue estimate for the number of intervals is
 This estimate is not evidence. Aim for a nontrivial number of candidates before
 testing positions. The evidence limit is 8192 intervals. Avoid grid searches.
 Prefer a test tied to the observed example or a predicted digit constraint.
+The initial D/7 census has no selected positions. Its branch is based on words,
+never partial. If words is zero, seek a sparse digit explanation and test its
+transfer under a controlled weakening. If positive, seven changes the outcome
+even for complete words. Seek to distinguish its effect after digit membership.
+Only a verified full-divisor hit is relevant to the original witness question.
 No blind grid or repeated work. After two consecutive uninformative tests, stop
 and identify the missing implication for the regular proof review. Stop also if the
 scientific question has been answered or no safe discriminating test remains.

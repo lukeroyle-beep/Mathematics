@@ -246,6 +246,21 @@ def test_only_finite_data(mutation):
         probe.shape(dict(probe.SEED,**mutation))
 
 
+def test_census_decides_word_membership_instead_of_known_interval(ledger):
+    root,db,cfg,p,calls=ledger
+    job=probe.job_id(probe.SEED)
+    spec=read(root/"specs"/(job+".json"))
+    require(spec["predictions"]==["No complete word survives the D/7 test.",
+              "At least one complete word survives D/7 and fails the full divisor."] and
+            "With no words" in spec["decision"] and "With a word" in spec["decision"],"seed scope")
+    _,row=design.report(root,db,job)
+    require(row["partial"]==row["intervals"]==1 and row["words"]==0,"confused intervals and words")
+    trial=probe.make_spec(proposed()["program"],cfg)
+    require("selected mask places" in trial["predictions"][0],"missing projection outcome")
+    with pytest.raises(Discrepancy):
+        probe.validate_spec(dict(spec,predictions=trial["predictions"]))
+
+
 def test_native_can_handle_an_eligible_return_at_review_time(ledger):
     root,db,cfg,p,calls=ledger
     now=time.time()

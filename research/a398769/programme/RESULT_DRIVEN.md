@@ -87,7 +87,14 @@ binary decimal mask with 107 ones. A program assigns h leading and t
 trailing mask places, with 1 ≤ h ≤ 16 and 36 ≤ h + t ≤ 38. Remove
 3^j for 0 ≤ j ≤ 6 and optionally seven from D for a diagnostic. The
 selection of one to eight distinct middle positions counts from zero at
-the leading end. The initial census selects none.
+the leading end. The initial census selects none. Its decision variable is
+the number of complete legal masks passing D/7. The earlier first interval
+cannot settle it. If zero, the digit inventory already excludes this
+composition without seven. Test whether sparse digit conditions explain that
+exclusion under a controlled weakening. A complete legal D/7 word failing
+D instead shows seven makes a difference even after digit membership.
+In that case isolate the effect of the residue modulo seven on legal words.
+Partial counts only become discriminating for later selected-position tests.
 
 For M the remaining divisor and B = 30000 R(153) + 9375, where R is the
 decimal repunit, solve B + 60000 X = 0 modulo M for the mask X.

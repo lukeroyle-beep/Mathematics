@@ -43,14 +43,20 @@ def job_id(case):
 
 def make_spec(case, config):
     head, tail, width, factor=shape(case)
+    census=case==SEED
     return dict(id=job_id(case),type=KIND,template=TEMPLATE,obligation="O5",
         parameters={"values":[case]},
-        question=(f"At 157 digits, fix {head} leading and {tail} trailing mask places. "
+        question=("Is any complete 157-digit word with the required inventory divisible by D/7?"
+                  if census else f"At 157 digits, fix {head} leading and {tail} trailing mask places. "
                   f"Which intervals remain modulo the original divisor divided by {factor}?"),
         scope="One five, one seven, sum 1125, fixed suffix 9375. A relaxed interval is not a word.",
-        predictions=["The selected mask places exclude every interval.",
-                     "An interval survives these partial digit restrictions."],
-        decision="Retain the complete residue census. Stop on disagreement or a full-divisor witness.",
+        predictions=(["No complete word survives the D/7 test.",
+                      "At least one complete word survives D/7 and fails the full divisor."]
+                     if census else ["The selected mask places exclude every interval.",
+                                     "An interval survives these partial digit restrictions."]),
+        decision=(("With no words, seek a sparse digit obstruction under weaker divisors. "
+                   "With a word, isolate the role of seven on actual words. " if census else "")+
+                  "Retain the complete residue census. Stop on disagreement or a full-divisor witness."),
         controls=["known_relaxed_interval","exact_cardinality","inclusive_endpoints","empty_interval",
                   "literal_product_times_sum","planted_partial_match","planted_forbidden_digit"],
         verifier="Independent decimal blocks and original product times sum, with both modular lifts.",

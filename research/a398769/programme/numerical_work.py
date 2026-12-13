@@ -113,10 +113,10 @@ def draft(event, offer):
     parent = offer["parent"]
     if spec["type"]==mixed_probe.KIND:
         return {"id":"assign-"+spec["id"],"event":event,"action":"assign",
-                "rationale":"The relaxed test stopped at one interval. Classify every surviving interval by its residue modulo seven and check the exact digit inventory.",
+                "rationale":"The first relaxed interval failed digit membership. Count every interval and test the exact inventory to decide whether any actual word passes D/7.",
                 "source_revision":revision,"specification":spec,"finding":None,"wait_for":[],
                 "evidence":[{"label":"Full projection census and bounded successor rules","url":folder+"programme/RESULT_DRIVEN.md"}],
-                "next_question":"Which sparse mask positions predict the loss of relaxed survivors when the partition or an omitted factor changes?"}
+                "next_question":"With zero complete words, which sparse digit obstruction persists under a weaker divisor? With a surviving word, which constraint isolates the effect of seven after full digit membership?"}
     if spec["type"] == mixed.DEPENDENCE:
         rationale = ("The full-divisor interval test excluded the 157-digit composition. "
                      "Determine whether removing seven admits even one interval at this same split.")
