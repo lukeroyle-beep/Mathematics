@@ -217,7 +217,7 @@ def admission(root, db, config, cycle, value, review, ancestor, now):
             elif trigger in ("scheduled","commissioning") and offer["state"]=="develop":
                 from result_wake import scheduled_bind, verify_repair
                 if trigger=="commissioning":
-                    verify_repair(db,cycle,value,review,ancestor)
+                    verify_repair(db,cycle,value,review,ancestor,root=root)
                 scheduled_bind(root,db,value,review,ancestor,config)
             else:
                 require(offer.get("specification")==spec and spec["parameters"]["values"]==[mixed_probe.SEED],

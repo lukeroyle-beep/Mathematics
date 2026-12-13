@@ -111,7 +111,7 @@ def rejected_design(db,prior,event,job):
     return dict(held=dict(row),call=dict(calls[0]),events=events,parent=detail["parent"])
 
 
-def closed_legacy_assignment(db,prior,record):
+def closed_legacy_assignment(db,prior,record,*,typed=False):
     """Verify the complete earlier assignment, including both calls and the original control outputs."""
     cycle=db.execute("""select r.started as cycle_start,r.ended as cycle_end,w.*,
             t.started as producer_start,t.ended as producer_end,e.payload as parent_input,
@@ -146,7 +146,12 @@ def closed_legacy_assignment(db,prior,record):
                 <=detail["tests_ended"]<=second["started"]<=second["ended"]<=record["assigned_at"]<=cycle["cycle_end"],
             "invalid earlier reviewer, event or timing")
     checks=probe_design.controls(spec)
-    checks.pop("reading")
+    if typed:
+        require(cycle["charged_seconds"]==cycle["cycle_end"]-cycle["cycle_start"]
+                and encoded(checks["reading"])==encoded(review["reading"])==encoded(author["reply"]["reading"])
+                    ==encoded(verify_vote(old,second["reply"])),"earlier reading or charge drift")
+    else:
+        checks.pop("reading")
     expected=[dict(optimized=flag,checks=checks) for flag in (False,True)]
     require(digest(detail["tests"])==review["tests_sha256"]==digest(expected),
             "legacy admission checks missing or changed")
@@ -221,7 +226,108 @@ def unclaimed_return(db,cycle,prior,event):
                 attempt=record["attempt"],owner_started=record["owner_start"],worker_ended=record["ended"])
 
 
-def verify_repair(db,cycle,value,review,ancestor):
+def screened_replacement(root,db,cycle,prior,event,proposal):
+    """For an independent native release only. Consume no new model or worker attempt.
+
+    The old call must be a closed, correctly read, but logically implied
+    strengthening of its own nonempty exclusion. The native test must go in
+    the opposite direction. Never reopen the old call, or repair a bad reading.
+    """
+    record=db.execute("""select w.*,r.started,r.ended,c.charged_seconds,t.started worker_start,
+         t.ended worker_end,e.payload,a.generation,a.decision,a.job as assigned,j.spec_hash,
+         j.result_hash,v.result_hash verifier, d.payload as assigned_by,d.review_sha256,d.cycle source_id,d.created assigned_at,
+         src.detail as assignment_receipts
+         from result_wakes w
+         join controller_runs r on r.id=w.cycle and r.trigger='result' and r.state='attention_required'
+         join controller_runs n on n.id=? and n.trigger='commissioning' and n.state='running' and n.started>=r.ended
+         join feedback_events e on e.id=w.event and e.source_key=w.job and e.kind='verified_result'
+             and e.state='claimed' and e.owner=n.id and e.resolved_by is null
+         join coordination c on c.id=w.reservation and c.outcome='result:held'
+             and c.started=r.started and c.ended=r.ended and c.charged_seconds=c.ended-c.started
+         join result_preflights p on p.cycle=r.id and p.event=w.event and p.owner_pid=w.owner_pid
+             and p.reservation=w.reservation and p.state='claimed'
+         join attempts t on t.id=w.attempt and t.job=w.job and t.outcome='closed' and t.ended<=r.started
+         join feedback_assignments a on a.job=w.job
+         join jobs j on j.id=w.job and j.state='verified'
+         join jobs v on v.dependency=j.id and v.role='verify' and v.state='verified' and v.spec_hash=j.spec_hash
+         join feedback_decisions d on d.id=a.decision
+         join result_wakes src on src.cycle=d.cycle and src.state='assigned' and src.event=d.event
+         join controller_runs owner on owner.id=src.cycle and owner.trigger='result' and owner.state='completed'
+             and owner.ended<=t.started
+         where w.event=? and w.cycle=? and w.state='held' and w.model_group is null
+         and not exists(select 1 from controller_reviews where cycle=w.cycle)
+         and not exists(select 1 from attempts other where other.job=w.job and other.id!=w.attempt)
+         and not exists(select 1 from feedback_decisions where event=w.event)""",(cycle,event,prior)).fetchall()
+    require(len(record)==1,"not an unrepeated, closed exclusion during native repair")
+    row=dict(record[0])
+    source,history,parent=probe_design.context(root,db,row["job"])
+    old=json.loads(row["assigned_by"])
+    accepted=json.loads(row["assignment_receipts"])
+    spec=old["specification"]
+    require(row["assigned"]==spec["id"]==row["job"]==accepted["successor"]
+            and json.loads(row["payload"])==dict(parent,generation=row["generation"],parent_decision=row["decision"])
+            and row["spec_hash"]==digest(spec)==parent["specification_sha256"]
+            and parent["certificate_sha256"]==row["result_hash"] and parent["verification_sha256"]==row["verifier"]
+            and row["review_sha256"]==digest(accepted["review"])
+            and accepted["review"]["independent"] is accepted["review"]["accepted"] is True
+            and accepted["review"]["decision_sha256"]==digest(old)==accepted["reviewer"]["reply"]["decision_sha256"]
+            and accepted["review"]["tests_sha256"]==digest(accepted["tests"])
+            and accepted["reviewer"]["reply"]["accepted"] is True
+            and spec["parameters"]["values"]==[source["program"]]==[accepted["design"]["reply"]["program"]],
+            "earlier admission changed")
+    prior_id=row["source_id"]
+    original=closed_legacy_assignment(db,prior_id,dict(payload=row["assigned_by"],assigned_at=row["assigned_at"],
+               generation=row["generation"],started=row["worker_start"],ended=row["worker_end"]),typed=True)
+    origin=accepted["parent"]
+    hashes,previous=probe_design.report(root,db,origin["job"])
+    author,critic=accepted["design"],accepted["reviewer"]
+    require(origin==hashes and history[-2]["program"]==previous["program"] and
+            probe_design.validate_proposal(author["reply"],history[:-1])==source["program"] and
+            old["source_revision"]==spec["provenance"]["revision"]==parent["source_revision"],
+            "previous assignment source changed")
+    validate_run(db,prior_id,author,"design",probe_design.original_input(previous,history[:-1],origin),digest(probe_design.DESIGN))
+    validate_run(db,prior_id,critic,"review",review_input(old,previous,accepted["tests"],author["reply"],origin,history[:-1]),
+                 digest(review_schema(old)))
+    d=json.loads(row["detail"])
+    require(set(d)=={"design","diagnostic","failure","parent","started","dispatcher_pid","worker_ended"}
+            and d["dispatcher_pid"]==row["owner_pid"] and d["started"]==row["started"]
+            and d["worker_ended"]==row["worker_end"] and d["parent"]==parent and d["failure"]=="Discrepancy"
+            and d["diagnostic"]=="exclusion already follows from a weaker test","not a terminal implied design")
+    call=d["design"]
+    validate_run(db,prior,call,"design",probe_design.original_input(source,history,parent),digest(probe_design.DESIGN))
+    calls=[dict(c) for c in db.execute("select * from model_invocations where event in (?,?)",(prior+":design",prior+":review"))]
+    require(len(calls)==1 and 0<row["charged_seconds"]<=RESERVATION
+            and row["started"]<=calls[0]["reserved"]<=calls[0]["ended"]<=row["ended"] and
+            call["session"] and call["session"] not in (accepted["design"]["session"],accepted["reviewer"]["session"]),
+            "reused session or extra call")
+    log=[dict(e) for e in db.execute("select * from controller_events where cycle=? order by time,rowid",(prior,))]
+    require([e["kind"] for e in log]==["begin","result_status","feedback_claim","result_call","result_call_closed","finish"]
+            and json.loads(log[0]["data"])==dict(trigger="result",attempt=row["attempt"],verified=parent)
+            and json.loads(log[2]["data"])==dict(event=event,state="claimed",kind="verified_result")
+            and json.loads(log[3]["data"])==dict(role="design",event=prior+":design",model=call["model"],
+                    subscription=True,ordinary=True,prompt_sha256=call["prompt_sha256"],schema_sha256=call["schema_sha256"])
+            and json.loads(log[4]["data"])==dict(event=prior+":design",outcome="completed")
+            and json.loads(log[5]["data"])==dict(outcome="attention_required",result_state="held")
+            and row["started"]==log[0]["time"]<=log[3]["time"]<=call["started"]<=call["ended"]
+                <=log[4]["time"]<=log[5]["time"]==row["ended"],"unconfirmed held call")
+    answer=call["reply"]
+    base=source["program"]
+    require(source["intervals"]>0 and source["partial"]==0 and source["words"]==0
+            and intent.check_fields(answer,history)==history[-1] and answer["contrast"]=="threes"
+            and answer["program"]==dict(base,threes=base["threes"]-1)
+            and intent.known_outcome(answer["program"],history)==d["diagnostic"]
+            and all(mixed_probe.key(x["program"])!=mixed_probe.key(answer["program"]) for x in history),
+            "held task was not a strict strengthening of this exclusion")
+    candidate=probe_design.validate_proposal(proposal,history)
+    require(candidate==dict(base,threes=base["threes"]+1) and proposal["reference"]==row["job"]
+            and proposal["contrast"]=="threes" and any(c["program"]==candidate for c in probe_design.contrasts(history)),
+            "new comparison must weaken the divisor at exactly the same split and places")
+    return dict(evidence_sha256=digest(dict(held=row,original=original,invocations=calls,events=log)),
+                prior_response=call["response_sha256"],parent=parent,held_session=call["session"],
+                proposal_sha256=digest(proposal),attempt=row["attempt"],charge=row["charged_seconds"])
+
+
+def verify_repair(db,cycle,value,review,ancestor,*,root=None):
     """An independent commissioning decision can take up a verified release return or a diagnosed hold.
 
     It is a new, reviewed experiment. The held callback stays terminal.
@@ -232,6 +338,16 @@ def verify_repair(db,cycle,value,review,ancestor):
             review.get("cycle")==cycle and review.get("reviewer_context") and
             review.get("builder_context") and review["reviewer_context"]!=review["builder_context"],
             "commissioning requires an independent repair review")
+    if "screened_replacement" in review:
+        require(root and not ({"unclaimed_return","rejected_design_sha256"} & set(review))
+                and review.get("replacement")=="new weaker divisor after an implied strengthening"
+                and review.get("source_revision")==value["source_revision"]!=json.loads(ancestor["payload"])["source_revision"],
+                "screening correction requires a new release")
+        checked=screened_replacement(root,db,cycle,prior,value["event"],review.get("proposal"))
+        require(encoded(checked)==encoded(review["screened_replacement"]) and checked["parent"]==review.get("parent")
+                and checked["held_session"] not in (review["builder_context"],review["reviewer_context"]),
+                "independent screening evidence changed")
+        return
     if "unclaimed_return" in review:
         original=unclaimed_return(db,cycle,prior,value["event"])
         require(encoded(original)==encoded(review["unclaimed_return"])

@@ -877,3 +877,134 @@ def test_replacement_never_replays_an_incomplete_design(ledger,monkeypatch,fault
         with pytest.raises(Discrepancy):
             wake.verify_repair(db,cycle,value,review,claimed)
     require(calls==["legacy"] and wake.observe(db)==[old],"replayed or mutated failed session")
+
+
+@pytest.mark.parametrize("partial",[0,1])
+def test_preflight_contrasts_filter_the_direction_of_implication(partial):
+    a=design.intent
+    program=dict(head=11,outer=36,seven=False,threes=4,positions=[1,2,3])
+    base=dict(program=program,intervals=93,words=0,partial=partial,examples=[])
+    inputs=design.contrasts([base])
+    require(0<len(inputs)<=8 and len({probe.job_id(x["program"]) for x in inputs})==len(inputs),"unbounded or repeated suggestions")
+    for x in inputs:
+        require(a.check_reading(x["program"],x["reading"])["units_places"]==[144,143,142],"position drift")
+        require(design.validate_proposal(dict(proposed(),**x),[base])==x["program"],"unscreened input")
+    cases=[x['program'] for x in inputs]
+    good,bad=(3,5) if partial else (5,3)
+    require(dict(program,threes=good) in cases and dict(program,threes=bad) not in cases,"wrong divisor direction")
+    require((dict(program,seven=True) in cases)==(not partial),"wrong direction for seven")
+    require(json.loads(design.request_input(base,[base],{}).splitlines()[-1])['screened_contrasts']==inputs,"not in model input")
+    with pytest.raises(Discrepancy):a.check_novelty(dict(program,threes=bad),[base])
+
+
+def test_preflight_cross_geometry_examples_endpoints_and_size():
+    a=design.intent
+    def row(h,t,k,positions,partial=0,seven=False):
+        return dict(program=dict(head=h,outer=h+t,seven=seven,threes=k,positions=positions),
+                    intervals=1,words=0,partial=partial,examples=[])
+    base=row(11,25,4,[1,2,3])
+    earlier=row(11,26,4,[1,2,3])
+    other=row(10,26,4,[1,2,3,4],seven=True)
+    history=[earlier,other,base]
+    opts=design.contrasts(history)
+    require(not any(x['program']==earlier['program'] for x in opts),"old geometry reused")
+    require(not any(x['program']==dict(other['program'],threes=3) for x in opts),"known exclusion suggested")
+    require(not design.contrasts([base,dict(earlier,intervals=0),dict(other,intervals=0)]),"plateau ignored")
+    for h in (1,12,16):
+        for outer in range(36,39):
+            for k in (0,1,5,6):
+                if h==12 and outer==38 and k==0:continue
+                state=row(h,outer-h,k,[1,152-outer])
+                for x in design.contrasts([state]):
+                    a.verify(dict(proposed(),**x),[state])
+                    require(x["reading"]["units_places"]==a.reading(state["program"])["units_places"],"endpoint moved")
+    examples=[dict(program=probe.SEED,intervals=1,partial=1,words=0,examples=[probe.classify(*probe.EXAMPLE,[])])]
+    require(not design.contrasts(examples),"invented test in a census")
+    sampled=examples+[row(12,26,3,[1],seven=True)]
+    require(all(not a.sample_passes(opt["program"],probe.EXAMPLE) for opt in design.contrasts(sampled)),
+            "already satisfied by retained example")
+    extra=dict(base,filler=" "*(32000-len(design.request_input(base,history,{}).encode())+500))
+    limited=design.request_input(extra,history,{})
+    data=json.loads(limited.splitlines()[-1])
+    require(len(limited.encode())<=32000 and data["verified"]==extra and data["prior"]==design.display_history(history)
+            and len(data["screened_contrasts"])<len(opts),"trimmed required evidence")
+
+
+@pytest.mark.parametrize("fault",["ok","charge","old_charge","source","parent","call","preflight","missing_dispatch",
+                                   "old_call","missing_link","reading","extra_review","early","same_source",
+                                   "manual_wrong","repeat","invalid_owner","wrong_prompt","wrong_log","old_tests",
+                                   "reused_session","replayed_control","different_question","changed_hash"])
+def test_one_reviewed_correction_of_an_implied_strengthening(ledger,monkeypatch,fault):
+    root,db,cfg,p,calls=ledger
+    # Exercise a genuine pair of simulated return cycles under the earlier input format.
+    first=dict(probe.SEED,positions=[1],threes=2)
+    def proposal(k):
+        case=dict(first,threes=k)
+        return dict(action="develop",program=case,reference=probe.job_id(probe.SEED if k==2 else first),
+                    reading=design.intent.reading(case),contrast="joint" if k==2 else "threes",prediction="exclude",
+                    if_excluded="carry",if_survives="extra_place",reason="ready")
+    with monkeypatch.context() as patch:
+        patch.setattr(design,"request_input",design.original_input)
+        patch.setattr(sys.modules[__name__],"proposed",lambda:proposal(2))
+        require(wake.run(root,db,cfg,p)=="assigned","earlier admission failed")
+        initial,=wake.observe(db)
+        job=probe.job_id(first)
+        returned(root,job)
+        cert=unseal(read(root/"results"/(job+".json")))["rows"][0]
+        item=probe.classify(*probe.EXAMPLE,[1])
+        require(not item[4],"example must fail selected digit")
+        cert.update(examples=[item],intervals=1,residues=[0]*6+[1],records_sha256=digest([item]))
+        register(root,job,cert)
+        patch.setattr(sys.modules[__name__],"proposed",lambda:proposal(1))
+        require(wake.run(root,db,cfg,p)=="held","implied strengthening admitted")
+    require(wake.run(root,db,cfg,p)=="idle" and len(calls)==3,"model replay")
+    prior=db.execute("select cycle from result_wakes where job=?",(job,)).fetchone()[0]
+    cycle=begin(root,trigger="commissioning",now=time.time())["cycle_id"]
+    e,=s.feedback_action(root,cycle,"inbox")["events"]
+    s.feedback_action(root,cycle,"claim",event_id=e["id"])
+    event,=feedback.pending(db)
+    chosen=proposal(3)
+    proof=wake.screened_replacement(root,db,cycle,prior,event["id"],chosen)
+    _,history,parent=design.context(root,db,job)
+    new=dict(cfg,revision="e"*40 if cfg['revision']!="e"*40 else "d"*40)
+    value=design.decision(chosen,history,event["id"],new)
+    review=dict(cycle=cycle,builder_context="operator",reviewer_context="fresh",source_revision=new["revision"],
+            recovery_of=prior,screened_replacement=proof,proposal=chosen,parent=parent,
+            replacement="new weaker divisor after an implied strengthening")
+    old=initial['cycle']
+    def change(which,modify):
+        data=json.loads(db.execute("select detail from result_wakes where cycle=?",(which,)).fetchone()[0])
+        modify(data)
+        db.execute("update result_wakes set detail=? where cycle=?",(json.dumps(data),which))
+    with db:
+        if fault in ("charge","old_charge"):
+            db.execute("update coordination set charged_seconds=0 where id=(select reservation from result_wakes where cycle=?)",
+                       (prior if fault=="charge" else old,))
+        if fault=="source":review["source_revision"]="f"*40
+        if fault=="parent":review["parent"]={}
+        if fault=="call":db.execute("update model_invocations set state='failed' where event=?",(prior+":design",))
+        if fault=="preflight":db.execute("delete from result_preflights where cycle=?",(prior,))
+        if fault=="missing_dispatch":db.execute("delete from events where kind='dispatch'")
+        if fault=="old_call":db.execute("update model_invocations set state='interrupted' where event=?",(old+":design",))
+        if fault=="missing_link":db.execute("delete from controller_reviews where cycle=?",(old,))
+        if fault=="reading":change(prior,lambda x:x["design"]["reply"]["reading"].update(removed_factor=123))
+        if fault=="extra_review":db.execute("insert into controller_reviews(event,cycle,created) values(?,?,?)",
+                                             (prior+":review",prior,time.time()))
+        if fault=="early":db.execute("update controller_runs set started=0 where id=?",(cycle,))
+        if fault=="same_source":value['source_revision']=review["source_revision"]=cfg["revision"]
+        if fault=="manual_wrong":review["reviewer_context"]=proof["held_session"]
+        if fault=="repeat":review["proposal"]=proposal(1)
+        if fault=="invalid_owner":db.execute("update feedback_events set owner=? where id=?",(prior,event["id"]))
+        if fault=="wrong_prompt":change(prior,lambda x:x["design"].update(prompt_sha256="0"*64))
+        if fault=="wrong_log":db.execute("delete from controller_events where cycle=? and kind='result_status'",(prior,))
+        if fault=="old_tests":change(old,lambda x:x.update(tests=[]))
+        if fault=="reused_session":change(prior,lambda x:x["design"].update(session="fixture-1"))
+        if fault=="replayed_control":review["proposal"]=proposal(2)
+        if fault=="different_question":review["proposal"]=proposal(4)
+        if fault=="changed_hash":review["screened_replacement"]=dict(proof,evidence_sha256="0"*64)
+    if fault=="ok":
+        wake.verify_repair(db,cycle,value,review,event,root=root)
+        require(len(calls)==3 and not db.execute("select 1 from jobs where state='queued'").fetchone(),"gate had side effects")
+    else:
+        with pytest.raises(Discrepancy):
+            wake.verify_repair(db,cycle,value,review,event,root=root)

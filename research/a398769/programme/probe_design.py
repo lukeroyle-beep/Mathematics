@@ -86,8 +86,76 @@ def display_history(rows):
                  reading=intent.reading(x["program"])) for x in rows]
 
 
-def request_input(row, past, parent):
+def original_input(row, past, parent):
+    """Exact pre-screening request for verification of an archived model response."""
     return GUIDE+CRITERIA+encoded(dict(verified=row, prior=display_history(past), parent_receipt=parent)).decode()
+
+
+def contrasts(past):
+    """Propose directions to the designer using the admissibility rules, never the answer.
+
+    Consider one changed factor or a neighbouring split at the same physical
+    places. An empty list leaves other designs open. A direction is not a job.
+    """
+    if plateau(past):
+        return []
+    seen={probe.job_id(x["program"]) for x in past}
+    options=[]
+    for row in reversed(past[-6:]):
+        base=row["program"]
+        if not row["intervals"] or not base["positions"]:
+            continue
+        h,t,width,_=probe.shape(base)
+        choices=[dict(base,threes=base["threes"]+d) for d in (1,-1)
+                 if 0<=base["threes"]+d<=6]
+        choices.append(dict(base,seven=not base["seven"]))
+        for dh,dt in ((0,-1),(-1,0),(1,0),(0,1),(-1,1),(1,-1)):
+            places=[i-dh for i in base["positions"]]
+            if (1<=h+dh<=16 and 36<=h+t+dh+dt<=38 and
+                    0<min(places) and max(places)<width-dh-dt):
+                choices.append(dict(base,head=h+dh,outer=h+t+dh+dt,positions=places))
+        for case in choices:
+            if case['head']==12 and case['outer']==38 and not case['seven'] and case['threes']==0:
+                continue
+            key=probe.job_id(case)
+            if key in seen or not any(case['positions']):
+                continue
+            # Do not suggest a comparison whose branch is already decided,
+            # even if the implication comes from a different partition.
+            if intent.known_outcome(case,past):
+                continue
+            seen.add(key)
+            options.append(dict(reference=probe.job_id(base),contrast=intent.contrast(base,case),
+                                program=case,reading=intent.check_reading(case,intent.reading(case))))
+            if len(options)==8:
+                return options
+    return options
+
+
+SCREEN = """Before designing, inspect screened_contrasts. They were derived from this return and
+the prior verified experiments, and checked against known implications and retained examples.
+They are possible controls, not predictions, instructions to run a sequence, or queued tasks.
+Select ONE scientifically discriminating comparison. Prefer a screened single change anchored
+to the latest result. If using it copy its program, reference, reading and contrast exactly.
+Choose the hypothesis and both next routes yourself. If none addresses the question, design
+a different admissible program or stop. Do not fill the queue for its own sake.
+Increasing the removed factor by a multiple makes the tested divisor WEAKER. After a
+nonempty exclusion do not reduce a power of three with the same split, seven and places:
+the stronger divisor cannot bring back a survivor. After a positive partial result the
+reverse implication rules out that weakening. Recheck all fields independently.
+"""
+
+
+def request_input(row, past, parent):
+    # Keep the receipt and full verified history. Drop optional examples of
+    # comparisons before limiting the information the designer must check.
+    choices=contrasts(past)
+    while True:
+        prompt=GUIDE+CRITERIA+SCREEN+encoded(dict(verified=row,prior=display_history(past),
+                parent_receipt=parent,screened_contrasts=choices)).decode()
+        if len(prompt.encode())<=32_000 or not choices:
+            return prompt
+        choices.pop()
 
 
 def report(root, db, job):

@@ -113,6 +113,45 @@ Record a bounded event class, never a tool payload or planning text.
 When adding a new method, include an appropriate result handler,
 bounded controls and a checked importer before activating the method.
 
+## Screening comparisons before the designer starts
+
+On a new verified return, derive up to eight comparisons from the six most
+recent verified programs. Consider changing the power of three by one,
+toggling seven, or changing the fixed split while retaining the physical
+places. Reject repeated geometry, known outcomes across all previous
+partitions, and questions settled by a retained example. Screen the most
+recent result first. A candidate passing these checks has no guaranteed
+outcome. A later calculation can falsify the designer's prediction.
+
+Codex receives viable contrasts together with the complete original history
+summary and the verified return. It chooses one program, the prediction and
+how each outcome would direct the next proof step. It may develop a different
+admissible comparison or stop. The screening step has no queue or model
+access. It cannot turn a rejected answer into an assignment. The actual
+program must still pass all original gates, both test modes and independent
+review. An interrupted, invalid or refused call stays closed for diagnosis.
+There is no automatic fallback call or preassigned sequence of jobs.
+
+For example, the 11/25 split with physical places 144, 143 and 142
+had 93 intervals under D/81, with no partial match. Changing only the
+divisor to D/27 cannot produce a match, since D/27 is a multiple of D/81.
+The former designer proposed precisely that change. The guard held the
+proposal before testing and review. D/243 is weaker and the same implication
+does not settle it. A further exclusion would motivate examining carries at
+the fixed places. A surviving partial match would motivate testing another
+place. Neither outcome settles the full-divisor question in general.
+
+A native commissioning correction for this earlier input format must bind
+the original verified job, previous tests and approval, and the exact
+single closed response at the held return. Check the call against its
+original prompt and schema, process exit, invocation and charge. Only a
+correctly read but necessarily redundant one-power strengthening of its
+own nonempty exclusion qualifies. Require a new release and independent
+approval of the opposite one-power weakening at the identical places
+and split. The old callback remains held, with no retries and no change
+to its charge. This narrow correction cannot be used by the callback
+or for a later answer to a screened prompt.
+
 ## Checking what each experiment means
 
 The designer supplies the exact program, its predicted outcome, a verified

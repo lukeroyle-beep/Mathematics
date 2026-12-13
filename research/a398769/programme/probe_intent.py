@@ -115,22 +115,29 @@ def sample_passes(case,sample):
     return n%(probe.DIVISOR//removed)==0 and probe.partial(middle,ones,case["positions"])
 
 
-def check_novelty(program,history):
+def known_outcome(program,history):
     for row in history:
         other=row["program"]
         if row["intervals"]==0 and refines(program,other,interval_only=True):
-            raise Discrepancy("empty interval set already implied")
+            return "empty interval set already implied"
         if row["partial"]==0 and refines(program,other):
-            raise Discrepancy("exclusion already follows from a weaker test")
+            return "exclusion already follows from a weaker test"
         if row["partial"]>0 and refines(other,program):
-            raise Discrepancy("survival already follows from a stronger test")
+            return "survival already follows from a stronger test"
         if row["words"]>0 and reading(program)["removed_factor"]%reading(other)["removed_factor"]==0:
-            raise Discrepancy("a known complete mask already passes")
-        require(not any(sample_passes(program,s) for s in row.get("examples",())),
-                "a retained example already passes the proposed test")
+            return "a known complete mask already passes"
+        if any(sample_passes(program,s) for s in row.get("examples",())):
+            return "a retained example already passes the proposed test"
+    return None
 
 
-def verify(answer,history):
+def check_novelty(program,history):
+    reason=known_outcome(program,history)
+    if reason:
+        raise Discrepancy(reason)
+
+
+def check_fields(answer,history):
     require(type(answer) is dict and set(answer)==set(DESIGN["properties"]),"unknown design payload")
     for k,field in DESIGN["properties"].items():
         if 'enum' in field:
@@ -146,7 +153,13 @@ def verify(answer,history):
     require(len(matches)==1,"reference is not a verified prior projection")
     base=matches[0]
     require(contrast(base['program'],program)==answer['contrast'],"uncontrolled comparison")
-    check_novelty(program,history)
+    return base
+
+
+def verify(answer,history):
+    base=check_fields(answer,history)
+    if base is not None:
+        check_novelty(answer["program"],history)
     return base
 
 
