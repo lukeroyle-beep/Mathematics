@@ -67,7 +67,7 @@ class SharedWorker(unittest.TestCase):
         first = self.review()
         self.assertEqual(self.dispatch(),"idle")
         a = pdac.inbox(self.db)
-        self.assertEqual(a["parent"], first["receipt"])
+        self.assertEqual(a["assignment"], first["receipt"])
         self.assertEqual(a["result"]["disagreements"],2896)
         self.assertGreater(runner.usage(self.db),0)
         self.assertEqual(self.dispatch(),"idle")
@@ -134,7 +134,9 @@ class SharedWorker(unittest.TestCase):
             self.db.execute("insert into jobs(id,spec_id,spec_hash,role,state) values ('m','m','x','compute','queued')")
         self.assertIsNone(self.tail())
         self.assertIsNone(self.tail("assigned"))
-        before = tuple(self.db.execute("select * from jobs").fetchone())
+        with self.db:
+            self.db.execute("insert into jobs(id,spec_id,spec_hash,role,state,dependency) values ('mv','m','x','verify','queued','m')")
+        before = tuple(self.db.execute("select * from jobs where id='m'").fetchone())
         # Existing callback recorded its exact successor before returning.
         with self.db:
             self.db.execute("insert into feedback_events values('e','verified_result','old','{}',1,'resolved',null,'x')")
@@ -175,3 +177,67 @@ class SharedWorker(unittest.TestCase):
         self.assertEqual(self.dispatch(),"idle")
         self.assertEqual(pdac.inbox(self.db)["state"],"hold")
         self.assertEqual(runner.usage(self.db),0)
+
+    def test_only_ordered_goals_after_verified_history(self):
+        with self.assertRaises(Discrepancy):
+            self.review(goal="pair-identity")
+        with self.assertRaises(Discrepancy):
+            pdac.decide(self.root,"first","initial","vote-order","/private/tmp/no")
+        pdac.decide(self.root,"first","initial","vote-order","Check voting.")
+        with self.db:
+            self.db.execute("update controller_runs set state='completed'")
+        self.dispatch()
+        prior = self.review("second","hold",pdac.latest(self.db)["receipt"])
+        with self.assertRaises(Discrepancy):
+            self.review("third","vote-order",prior["receipt"])
+        with self.db:
+            self.db.execute("""update controller_events set data=json_set(data,'$.result.disagreements',1)
+                               where kind='pdac' and json_extract(data,'$.state')='review'""")
+        self.assertEqual(pdac.inbox(self.db)["state"],"hold")
+        with self.assertRaises(Discrepancy):
+            pdac.decide(self.root,"third",prior["receipt"],"pair-identity","Check matching.")
+
+    def test_interruption_leaves_paid_hold_without_open_maths_reservation(self):
+        assignment = self.review()
+        with patch.object(pdac_controls,"run",side_effect=SystemExit):
+            with self.assertRaises(SystemExit):
+                self.dispatch()
+        held = pdac.inbox(self.db)
+        self.assertEqual((held["state"],held["parent"]),("hold",assignment["receipt"]))
+        self.assertEqual(runner.usage(self.db),pdac.RESERVE)
+        self.assertTrue(wake.ready(self.db,self.config,self.p,time.time()))
+        self.assertIsNone(self.tail())
+        with self.assertRaises(Discrepancy):
+            self.review("second","pair-identity",held["receipt"])
+        with self.assertRaises(Discrepancy):
+            pdac.decide(self.root,"second",held["receipt"],"vote-order","Retry without reconciliation")
+
+    def test_orphan_verifier_and_busy_peer_defer(self):
+        self.review()
+        with patch.object(wake,"peer_guard",return_value=contextlib.nullcontext(None)), \
+             patch.object(runner,"DEFAULT_ROOT",self.root), patch.object(runner,"snapshot_check"), \
+             patch.object(runner,"environment",return_value={}):
+            self.assertIsNone(wake.after_dispatch(self.root))
+        with self.db:
+            self.db.execute("insert into jobs(id,spec_id,spec_hash,role,state) values ('v','x','x','verify','queued')")
+        self.assertIsNone(self.tail())
+        self.assertEqual(pdac.latest(self.db)["state"],"queued")
+        self.assertEqual(runner.usage(self.db),0)
+
+    def test_equal_length_duplicate_and_swapped_roles(self):
+        a,b = (1,"A","B",1),(2,"A","B",1)
+        for other in ([(a,1),(a,1)],[(a,1),((2,"B","A",1),0)]):
+            with self.assertRaises(ValueError):
+                pdac_controls._score([(a,1),(b,0)],other)
+
+    def test_protected_capacity_and_stale_revision(self):
+        self.review()
+        self.assertIn("blocked",pdac.inbox(self.db,"later"))
+        self.assertIsNone(pdac.tail(self.root,self.db,dict(self.config,revision="later"),
+                                    self.p,"idle",wake.ready))
+        with patch.object(runner,"usage",return_value=runner.LIMITS["worker_seconds_24h"]-3659):
+            self.assertIsNone(self.tail())
+        with self.db:
+            self.db.execute("insert into controller_publication_claims(cycle,acquired,updated) values ('first',1,1)")
+        self.assertIsNone(self.tail())
+        self.assertEqual(pdac.latest(self.db)["state"],"queued")

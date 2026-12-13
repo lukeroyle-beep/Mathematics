@@ -515,7 +515,7 @@ def feedback_action(root,cycle,operation,event_id=None,value=None,review=None,no
                         from result_wake import since_review
                         result["automatic_returns"]=since_review(db)
                         import pdac
-                        result["pdac"]=pdac.inbox(db)
+                        result["pdac"]=pdac.inbox(db,read(Path(root)/"config.json")["revision"])
             elif operation=="claim":result=feedback.claim(db,cycle,event_id,now)
             elif operation=="resolve":result=feedback.resolve(root,db,cycle,value,review,now,p)
             else:raise Discrepancy("unknown feedback operation")
