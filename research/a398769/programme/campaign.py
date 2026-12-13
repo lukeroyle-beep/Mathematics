@@ -204,7 +204,11 @@ def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=N
     try:
         require(not db.execute("select 1 from model_invocations where event=?", (event,)).fetchone(), "model event already reserved")
         require(not db.execute("select 1 from model_invocations where ended is null").fetchone(), "active or unreconciled model invocation")
-        require(interactive or mechanism == "native_codex_heartbeat_review", "unsupported model launch mechanism")
+        automated = (mechanism == "codex_verified_return" and role in ("review","design")
+                     and event.endswith(":"+role) and db.execute(
+                         "select 1 from controller_runs where id=? and trigger='result' and state='running'",
+                         (event.rsplit(":",1)[0],)).fetchone())
+        require(interactive or mechanism == "native_codex_heartbeat_review" or automated, "unsupported model launch mechanism")
         db.execute("insert into model_invocations values (?,?,?,?,?,?,?)", (event,role,now,None,"reserved",model,mechanism))
         db.commit()
     except BaseException:

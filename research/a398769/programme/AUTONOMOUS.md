@@ -64,10 +64,13 @@ merge. Tested branch snapshots can run before merge under this standing mandate.
 - Site ID: `appgprj_6b0fe2005e4c8191982e890b4127db58`
 - Site URL: https://a398769-research.luke-royle.chatgpt.site
 
-The native heartbeat is the reasoning and publication controller, not another
-numerical consumer. Never add a second compute scheduler or a cloud Site task
-that cannot see the local runtime. The CLI model adapter remains status-only;
-all reasoning uses the native Codex session and its actual available tools.
+The native heartbeat owns scheduled proof review and private publication.
+The existing numerical dispatcher is the only consumer. The 13 December
+instruction adds [result-driven development](RESULT_DRIVEN.md) between
+reviews. After a verified worker return, the approved callback can start
+fresh, ephemeral Codex design and review sessions using the normal subscription.
+The account probe stays status-only. Only the scheduled programme can
+introduce new executable methods. Keep the existing schedule and Site writer.
 
 ## Each scheduled cycle
 

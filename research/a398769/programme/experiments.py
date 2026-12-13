@@ -155,3 +155,5 @@ REGISTERED.update({"phase-map":phase_map,"prefix-compat":prefix_compat})
 from mixed_intervals import KIND as MIXED_INTERVAL, DEPENDENCE, investigate, test_seven_factor
 REGISTERED[MIXED_INTERVAL] = investigate
 REGISTERED[DEPENDENCE] = test_seven_factor
+from mixed_probe import KIND as PROJECTION, compute as compute_projection
+REGISTERED[PROJECTION] = compute_projection

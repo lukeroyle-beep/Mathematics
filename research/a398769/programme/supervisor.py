@@ -185,8 +185,9 @@ def unresolved_reviews(db):
 
 
 def observation(db,p):
-    row=db.execute("select * from controller_runs order by started desc,rowid desc limit 1").fetchone()
-    completed=db.execute("select max(ended) from controller_runs where state='completed'").fetchone()[0]
+    # A numerical return has a separate receipt. It cannot refresh a Site review.
+    row=db.execute("select * from controller_runs where trigger!='result' order by started desc,rowid desc limit 1").fetchone()
+    completed=db.execute("select max(ended) from controller_runs where state='completed' and trigger!='result'").fetchone()[0]
     findings=[json.loads(x[0]) for x in db.execute("select payload from (select payload,created,id from controller_findings order by created desc,id desc limit 100) order by created,id")]
     changed=db.execute("select max(updated) from controller_findings").fetchone()[0]
     observed=max([x for x in [row["updated"] if row else None,changed] if x is not None],default=None)
@@ -510,22 +511,26 @@ def feedback_action(root,cycle,operation,event_id=None,value=None,review=None,no
                 if read(Path(root)/"config.json").get("numerical_pipeline") == 1:
                     import numerical_work
                     result["numerical"] = numerical_work.offer_for_inbox(root, db, cycle, result["events"], now)
+                    if read(Path(root)/"config.json").get("result_loop")==1:
+                        from result_wake import since_review
+                        result["automatic_returns"]=since_review(db)
             elif operation=="claim":result=feedback.claim(db,cycle,event_id,now)
             elif operation=="resolve":result=feedback.resolve(root,db,cycle,value,review,now,p)
             else:raise Discrepancy("unknown feedback operation")
             db.execute("update controller_runs set updated=? where id=?",(now,cycle))
-            event(db,now,cycle,"feedback_"+operation,{k:v for k,v in result.items() if k not in ("events","payload")})
+            event(db,now,cycle,"feedback_"+operation,{k:v for k,v in result.items() if k not in ("events","payload","automatic_returns")})
         export(root,db,p)
         return result
 
 
 def status(root):
     import feedback
+    from result_wake import observe
     with session(root) as (db,p):
-        counts={x[0]:x[1] for x in db.execute("select state,count(*) from controller_runs group by state")}
+        counts={x[0]:x[1] for x in db.execute("select state,count(*) from controller_runs where trigger!='result' group by state")}
         pubs=[dict(x) for x in db.execute("select * from controller_publications order by id desc limit 10")]
         return {"autonomy":observation(db,p),"controller_accounting":{"recorded_native_turns":sum(counts.values()),"by_outcome":counts,"hard_runtime_limit_enforced":False},
-                "feedback_required":p["feedback_required"],"feedback":feedback.status(db),"unresolved_reviews":unresolved_reviews(db),"publications":pubs,"publication_claims":[dict(x) for x in db.execute("select * from controller_publication_claims where released is null")],"active_cycles":[dict(x) for x in db.execute("select id,started,updated,state,native_thread_id,native_turn_id from controller_runs where state='running'")],**job_summary(db)}
+                "result_wakes":observe(db),"feedback_required":p["feedback_required"],"feedback":feedback.status(db),"unresolved_reviews":unresolved_reviews(db),"publications":pubs,"publication_claims":[dict(x) for x in db.execute("select * from controller_publication_claims where released is null")],"active_cycles":[dict(x) for x in db.execute("select id,started,updated,state,native_thread_id,native_turn_id from controller_runs where state='running'")],**job_summary(db)}
 
 
 def configure(root,automation_id,cadence_seconds,now=None):

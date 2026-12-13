@@ -14,7 +14,7 @@ def probe(executable=None):
     result={"state":"status_only_native_controller_owns_reasoning", "model_invocations":0,
             "invocation_route":"native Codex app heartbeat; this CLI adapter only reads account status",
             "reserve_percent":0,"reserve_required":False,"enforceable_allocation":False,
-            "note":"CLI model launch is unused; native controller and review records are in the local ledger",
+            "note":"This probe is status-only. Separate verified-result calls have their own controller ledger.",
             "output_token_cap":"not established; do not equate context window with output cap"}
     executable=Path.home()/".local/bin/codex" if executable is None else Path(executable)
     deadline=time.monotonic()+20
@@ -59,7 +59,13 @@ def probe(executable=None):
             windows=[]
             buckets=quota.get("rateLimitsByLimitId",{})
             if not buckets and isinstance(quota.get("rateLimits"),dict):buckets={"legacy":quota["rateLimits"]}
-            for bucket in buckets.values():
+            current=buckets.get("codex") or quota.get("rateLimits") or {}
+            active=[current[k] for k in ("primary","secondary") if current.get(k) is not None]
+            result["ordinary_usage"]=(bool(active) and quota.get("ordinaryUsageAllowed",True) is True and
+                    current.get("spendControlReached",False) is False and not current.get("rateLimitReachedType") and
+                    all(isinstance(w,dict) and type(w.get("usedPercent")) is int and 0<=w["usedPercent"]<100
+                        for w in active))
+            for bucket in (current,):
                 for key in ("primary","secondary"):
                     win=bucket.get(key)
                     if isinstance(win,dict) and win.get("windowDurationMins")==10080 and type(win.get("usedPercent")) is int:

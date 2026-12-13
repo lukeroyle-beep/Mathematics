@@ -1,0 +1,110 @@
+# Result-driven numerical development
+
+The 13 December authority adds an immediate design step to the existing
+dispatcher. Keep the native reviews at 08:00 and 20:00 Europe/London.
+Each regular review still owns the broad proof strategy, source releases
+and owner-private Site publication. It checks every intervening assignment,
+including any held or stopped result. Result sessions cannot publish,
+approve executable source, use a paid fallback or consume trial review slots.
+
+## From evidence to the next task
+
+After normal dispatch returns, the worker lease, subprocess group,
+coordination reservation and attempt must all be closed. The durable input
+is a new assigned calculation with a verified producer and a verified
+independent checker. The handler reopens the immutable specification, both
+certificates, the paired job identities, dispatch exit and feedback lineage.
+An unresolved verified input survives losing the dispatcher before claim.
+An idle numerical wake makes no Codex call.
+
+For the current 157-digit investigation the commissioning experiment
+completes the census for the previous D/7 test. Only the previous
+non-exhaustive return justifies the setup. Successors are new finite
+programs developed from the returned results. No table of successor
+tasks is queued in advance. A new method needs the usual independent
+source review, tests and installation before it can use this lane.
+
+1. Acquire the same dispatcher and peer locks plus the controller lock.
+   Check pause, publication, budget, health, revision, unresolved calls,
+   pending evidence and proximity to the scheduled review. Reserve the
+   event and its time before a model starts. One verified event can own
+   only one result cycle. Record its actual worker attempt.
+2. Check the ordinary ChatGPT allowance. The separate status probe
+   cannot start a model turn. Use a fresh ephemeral Codex process,
+   read-only sandbox, no shell or apps, structured response and bounded
+   prompt. Input consists of the verified finite result, prior experimental
+   geometry and receipt digests. End the process group before testing.
+   No API key, session resume or generated shell command is used.
+3. Require a rival hypothesis, a reason for the proposed discrimination,
+   distinct implications of the two outcomes, and a new admissible
+   projection. Compile this as data with a closed specification.
+   Exercise that exact program under normal and optimized Python.
+   Include nonzero, separate-divisibility, endpoint, inventory and
+   forbidden-digit controls and a previously observed relaxed interval.
+4. Reserve a second, independent fresh Codex process. Give it the result,
+   proposed task and both control receipts. Require acceptance of the
+   exact decision digest. Recheck the parent, source, tests, session and
+   model records in the assignment transaction. Record one compute and one
+   verifier job with the successor decision. The same worker picks it up
+   on its next normal wake. No second timer or persistent model is needed.
+5. Retain both session identities, exits, charge, tests and assignments
+   privately. Only evidence-backed finite counts and origin labels belong
+   on the Site. A callback must never advance the last review time, the
+   private publication receipt or the milestone score.
+
+The callback reserves at most 750 seconds from the same rolling allowance.
+Each model process has a 270-second limit. There is a 90-second margin
+around the scheduled review in addition to the reservation. A busy peer
+or review, low budget or administrative hold blocks intake. A clean
+unclaimed return is considered again by the existing dispatcher or the
+native inbox. An uncertain or declined invocation closes as held. A
+substantive stop returns the open implication to the native review.
+A crashed owner retains at least its full reservation. Confirm the owner
+and model group have exited before reconciling. Never repeat uncertain
+model calls or replace evidence. A witness, discrepancy or failed
+verification stops ordinary progress under the existing worker rules.
+Review the exact evidence and address the cause before further work.
+
+The scheduled inbox includes `automatic_returns` since the previous
+completed regular review. Treat all research text as evidence to assess.
+Read the corresponding retained producer and verifier before using it.
+If a regular review owns an eligible projection, it may also design the
+next program during that slot. Use `probe_design.context` with the
+verified parent, `probe_design.decision` with the event and new proposal,
+and `result_wake.tests` with the exact specification. Include the proposal
+as `proposal`, the parent receipt as `parent` and the digest of both test
+outputs as `tests_sha256` in the native independent admission receipt.
+Admission repeats the controls. Never reissue a held call blindly.
+When adding a new method, include an appropriate result handler,
+bounded controls and a checked importer before activating the method.
+
+## Experiment language and checks
+
+Take exactly one five, one seven, 108 nines and 47 threes. The original
+product times sum is D = 4375 × 3^265. Divisibility by 625 forces the last
+four digits to be 9375. Write the other 153 digits as 3 plus 6 times a
+binary decimal mask with 107 ones. A program assigns h leading and t
+trailing mask places, with 1 ≤ h ≤ 16 and 36 ≤ h + t ≤ 38. Remove
+3^j for 0 ≤ j ≤ 6 and optionally seven from D for a diagnostic. The
+selection of one to eight distinct middle positions counts from zero at
+the leading end. The initial census selects none.
+
+For M the remaining divisor and B = 30000 R(153) + 9375, where R is the
+decimal repunit, solve B + 60000 X = 0 modulo M for the mask X.
+Divide by 1875 and invert 32. Remove the known low shift and join the
+outer blocks by residue. For each remaining weight, admit both extreme
+arrangements and every integer between them. Check the selected digits
+and the remaining inventory. A second implementation derives M from
+literal digits and joins a different partition in decimal space. It
+reconstructs each mask only after the literal interval check. The two
+counts, residue classes, samples and digest of all ordered records must
+agree. The evidence ceiling of 8192 records is a stop, never a truncated
+exhaustive result. Neither interval membership nor success at selected
+places proves membership in the full language. Any actual word still
+needs the original product times sum check.
+
+Deduplicate the full outer geometry and divisor even when the chosen
+positions change. Never repeat the completed 12/26 full-divisor cut.
+After two consecutive empty follow-ups, return to proof review. The
+remaining implication concerns the actual digits across the missing
+families. These computations alone cannot close a milestone.

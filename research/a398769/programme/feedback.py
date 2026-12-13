@@ -38,8 +38,13 @@ def add(db,kind,key,payload,now):
 
 def result_payload(root,db,job):
     producer=db.execute('select * from jobs where id=?',(job,)).fetchone()
-    verifier=db.execute("select * from jobs where dependency=? and role='verify'",(job,)).fetchone()
+    verifiers=db.execute("select * from jobs where dependency=? and role='verify'",(job,)).fetchall()
+    require(len(verifiers)==1,'feedback requires a unique verifier')
+    verifier=verifiers[0]
     require(producer and verifier and producer['state']==verifier['state']=='verified','feedback requires a verified producer and verifier')
+    require(producer['role']=='compute' and producer['spec_id']==job and verifier['id']==job+'-verify'
+            and producer['spec_hash']==verifier['spec_hash'] and verifier['spec_id']==job,
+            'feedback verifier identity mismatch')
     cert=read(Path(root)/'results'/(job+'.json'))
     receipt=read(Path(root)/'results'/(verifier['id']+'.json'))
     body=unseal(cert); checked=unseal(receipt)

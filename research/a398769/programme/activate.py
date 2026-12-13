@@ -137,6 +137,17 @@ def native_replay_payload(bundle, review):
     return payload
 
 
+def result_contract(config):
+    import codex_return
+    import mixed_probe
+    import result_wake
+    return dict(version=1, mechanism=result_wake.MECHANISM, template=mixed_probe.TEMPLATE,
+                seed_sha256=digest(mixed_probe.make_spec(mixed_probe.SEED,config)),
+                model_seconds=codex_return.CALL_SECONDS, max_seconds=result_wake.RESERVATION,
+                provider="chatgpt", roles=["design","review"], tests=["normal","optimized"],
+                publishes=False, scheduled_reviews_unchanged=True)
+
+
 def reviewed_snapshot(review, old, revision, source, native):
     """Bind all copied bytes and the resulting job identities before cutover."""
     import hashlib
@@ -154,6 +165,8 @@ def reviewed_snapshot(review, old, revision, source, native):
     specs.append(mixed.make_spec(157, config, omit_seven=True))
     require(review.get("interval_specs") == {s["id"]: digest(s) for s in specs},
             "review must bind exact numerical specifications")
+    require("result_wake.py" in hashes and review.get("result_contract")==result_contract(config),
+            "review must bind the verified-result callback and seed")
     return hashes
 
 
@@ -226,7 +239,7 @@ def activate(review_path,model_path,root=runner.DEFAULT_ROOT,*,migrate_unstarted
             config=dict(old,revision=revision,source=str(snapshot),source_hashes=hashes,campaign_enabled=True,
                         review_receipt_sha256=file_hash(review_path),predecessor_revision=old["revision"],
                         model_lane="native_codex_heartbeat",subscription_reserve_percent=0,feedback_protocol=1,
-                        numerical_pipeline=1,
+                        numerical_pipeline=1,result_loop=1,result_lane="codex_verified_return",
                         autonomy_policy=old.get("autonomy_policy",{"enabled":True,"cadence_seconds":43200,"lease_seconds":7200}),
                         policy_authority="Luke standing autonomous research and Site publication instruction 2026-12-02")
             if decouple_household:

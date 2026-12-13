@@ -4,7 +4,11 @@ Protocol1 is enabled only by the reviewed immutable snapshot activation. The
 native08:00 and20:00 controller owns reasoning; the existing900-second dispatcher
 owns all computation. No model API, second worker or new paid service is added.
 
-At each cycle, use `supervisor feedback-inbox --cycle ID`. It captures unresolved
+The [verified-result callback](RESULT_DRIVEN.md) uses the same assignment,
+verification and feedback ledger. Its trigger is `result`. It cannot count
+as a scheduled review or acquire a publication claim.
+
+At each scheduled cycle, use `supervisor feedback-inbox --cycle ID`. It captures unresolved
 legacy research requests, independently verified successor results, failed or
 blocked successor jobs, and due reconsiderations. Each event has a content
 identity. Claim it with `claim-feedback --cycle ID --event HASH`. A claim can

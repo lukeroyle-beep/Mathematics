@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Bounded local A398769 dispatcher. No network or household-service dependencies.
 
-This module never invokes Git, a model, or generated code during dispatch.
+Numerical dispatch never invokes Git, a model, or generated code. After the
+worker lease closes, the separately guarded result callback may request a
+read-only Codex design and review. It cannot execute model text.
 """
 import argparse
 import contextlib
@@ -359,6 +361,12 @@ def dispatch(root, selected=None, pilot=False):
                 import campaign
                 from exclusive import peer_guard
                 campaign.schema(db)
+                # A dead model owner must be reconciled before the normal
+                # coordination check. Only the return ledger owns this charge.
+                if config.get("result_loop")==1 and db.execute(
+                        "select 1 from coordination where ended is null and outcome='result:reserved'").fetchone():
+                    set_control(db,reason="reconcile interrupted return before new dispatch")
+                    return report(root,db)
                 require(not db.execute("select 1 from coordination where ended is null").fetchone(), "unreconciled coordination reservation; explicit recovery required")
                 if usage(db)+2*LIMITS["chunk_seconds"] > LIMITS["worker_seconds_24h"]:
                     set_control(db, reason="rolling budget exhausted; automatic reconsideration next dispatch")
@@ -521,6 +529,10 @@ def main():
     db = connect(args.runtime)
     if args.command == "dispatch":
         dispatch(args.runtime, args.job, args.pilot)
+        db.close()
+        if not args.job and not args.pilot:
+            from result_wake import after_dispatch
+            after_dispatch(args.runtime)
         return
     if args.command in ("pause", "stop"):
         pause(db,"operator","user " + args.command)

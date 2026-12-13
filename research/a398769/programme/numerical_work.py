@@ -4,6 +4,7 @@ from pathlib import Path
 
 from common import digest, read, require, unseal
 import mixed_intervals as mixed
+import mixed_probe
 
 DESIGN_FIELDS = ("candidate", "domain", "predictions", "controls", "verifier", "stop_rule",
                  "blocker", "next_step")
@@ -90,6 +91,14 @@ def plan(root, db, config):
             return {"state": "ready", "specification": control_spec, "parent": parent}
         if previous["state"] != "verified":
             return {"state": "hold", "job": control_spec["id"], "kind": previous["state"]}
+        if config.get("result_loop")==1:
+            control, example=verified_interval(root,db,mixed_probe.PARENT)
+            seed=mixed_probe.make_spec(mixed_probe.SEED,config)
+            if not db.execute("select 1 from jobs where id=?",(seed["id"],)).fetchone():
+                require(example["outcome"]=="interval_survives" and example["divisor_removed"]==7
+                        and len(example["survivors"])==1 and tuple(example["survivors"][0][k]
+                        for k in ("prefix","middle","low"))==mixed_probe.EXAMPLE,"wrong D/7 parent")
+                return {"state":"ready","specification":seed,"parent":control}
     else:
         require(row["outcome"] == "interval_survives" and len(row["survivors"]) == 1,
                 "unexpected 157 disposition")
@@ -102,6 +111,12 @@ def draft(event, offer):
     revision = spec["provenance"]["revision"]
     folder = f"https://github.com/lukeroyle-beep/Mathematics/blob/{revision}/research/a398769/"
     parent = offer["parent"]
+    if spec["type"]==mixed_probe.KIND:
+        return {"id":"assign-"+spec["id"],"event":event,"action":"assign",
+                "rationale":"The relaxed test stopped at one interval. Classify every surviving interval by its residue modulo seven and check the exact digit inventory.",
+                "source_revision":revision,"specification":spec,"finding":None,"wait_for":[],
+                "evidence":[{"label":"Full projection census and bounded successor rules","url":folder+"programme/RESULT_DRIVEN.md"}],
+                "next_question":"Which sparse mask positions predict the loss of relaxed survivors when the partition or an omitted factor changes?"}
     if spec["type"] == mixed.DEPENDENCE:
         rationale = ("The full-divisor interval test excluded the 157-digit composition. "
                      "Determine whether removing seven admits even one interval at this same split.")
@@ -192,6 +207,18 @@ def admission(root, db, config, cycle, value, review, ancestor, now):
     if action == "assign":
         require(offer["state"] not in ("hold", "in_flight"), "worker held or already assigned")
         spec = value["specification"]
+        result_owner=db.execute("select trigger from controller_runs where id=?",(cycle,)).fetchone()[0]=="result"
+        if result_owner or spec["type"]==mixed_probe.KIND:
+            require(config.get("result_loop")==1 and spec["type"]==mixed_probe.KIND,"wrong callback template")
+            if result_owner:
+                from result_wake import bind
+                bind(root,db,cycle,value,review,ancestor,config)
+            elif scheduled and offer["state"]=="develop":
+                from result_wake import scheduled_bind
+                scheduled_bind(root,db,value,review,ancestor,config)
+            else:
+                require(offer.get("specification")==spec and spec["parameters"]["values"]==[mixed_probe.SEED],
+                        "only the verified census is the initial projection")
         if offer["state"] == "ready" or spec["type"] in (mixed.KIND, mixed.DEPENDENCE):
             require(offer.get("specification") == spec, "assignment differs from eligible experiment")
         if offer.get("parent"):

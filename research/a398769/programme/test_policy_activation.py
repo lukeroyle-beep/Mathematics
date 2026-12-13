@@ -88,12 +88,13 @@ def fake_activation(migration,monkeypatch,*,fail_spec=False):
     atomic(review,{"accepted":True,"independent":True,"executable_manifest":activate.executable_manifest(source),
                    "source_revision":revision, "source_manifest_sha256":digest(config["source_hashes"]),
                    "interval_specs":{s["id"]:digest(s) for s in specs},
+                   "result_contract":activate.result_contract(config),
                    "tests_passed":True,"optimized_tests_passed":True})
     atomic(models,{"calls":[]})
     return review,models,launches
 
 
-@pytest.mark.parametrize("field", ["source_revision","source_manifest_sha256","interval_specs","replay47_native_sha256"])
+@pytest.mark.parametrize("field", ["source_revision","source_manifest_sha256","interval_specs","replay47_native_sha256","result_contract"])
 def test_activation_rejects_unbound_numerical_release(migration,monkeypatch,field):
     root,db,old,source=migration
     path,models,launches=fake_activation(migration,monkeypatch)

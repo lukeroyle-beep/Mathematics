@@ -1,5 +1,11 @@
 # Numerical work at each scheduled review
 
+Between reviews the [verified-result handler](RESULT_DRIVEN.md) also
+develops, tests and assigns finite programs. Read its latest receipts and
+consume any returned blocker before planning further work. Check active
+assignments before interpreting a quiet inbox. Preserve the distinction
+between commissioning, automatic result and scheduled assignments.
+
 The native controller owns the research plan. The existing dispatcher is the
 only consumer. Use the current programme authority without routine approvals.
 The queue contains only admitted work. The offer in the feedback inbox describes
