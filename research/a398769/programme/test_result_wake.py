@@ -120,6 +120,10 @@ def test_exact_places_and_factors_are_mechanical():
     row=dict(program=parent,partial=0,intervals=20,words=0)
     answer=dict(proposed(),reference=probe.job_id(parent),program=case,reading=exact)
     text=intent.narrative(answer,[row])
+    require(text["hypothesis"].startswith("The prediction is that the selected")
+            and text["alternative"].startswith("The alternative is that at least one")
+            and intent.narrative(dict(answer,prediction="survive"),[row])["hypothesis"].startswith(
+                "The prediction is that at least one"),"prediction and alternative must be distinguishable")
     require("retains seven" in text["rationale"] and "joint" in text["rationale"]
             and "145, 144, 143, 142" in text["rationale"],"historical description regression")
     legacy=dict(action="develop",program=case,**{k:"removes seven" for k in intent.TEXT})

@@ -118,8 +118,8 @@ def narrative(answer,history):
     if base is None:
         return dict(blocker=STOP[answer['reason']])
     a=answer['program']
-    hypotheses=["The selected places and inventory exclude every interval.",
-                "At least one interval passes those partial tests."]
+    hypotheses=["the selected places and inventory exclude every interval.",
+                "at least one interval passes the selected places and inventory tests."]
     if answer['prediction']=='survive':
         hypotheses.reverse()
     aim={"seven":"Only the factor seven changes.",
@@ -129,7 +129,8 @@ def narrative(answer,history):
     observation=(f"interval count {base['intervals']}, complete word count {base['words']}"
         + (f", partial match count {base['partial']}" if base['program']['positions'] else ""))
     route=EMPTY[answer["if_excluded"]]
-    return dict(hypothesis=hypotheses[0],alternative=hypotheses[1],
+    return dict(hypothesis="The prediction is that "+hypotheses[0],
+                alternative="The alternative is that "+hypotheses[1],
                 rationale=f"Control {answer['reference']} had {observation}. {describe(base['program'])} "
                           f"For the new program, {describe(a).replace('With ', 'with ')} {aim}",
                 on_empty="An empty interval set leaves the digit test inconclusive. If there are intervals, "
