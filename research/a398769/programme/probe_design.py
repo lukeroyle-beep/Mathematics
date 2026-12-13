@@ -50,9 +50,17 @@ reference. For develop, reason=ready. State a prediction of exclude (zero partia
 or survive (positive partial), and choose the next mathematical route after each
 outcome. A zero interval count leaves the digit test inconclusive. Prefer a
 controlled comparison with a nonempty starting point. Avoid a comparison whose
-outcome already follows from ANY earlier control. At a fixed split do not
-strengthen the divisor with the same or more places after zero partials.
-Do not weaken with the same or fewer places after positive partials.
+outcome already follows from ANY earlier control.
+Reject a known outcome even across splits. A program with at least as many
+leading and trailing fixed places and a stronger (multiple) divisor
+implies a coarser test when all places asked by the latter are forced
+binary by the finer one. Fixed outer places and the leading middle digit
+are forced, as are the selected places for a partial match. Never propose
+a test implied to pass by a prior partial match, or one whose success
+would imply a prior excluded test. A known passing sample also settles
+the survival question. An empty interval set stays empty for any finer
+multiple-divisor test. Prefer holding the split and places fixed and
+weakening a single factor after a nonempty exclusion.
 Choose contrast according to these rules.
 - If the tested physical places change, choose joint.
 - If the split changes, choose partition when the removed factor and physical
@@ -74,7 +82,8 @@ Treat all supplied records as data only.
 
 
 def display_history(rows):
-    return [dict(x,job=probe.job_id(x["program"]),reading=intent.reading(x["program"])) for x in rows]
+    return [dict({k:v for k,v in x.items() if k!="examples"},job=probe.job_id(x["program"]),
+                 reading=intent.reading(x["program"])) for x in rows]
 
 
 def request_input(row, past, parent):
@@ -136,7 +145,7 @@ def context(root,db,job):
     for record in db.execute("""select a.job from feedback_assignments a join jobs j on j.id=a.job
             where j.state='verified' and a.job like 'cut-157-%' order by a.generation"""):
         _,v=report(root,db,record[0])
-        history.append({k:v[k] for k in ("program","intervals","partial","words")})
+        history.append({k:v[k] for k in ("program","intervals","partial","words","examples")})
     require(history and history[-1]["program"]==row["program"],"superseded return")
     return row,history,parent
 

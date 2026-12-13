@@ -1,5 +1,5 @@
 """Closed research choices and independently checkable descriptions of finite projections."""
-from common import require, encoded
+from common import Discrepancy, require, encoded
 from codex_return import obj, STRING
 import mixed_probe as probe
 
@@ -78,6 +78,58 @@ def contrast(base,program):
     return 'threes'
 
 
+def refines(strong,weak,*,interval_only=False):
+    """Necessary implication only. Missing inclusion is not evidence of a survivor.
+
+    Freeing fixed binary outer places embeds each fine middle in the
+    coarser weight interval. At most eight tested places always fit the
+    remaining inventory (at least 69 ones and eight zeros). The middle
+    leading digit is forced to be binary by the inclusive upper bound.
+    """
+    h,t,width,factor=probe.shape(strong)
+    wh,wt,ww,other=probe.shape(weak)
+    if h<wh or t<wt or other%factor:
+        return False
+    if interval_only:
+        return True
+    require(min(107-(h+t),width-107,107-(wh+wt),ww-107)>=8,"unsupported partial inventory")
+    forced=set(reading(strong)['units_places'])
+    # Outer prefix and the free leading digit, then the fixed mask suffix.
+    forced.update(range(156-h,157))
+    forced.update(range(4,4+t))
+    return set(reading(weak)['units_places'])<=forced
+
+
+def sample_passes(case,sample):
+    """Retest one retained relaxed interval directly. This does not assert digit membership."""
+    head,tail,width,removed=probe.shape(case)
+    mask="".join(sample[:3])
+    left,middle,right=mask[:head],mask[head:-tail],mask[-tail:]
+    require(len(mask)==153 and len(middle)==width and mask.isascii() and mask.isdigit(),"bad retained sample")
+    if not set(left+right)<={"0","1"}:
+        return False
+    ones=107-left.count("1")-right.count("1")
+    if not ("1"*ones).rjust(width,"0")<=middle<=("1"*ones).ljust(width,"0"):
+        return False
+    n=int("3"*153+"9375")+60000*int(mask)
+    return n%(probe.DIVISOR//removed)==0 and probe.partial(middle,ones,case["positions"])
+
+
+def check_novelty(program,history):
+    for row in history:
+        other=row["program"]
+        if row["intervals"]==0 and refines(program,other,interval_only=True):
+            raise Discrepancy("empty interval set already implied")
+        if row["partial"]==0 and refines(program,other):
+            raise Discrepancy("exclusion already follows from a weaker test")
+        if row["partial"]>0 and refines(other,program):
+            raise Discrepancy("survival already follows from a stronger test")
+        if row["words"]>0 and reading(program)["removed_factor"]%reading(other)["removed_factor"]==0:
+            raise Discrepancy("a known complete mask already passes")
+        require(not any(sample_passes(program,s) for s in row.get("examples",())),
+                "a retained example already passes the proposed test")
+
+
 def verify(answer,history):
     require(type(answer) is dict and set(answer)==set(DESIGN["properties"]),"unknown design payload")
     for k,field in DESIGN["properties"].items():
@@ -94,21 +146,7 @@ def verify(answer,history):
     require(len(matches)==1,"reference is not a verified prior projection")
     base=matches[0]
     require(contrast(base['program'],program)==answer['contrast'],"uncontrolled comparison")
-    # A stronger divisor has fewer multiples. With a fixed split, adding
-    # positions can only discard partial matches. Neither implication extends
-    # across different partitions.
-    for row in history:
-        other=row['program']
-        if (other['head'],other['outer'])!=(program['head'],program['outer']):
-            continue
-        old=reading(other)['removed_factor']
-        new=answer['reading']['removed_factor']
-        previous=set(other['positions'])
-        proposed=set(program['positions'])
-        require(not (row['partial']==0 and old%new==0 and previous<=proposed),
-                "exclusion already follows from a weaker test")
-        require(not (row['partial']>0 and new%old==0 and proposed<=previous),
-                "survival already follows from a stronger test")
+    check_novelty(program,history)
     return base
 
 

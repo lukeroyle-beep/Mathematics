@@ -173,7 +173,53 @@ def test_material_misreading_closes_without_queue(ledger,monkeypatch,role,error)
     require(not db.execute("select 1 from jobs where state='queued'").fetchone(),"unreviewed job")
 
 
-@pytest.mark.parametrize("fault",["none","old_owner","nonlegacy","reading","attempt","release","preflight"])
+def test_nested_digit_implications_and_retained_samples():
+    a=design.intent
+    shape=lambda h,t,k,pos:dict(head=h,outer=h+t,seven=True,threes=k,positions=pos)
+    first=shape(12,26,4,[1])
+    prev=dict(program=first,intervals=27,partial=10,words=0)
+    for candidate in [shape(12,26,6,[0,1]),shape(10,26,6,[1,2,3])]:
+        require(a.refines(first,candidate),"stronger test must imply relaxed positive")
+        with pytest.raises(Discrepancy):a.check_novelty(candidate,[prev])
+    second=dict(shape(10,26,4,[1,2,3,4]),seven=False)
+    empty=dict(program=second,intervals=82,partial=0,words=0)
+    for h,t,k,places in [(10,27,3,[1,2,3,4]),(10,27,4,[1,2,3,4]),(11,26,4,[1,2,3]),
+                         (12,26,4,[1,2]),(10,28,2,[1,2,3,4,5]),(11,27,2,[0,1,2,3])]:
+        new=dict(shape(h,t,k,places),seven=False)
+        require(a.refines(new,second),"finer split failed to imply coarser exclusion")
+        with pytest.raises(Discrepancy):a.check_novelty(new,[empty])
+    stronger=dict(shape(10,27,4,[5]),seven=False)
+    with pytest.raises(Discrepancy):
+        a.check_novelty(stronger,[dict(empty,intervals=0)])
+    a.check_novelty(stronger,[empty])
+    # The actual change in seven is weaker. Neither direction settles this question.
+    a.check_novelty(dict(second,seven=True),[prev,empty])
+    a.check_novelty(shape(8,28,4,[2,6]),[prev,empty])
+    exact=dict(program=probe.SEED,intervals=1,partial=1,words=0,examples=[probe.EXAMPLE])
+    prefix,middle,suffix=probe.EXAMPLE
+    i=next(i for i,c in enumerate(middle) if i and c in "01")
+    known=shape(12,26,1,[i])
+    require(not a.refines(probe.SEED,known) and a.sample_passes(known,probe.EXAMPLE),"known sample lost")
+    with pytest.raises(Discrepancy):a.check_novelty(known,[exact])
+    require(not a.sample_passes(first,probe.EXAMPLE),"retained forbidden digit admitted")
+
+
+def test_legacy_inbox_describes_real_program(ledger):
+    root,db,cfg,p,calls=ledger
+    require(wake.run(root,db,cfg,p)=="assigned","initial handoff failed")
+    row=db.execute("select * from feedback_decisions order by created desc,rowid desc limit 1").fetchone()
+    value=json.loads(row['payload'])
+    value["next_question"]="Untrusted model prose."
+    with db:
+        db.execute("update feedback_decisions set payload=? where id=?",(json.dumps(value),row["id"]))
+    cycle=begin(root,trigger="commissioning",now=time.time())["cycle_id"]
+    with db:entry,=feedback.inbox(root,db,cycle,time.time())
+    require("Untrusted model prose" not in entry['payload'] and "tested program" in entry['payload'],"prose leaked")
+
+
+@pytest.mark.parametrize("fault",["none","old_owner","nonlegacy","reading","attempt","release","preflight",
+                                   "no_reviewer","missing_tests","call_failed","same_session","no_dispatch",
+                                   "disputed","unresolved","timing","false_checks","lost_link"])
 def test_first_verified_return_under_native_maintenance(ledger,fault):
     root,db,cfg,p,calls=ledger
     require(wake.run(root,db,cfg,p)=="assigned","initial callback failed")
@@ -185,7 +231,12 @@ def test_first_verified_return_under_native_maintenance(ledger,fault):
         old["reply"]=dict(action="develop",program=old["reply"]["program"],
                           **{k:"legacy interpretation" for k in design.intent.TEXT})
         old["response_sha256"]=digest(old["reply"])
+        for mode in detail["tests"]:
+            mode["checks"].pop("reading")
+        detail["review"]["tests_sha256"]=digest(detail["tests"])
         with db:
+            db.execute("update feedback_decisions set review_sha256=? where cycle=?",
+                       (digest(detail["review"]),prior["cycle"]))
             db.execute("update result_wakes set detail=?",(json.dumps(detail),))
     cycle=begin(root,trigger="commissioning",now=time.time())["cycle_id"]
     returned(root,job)
@@ -197,7 +248,21 @@ def test_first_verified_return_under_native_maintenance(ledger,fault):
         if fault=="attempt":db.execute("update attempts set outcome='failed' where job=?",(job,))
         if fault=="preflight":
             db.execute("update result_preflights set event=? where cycle=?",(event["id"],prior["cycle"]))
-    if fault in ("old_owner","nonlegacy","attempt","preflight"):
+        if fault in ("no_reviewer","missing_tests","same_session","disputed","timing","false_checks"):
+            if fault=="no_reviewer":detail.pop("reviewer")
+            if fault=="missing_tests":detail.pop("tests")
+            if fault=="same_session":detail["reviewer"]["session"]=detail["design"]["session"]
+            if fault=="disputed":detail["reviewer"]["reply"]["accepted"]=False
+            if fault=="timing":detail["tests_started"]=0
+            if fault=="false_checks":detail["tests"][1]["optimized"]=False
+            db.execute("update result_wakes set detail=?",(json.dumps(detail),))
+        if fault=="no_dispatch":
+            db.execute("delete from events where kind='dispatch' and time=(select max(time) from events where kind='dispatch')")
+        if fault=="call_failed":
+            db.execute("update model_invocations set state='failed' where event=?",(prior['cycle']+':review',))
+        if fault=="lost_link":db.execute("delete from controller_reviews where cycle=?",(prior['cycle'],))
+        if fault=="unresolved":db.execute("update feedback_events set state='pending' where id=?",(prior['event'],))
+    if fault not in ("none","reading","release"):
         with pytest.raises(Discrepancy):
             wake.unclaimed_return(db,cycle,prior["cycle"],event["id"])
         return

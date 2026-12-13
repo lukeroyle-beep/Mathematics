@@ -151,6 +151,34 @@ time and attempt. A prior claim or model preflight, repeated attempt,
 unchanged release or absent independent approval bars this path. Any new
 assignment goes through the same tests and counts as commissioning.
 
+## Avoiding a known outcome
+
+All comparisons use the same 153-place mask written with leading zeros.
+Suppose one program fixes at least as many leading **and** trailing digits
+as another. Free the extra fixed digits. For any particular pair of outer
+blocks, the minimum and maximum weighted arrangements of the fine middle
+become legal weighted arrangements of the coarse middle when the freed
+digits are put back. Every integer between them remains in the coarse
+interval by monotonicity. The fine middle itself may have nonbinary digits.
+
+If the fine divisor is a multiple of the coarse divisor, a fine match
+therefore satisfies the coarse congruence and interval bounds. Its fixed
+outer digits, leading middle digit and successfully tested physical
+places are binary. If these cover the coarser test places, the coarse
+partial test follows too. In this family there are at least 69 ones and
+eight zeros left for the free middle, enough for every selection of at
+most eight positions. A previous positive result rules out an implied
+weaker test. A prior exclusion rules out every test implying it. A
+previous empty interval set needs no selected-place comparison. Check
+retained examples directly too, including when the partitions cross.
+Failure of an implication does not predict a count.
+
+For a legacy job admitted before these checks, verify both previous
+processes, authorization, decision, test outputs and the unique successful
+dispatch records for the original and returned jobs. Bind these receipts
+to the correction. Quiet reviews should consult the exact program and
+the checked return instead of reusing a historical next-question string.
+
 ## Experiment language and checks
 
 Take exactly one five, one seven, 108 nines and 47 threes. The original

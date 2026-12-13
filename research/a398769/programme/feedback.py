@@ -107,7 +107,12 @@ def inbox(root,db,cycle,now):
             value=json.loads(previous['payload'])
             origin=db.execute('select payload from feedback_events where id=?',(previous['event'],)).fetchone()
             assignment=db.execute('select generation from feedback_assignments where decision=?',(previous['id'],)).fetchone()
-            payload.update(previous_decision=previous['id'],next_question=value['next_question'],
+            question=value['next_question']
+            if db.execute("select 1 from controller_runs where id=? and trigger='result'",(previous['cycle'],)).fetchone():
+                # Earlier result prose may misdescribe the divisor. The independent
+                # program readback is in automatic_returns, including legacy jobs.
+                question="Read the tested program and verified return before drawing a conclusion."
+            payload.update(previous_decision=previous['id'],next_question=question,
                            generation=assignment[0] if assignment else json.loads(origin[0]).get('generation',0))
         add(db,'cycle_review',cycle,payload,now)
     return pending(db)

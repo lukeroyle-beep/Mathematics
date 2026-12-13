@@ -111,13 +111,76 @@ def rejected_design(db,prior,event,job):
     return dict(held=dict(row),call=dict(calls[0]),events=events,parent=detail["parent"])
 
 
+def closed_legacy_assignment(db,prior,record):
+    """Verify the complete earlier assignment, including both calls and the original control outputs."""
+    cycle=db.execute("""select r.started as cycle_start,r.ended as cycle_end,w.*,
+            t.started as producer_start,t.ended as producer_end,e.payload as parent_input,
+            c.charged_seconds,c.ended as charge_end
+        from result_wakes w join controller_runs r on r.id=w.cycle and r.trigger='result' and r.state='completed'
+        join attempts t on t.id=w.attempt and t.job=w.job and t.outcome='closed'
+        join feedback_events e on e.id=w.event and e.source_key=w.job and e.kind='verified_result'
+        join feedback_decisions d on d.id=e.resolved_by and d.cycle=r.id and d.event=e.id
+        join coordination c on c.id=w.reservation and c.outcome='result:assigned' and c.started=r.started
+        where w.cycle=? and w.state='assigned' and w.model_group is null and e.owner=r.id and e.state='resolved'""",
+        (prior,)).fetchone()
+    require(cycle and cycle["cycle_end"]==cycle["charge_end"] and
+            0<cycle["charged_seconds"]<=RESERVATION,"missing closed legacy assignment")
+    detail=json.loads(cycle["detail"])
+    require(set(detail)=={"design","dispatcher_pid","parent","review","reviewer","started","successor",
+                         "tests","tests_ended","tests_started","worker_ended"},"missing earlier admission evidence")
+    old=json.loads(record["payload"])
+    spec=old["specification"]
+    review,author,second=detail["review"],detail["design"],detail["reviewer"]
+    item=json.loads(cycle["parent_input"])
+    require(detail["dispatcher_pid"]==cycle["owner_pid"] and detail["started"]==cycle["cycle_start"]
+            and cycle["producer_end"]==detail["worker_ended"]<=cycle["cycle_start"]
+            and old["event"]==cycle["event"] and old["action"]=="assign"
+            and review["parent"]==detail["parent"]=={k:v for k,v in item.items() if k not in ("generation","parent_decision")}
+            and item["job"]==cycle["job"] and item["generation"]+1==record["generation"]
+            and review["review_event"]==prior+":review" and review["cycle"]==prior
+            and review["source_revision"]==spec["provenance"]["revision"]
+            and review["source_manifest_sha256"]==spec["provenance"]["source_manifest"]
+            and second["reply"].get("accepted") is True and second["reply"].get("decision_sha256")==digest(old)
+            and review["builder_context"]==author["session"]!=second["session"]==review["reviewer_context"]
+            and cycle["cycle_start"]<=author["started"]<=author["ended"]<=detail["tests_started"]
+                <=detail["tests_ended"]<=second["started"]<=second["ended"]<=record["assigned_at"]<=cycle["cycle_end"],
+            "invalid earlier reviewer, event or timing")
+    checks=probe_design.controls(spec)
+    checks.pop("reading")
+    expected=[dict(optimized=flag,checks=checks) for flag in (False,True)]
+    require(digest(detail["tests"])==review["tests_sha256"]==digest(expected),
+            "legacy admission checks missing or changed")
+    link=db.execute("select * from controller_reviews where cycle=? and event=?",(prior,prior+":review")).fetchone()
+    require(link,"unregistered legacy review")
+    calls=[]
+    for role,call in (("design",author),("review",second)):
+        row=db.execute("select * from model_invocations where event=?",(prior+":"+role,)).fetchone()
+        require(row and row["state"]=="completed" and row["role"]==role and row["model"]==call["model"]
+                and row["mechanism"]==MECHANISM and call["provider"]=="chatgpt"
+                and cycle["cycle_start"]<=row["reserved"]<=call["started"]<=call["ended"]<=row["ended"]<=cycle["cycle_end"]
+                and call["exited"] is True and call["exit_code"]==0 and call["pid"]>0 and call["session"]
+                and call["input_tokens"]>0 and call["output_tokens"]>0
+                and digest(call["reply"])==call["response_sha256"],"missing earlier completed model receipt")
+        calls.append(dict(row))
+    def dispatch(job,start,end):
+        reports=db.execute("select * from events where kind='dispatch' and time between ? and ?",(start,end)).fetchall()
+        require(len(reports)==1,"missing or duplicate earlier dispatch")
+        body=json.loads(reports[0]["data"])
+        require(body.get("job")==job and type(body.get("exit")) is int and body["exit"]==0
+                and "reason" in body and body["reason"] is None,"unclean previous dispatch")
+        return dict(reports[0])
+    first=dispatch(cycle["job"],cycle["producer_start"],cycle["producer_end"])
+    latest=dispatch(spec["id"],record["started"],record["ended"])
+    return digest(dict(original=dict(cycle),review_link=dict(link),calls=calls,returns=[first,latest],input=record))
+
+
 def unclaimed_return(db,cycle,prior,event):
     """Native release work already owned the controller when a legacy program finished.
 
     This consumes only the new, untouched return. The old assignment is not
     replaced and cannot be run a second time.
     """
-    row=db.execute("""select d.payload,d.review_sha256,w.detail,e.payload input,
+    row=db.execute("""select d.payload,d.created assigned_at,d.review_sha256,w.detail,e.payload input,
          e.created,a.generation,j.spec_hash,j.result_hash,v.result_hash verifier,src.ended prior_end,
          c.started owner_start,t.id attempt,t.started,t.ended
          from feedback_events e join feedback_assignments a on a.job=e.source_key
@@ -152,7 +215,8 @@ def unclaimed_return(db,cycle,prior,event):
             and old["source_revision"]==origin["source_revision"]==spec["provenance"]["revision"]
             and record["result_hash"]==origin["certificate_sha256"] and record["verifier"]==origin["verification_sha256"]
             and record["generation"]==origin["generation"],"legacy assignment evidence mismatch")
-    return dict(assignment_sha256=digest(old),review_sha256=record["review_sha256"],
+    chain=closed_legacy_assignment(db,prior,record)
+    return dict(assignment_sha256=digest(old),review_sha256=record["review_sha256"],evidence_sha256=chain,
                 reading=intent.reading(answer["program"]),return_sha256=digest(origin),
                 attempt=record["attempt"],owner_started=record["owner_start"],worker_ended=record["ended"])
 
