@@ -514,11 +514,13 @@ def feedback_action(root,cycle,operation,event_id=None,value=None,review=None,no
                     if read(Path(root)/"config.json").get("result_loop")==1:
                         from result_wake import since_review
                         result["automatic_returns"]=since_review(db)
+                        import pdac
+                        result["pdac"]=pdac.inbox(db,read(Path(root)/"config.json")["revision"])
             elif operation=="claim":result=feedback.claim(db,cycle,event_id,now)
             elif operation=="resolve":result=feedback.resolve(root,db,cycle,value,review,now,p)
             else:raise Discrepancy("unknown feedback operation")
             db.execute("update controller_runs set updated=? where id=?",(now,cycle))
-            event(db,now,cycle,"feedback_"+operation,{k:v for k,v in result.items() if k not in ("events","payload","automatic_returns")})
+            event(db,now,cycle,"feedback_"+operation,{k:v for k,v in result.items() if k not in ("events","payload","automatic_returns","pdac")})
         export(root,db,p)
         return result
 
@@ -562,6 +564,8 @@ def main():
     f=sub.add_parser("finish");f.add_argument("--cycle",required=True);f.add_argument("--summary",required=True);f.add_argument("--outcome",choices=sorted(FINISH_STATES),default="completed")
     sub.add_parser("status")
     q=sub.add_parser("feedback-inbox");q.add_argument("--cycle",required=True)
+    q=sub.add_parser("pdac-decision");q.add_argument("--cycle",required=True);q.add_argument("--receipt",required=True)
+    q.add_argument("--goal",choices=("vote-order","pair-identity","hold"),required=True);q.add_argument("--summary",required=True)
     q=sub.add_parser("claim-feedback");q.add_argument("--cycle",required=True);q.add_argument("--event",required=True)
     q=sub.add_parser("resolve-feedback");q.add_argument("--cycle",required=True);q.add_argument("--decision",type=Path,required=True);q.add_argument("--review",type=Path)
     c=sub.add_parser("configure");c.add_argument("--automation-id",required=True);c.add_argument("--cadence-seconds",type=int,required=True)
@@ -577,6 +581,9 @@ def main():
     elif a.command=="finish":result=finish(a.runtime,a.cycle,a.summary,a.outcome)
     elif a.command=="status":result=status(a.runtime)
     elif a.command=="feedback-inbox":result=feedback_action(a.runtime,a.cycle,"inbox")
+    elif a.command=="pdac-decision":
+        import pdac
+        result=pdac.decide(a.runtime,a.cycle,a.receipt,a.goal,a.summary)
     elif a.command=="claim-feedback":result=feedback_action(a.runtime,a.cycle,"claim",event_id=a.event)
     elif a.command=="resolve-feedback":result=feedback_action(a.runtime,a.cycle,"resolve",value=bounded_json(a.decision),review=bounded_json(a.review) if a.review else None)
     elif a.command=="configure":result=configure(a.runtime,a.automation_id,a.cadence_seconds)

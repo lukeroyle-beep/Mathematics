@@ -18,6 +18,15 @@ Through the Christmas objective, read the [adversarial investigation](../reviews
 
 For the next normal private Site publication use the [strand display acceptance](SITE_STRAND_READBACK_20261211.md); this is separate from mathematical progress.
 
+## Shared worker amendment, 13 December 2026
+
+The [shared review](SHARED_REVIEW.md) supersedes only the sole-programme
+restriction in the Christmas brief after reviewed activation. Mathematics
+keeps first use of every wake and both scheduled reviews. Handle the separate
+PDAC inbox after Mathematics decisions and before finish. Keep the PDAC record
+and private Site separate. The legacy PDAC worker, launcher and evening review
+remain disabled. No additional calls, capacity, schedules or milestone credit.
+
 ## Authority and limits
 
 The controller may choose research goals, inspect evidence, develop new arguments

@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import uuid
 
@@ -461,13 +462,13 @@ def reclaim(db):
             close(db,cycle,"interrupted",dict(reason="interrupted result session; retained for scheduled intake"),now)
 
 
-def ready(db,config,p,now):
+def ready(db,config,p,now,*,new_successor=None):
     if (config.get("result_loop")!=1 or config.get("result_lane")!=MECHANISM or
             config.get("numerical_pipeline")!=1 or not p["enabled"] or not p["feedback_required"]):
         return False
     if supervisor.next_review(now,p)-now<=RESERVATION+SETTLE or supervisor.next_review(now-SETTLE,p)<=now:
         return False
-    if numerical_work.hold(db) or numerical_work.outstanding(db):
+    if numerical_work.hold(db) or numerical_work.outstanding(db) != ([] if new_successor is None else [new_successor]):
         return False
     ctl=runner.control(db)
     if ctl.get("active_job") or ctl.get("cleanup_group") or json.loads(ctl.get("cleanup_groups","[]")):
@@ -863,4 +864,12 @@ def after_dispatch(root):
                                        "(select 1 from control where key in ('stop','paused') and value='1')",
                                        (message,))
                     runner.report(root,db)
+                # Mathematics always finishes first. Never start a second dispatcher.
+                if state in ("idle","assigned"):
+                    try:
+                        import pdac
+                        pdac.tail(root,db,config,p,state,ready)
+                    except Exception as exc:
+                        db.rollback()
+                        print("PDAC deferred:", type(exc).__name__, file=sys.stderr)
                 return state
