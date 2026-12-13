@@ -59,7 +59,7 @@ def proposed():
         on_survival="Try the surviving residue at the next digit.")
 
 
-def available():
+def available(*,guard=None):
     return dict(chatgpt_login=True,telemetry="read_complete",catalog_complete=True,visible_model_ids=["fixture"],
                 weekly_observations=[dict(remaining_percent=1)],ordinary_usage=True)
 
@@ -202,9 +202,9 @@ def test_held_result_goes_back_to_scheduled_inbox(ledger,defect,monkeypatch):
         receipt["response_sha256"]=digest(reply)
         return receipt
     if defect=="quota":
-        monkeypatch.setattr(client,"probe",lambda:dict(available(),ordinary_usage=False))
+        monkeypatch.setattr(client,"probe",lambda **kw:dict(available(),ordinary_usage=False))
     if defect=="credentials":
-        monkeypatch.setattr(client,"probe",lambda:dict(available(),chatgpt_login=False))
+        monkeypatch.setattr(client,"probe",lambda **kw:dict(available(),chatgpt_login=False))
     if defect=="wrong-mode":
         original=wake.tests
         monkeypatch.setattr(wake,"tests",lambda spec,watch:original(spec,watch)[:1]*2)
@@ -226,6 +226,7 @@ def test_interruption_preserves_charge_and_never_replays(ledger,monkeypatch):
     wake.schema(db)
     entry=wake.eligible(root,db,cfg,p,time.time())
     cycle,_=wake.start(db,cfg,p,entry)
+    wake.claim_result(db,cycle,entry)
     wake.campaign.reserve_model(db,cycle+":design","design","fixture",wake.MECHANISM)
     with pytest.raises(Discrepancy,match="still present"):
         wake.reclaim(db)
@@ -280,6 +281,100 @@ def test_native_can_handle_an_eligible_return_at_review_time(ledger):
     review["tests_sha256"]=digest(wake.tests(value["specification"],lambda:None))
     assigned=s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+6)
     require(assigned["successor"]==value["specification"]["id"] and not calls,"lost native handoff")
+
+
+def test_timed_out_status_retains_unclaimed_return(ledger,monkeypatch):
+    root,db,cfg,p,calls=ledger
+    monkeypatch.setattr(client,"probe",lambda **kw:dict(telemetry="catalog",status_timeout=True,
+                                                        error="private failure details",elapsed_seconds=60))
+    require(wake.run(root,db,cfg,p)=="pending" and not calls,"status called a model")
+    row=db.execute("select * from result_preflights").fetchone()
+    entry,=feedback.pending(db)
+    require(row["event"]==entry["id"] and row["state"]=="timeout" and entry["state"]=="pending"
+            and entry["owner"] is None and not wake.observe(db),"timeout claimed a result")
+    record=db.execute("select data from controller_events where cycle=? and kind='result_status'",
+                      (row["cycle"],)).fetchone()[0]
+    require("private" not in record and json.loads(record)["phase"]=="catalog","unsafe status log")
+    rid=row["reservation"]
+    require(db.execute("""select 1 from coordination where id=? and charged_seconds>0 and ended is not null
+            and outcome='status:timeout'""",(rid,)).fetchone(),"lost charge")
+    monkeypatch.setattr(client,"probe",available)
+    with s.session(root) as (cold,policy):
+        require(wake.run(root,cold,cfg,policy)=="assigned" and len(calls)==2,"timeout prevented recovery")
+    require(wake.run(root,db,cfg,p)=="idle" and len(calls)==2 and len(wake.observe(db))==1,"duplicate claim")
+    require(db.execute("select count(*) from result_preflights where event=?",(entry["id"],)).fetchone()[0]==2,
+            "lost check history")
+
+
+def test_late_status_timeout_never_repeats_design(ledger,monkeypatch):
+    root,db,cfg,p,calls=ledger
+    def probe(**kw):
+        return dict(telemetry="allowance",status_timeout=True) if calls else available()
+    monkeypatch.setattr(client,"probe",probe)
+    require(wake.run(root,db,cfg,p)=="held" and len(calls)==1,"review did not fail closed")
+    require(wake.run(root,db,cfg,p)=="idle" and len(calls)==1,"design replayed")
+
+
+def test_dead_preflight_keeps_charge_but_no_claim(ledger,monkeypatch):
+    import psutil
+    root,db,cfg,p,calls=ledger
+    wake.schema(db)
+    entry=wake.eligible(root,db,cfg,p,time.time())
+    cycle,_=wake.start(db,cfg,p,entry)
+    with pytest.raises(Discrepancy,match="still present"):
+        wake.reclaim(db)
+    monkeypatch.setattr(psutil,"pid_exists",lambda pid:False)
+    wake.reclaim(db)
+    require(db.execute("""select 1 from result_preflights t join coordination c on c.id=t.reservation
+           where t.cycle=? and t.state='interrupted' and c.charged_seconds>=? and c.ended is not null""",
+           (cycle,wake.RESERVATION)).fetchone() and not calls,"lost interrupted status")
+    require(wake.run(root,db,cfg,p)=="assigned" and len(calls)==2,"unclaimed result lost")
+
+
+def test_status_protocol_timeout_is_explicit(tmp_path,monkeypatch):
+    import model_route
+    fake=tmp_path/"unresponsive"
+    fake.write_text("#!"+sys.executable+"\nimport time\ntime.sleep(10)\n")
+    fake.chmod(0o700)
+    monkeypatch.setattr(model_route,"STATUS_SECONDS",0.15)
+    samples=[]
+    record=model_route.probe(fake,guard=lambda:samples.append(1))
+    require(record.get("status_timeout") is True and record["telemetry"]=="initialize" and
+            record["model_invocations"]==0 and samples,"unrecognized timeout")
+
+
+@pytest.mark.parametrize("reserved",[False,True])
+def test_commissioning_repair_requires_a_zero_call_hold(ledger,monkeypatch,reserved):
+    root,db,cfg,p,calls=ledger
+    monkeypatch.setattr(client,"probe",lambda **kw:dict(telemetry="catalog"))
+    require(wake.run(root,db,cfg,p)=="held" and not calls,"fixture did not hold")
+    prior,=wake.observe(db)
+    if reserved:
+        with db:
+            s.event(db,time.time(),prior["cycle"],"result_call",dict(role="design"))
+    now=time.time()
+    cycle=begin(root,trigger="commissioning",now=now)["cycle_id"]
+    event,=s.feedback_action(root,cycle,"inbox",now=now+1)["events"]
+    s.feedback_action(root,cycle,"claim",event_id=event["id"],now=now+2)
+    _,history,parent=design.context(root,db,event["source_key"])
+    value=design.decision(proposed(),history,event["id"],cfg)
+    key=cycle+":repair"
+    s.reserve_review(root,cycle,key,"fixture",now=now+3)
+    s.finish_review(root,cycle,key,"completed",now=now+4)
+    review=dict(cycle=cycle,accepted=True,independent=True,reviewer="fresh-review",decision_sha256=digest(value),
+                source_revision=cfg["revision"],source_manifest_sha256=digest(cfg["source_hashes"]),
+                parent=parent,proposal=proposed(),review_event=key,builder_context="builder",reviewer_context="reviewer",
+                tests_sha256=digest(wake.tests(value["specification"],lambda:None)))
+    with pytest.raises(Discrepancy,match="independent repair"):
+        s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+5)
+    review["recovery_of"]=prior["cycle"]
+    if reserved:
+        with pytest.raises(Discrepancy,match="cannot replay"):
+            s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+6)
+    else:
+        assigned=s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+6)
+        require(assigned["successor"]==value["specification"]["id"] and wake.observe(db)==[prior] and not calls,
+                "changed held result or reissued model")
 
 
 def test_duplicate_verifier_is_ambiguous(ledger):

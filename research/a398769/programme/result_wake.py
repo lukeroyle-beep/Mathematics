@@ -33,6 +33,13 @@ def schema(db):
           attempt integer unique not null references attempts(id),
           reservation integer unique not null references coordination(id),
           state text not null, owner_pid integer not null, model_group integer, detail text not null)""")
+        # A read-only status check can time out before a single event is
+        # claimed. Keep each check and charge, without spending the one claim.
+        db.execute("""create table if not exists result_preflights(
+          cycle text primary key references controller_runs(id),
+          event text not null references feedback_events(id),
+          reservation integer unique not null references coordination(id),
+          owner_pid integer not null, state text not null)""")
 
 
 def observe(db):
@@ -62,6 +69,32 @@ def since_review(db):
             item["failure_class"]=d.get("failure","unverified")
         returns.append(item)
     return returns
+
+
+def verify_repair(db,cycle,value,review,ancestor):
+    """An independent commissioning decision can take up an old zero-call hold.
+
+    It is a new, reviewed experiment. The held callback stays terminal.
+    """
+    prior=review.get("recovery_of")
+    require(prior and ancestor["kind"]=="verified_result" and value["event"]==ancestor["id"]
+            and ancestor["owner"]==cycle and ancestor["state"]=="claimed" and
+            review.get("cycle")==cycle and review.get("reviewer_context") and
+            review.get("builder_context") and review["reviewer_context"]!=review["builder_context"],
+            "commissioning requires an independent repair review")
+    row=db.execute("""select w.detail from result_wakes w
+        join controller_runs r on r.id=w.cycle and r.trigger='result' and r.state='attention_required'
+        join coordination c on c.id=w.reservation and c.outcome='result:held' and c.ended=r.ended
+        join attempts a on a.id=w.attempt and a.job=w.job and a.outcome='closed' and a.ended<=r.started
+        where w.event=? and w.cycle=? and w.job=? and w.state='held' and w.model_group is null
+        and r.ended is not null and not exists (select 1 from controller_reviews where cycle=w.cycle)
+        and not exists (select 1 from controller_events where cycle=w.cycle and kind='result_call')
+        and not exists (select 1 from model_invocations where event in (w.cycle||':design',w.cycle||':review'))""",
+        (value["event"],prior,ancestor["source_key"])).fetchone()
+    detail=json.loads(row["detail"]) if row else {}
+    require(detail.get("diagnostic")=="ChatGPT subscription unavailable or usage exhausted" and
+            detail.get("parent")==review.get("parent") and "design" not in detail,
+            "commissioning cannot replay a result call")
 
 
 def scheduled_bind(root,db,value,review,ancestor,config):
@@ -100,10 +133,37 @@ def close(db,cycle,state,detail,now):
     supervisor.event(db,now,cycle,"finish",dict(outcome=status,result_state=state))
 
 
+def end_check(db,cycle,state,now):
+    """Only an unclaimed, model-free check is safe to leave available."""
+    require(state in ("timeout","interrupted","blocked"),"unknown status outcome")
+    row=db.execute("""select t.reservation,c.started,c.charged_seconds from result_preflights t
+           join controller_runs r on r.id=t.cycle and r.trigger='result' and r.state='running'
+           join coordination c on c.id=t.reservation and c.ended is null and c.outcome='result:reserved'
+           join feedback_events e on e.id=t.event and e.state='pending' and e.owner is null
+           where t.cycle=? and t.state='checking'""",(cycle,)).fetchone()
+    require(row and now>=row["started"] and not db.execute(
+        "select 1 from result_wakes where cycle=?",(cycle,)).fetchone()
+        and not db.execute("select 1 from model_invocations where event in (?,?)",
+                           (cycle+":design",cycle+":review")).fetchone(),"status ownership changed")
+    elapsed=now-row["started"]
+    charge=max(elapsed,row["charged_seconds"]) if state=="interrupted" else elapsed
+    db.execute("update coordination set ended=?,charged_seconds=?,outcome=? where id=?",
+               (now,charge,"status:"+state,row["reservation"]))
+    db.execute("update result_preflights set state=? where cycle=?",(state,cycle))
+    outcome="interrupted" if state=="interrupted" else "deferred"
+    db.execute("update controller_runs set state=?,updated=?,ended=?,summary=? where id=?",
+               (outcome,now,now,"Unclaimed status check: "+state,cycle))
+    supervisor.event(db,now,cycle,"finish",dict(outcome=outcome,status_only=state))
+
+
 def reclaim(db):
     """Called with exclusive worker, peer and controller locks. Never recover a native turn."""
+    import psutil
+    for t in db.execute("select * from result_preflights where state='checking'").fetchall():
+        require(not psutil.pid_exists(t["owner_pid"]),"prior status process still present")
+        with db:
+            end_check(db,t["cycle"],"interrupted",time.time())
     for w in db.execute("select * from result_wakes where state='running'").fetchall():
-        import psutil
         require(not psutil.pid_exists(w["owner_pid"]) and
                 (not w["model_group"] or not runner.group_alive(w["model_group"])),
                 "prior result process still present")
@@ -184,14 +244,32 @@ def start(db,config,p,entry):
                       values (?,'result',?,?,'running',?)""",(cycle,now,now,supervisor.next_review(now,p)))
         rid=db.execute("insert into coordination(started,charged_seconds,outcome) values (?,?,'result:reserved')",
                        (now,RESERVATION)).lastrowid
+        db.execute("insert into result_preflights values (?,?,?,?,'checking')",(cycle,e["id"],rid,os.getpid()))
+        supervisor.event(db,now,cycle,"begin",dict(trigger="result",attempt=attempt["id"],verified=hashes))
+    return cycle,now
+
+
+def claim_result(db,cycle,entry):
+    e,attempt,_,_,hashes=entry
+    now=time.time()
+    with db:
+        db.execute("begin immediate")
+        row=db.execute("""select t.reservation from result_preflights t
+           join controller_runs r on r.id=t.cycle and r.trigger='result' and r.state='running'
+           join coordination c on c.id=t.reservation and c.ended is null and c.outcome='result:reserved'
+           join feedback_events f on f.id=t.event and f.state='pending' and f.owner is null
+           where t.cycle=? and t.event=? and t.state='checking' and t.owner_pid=?""",
+           (cycle,e["id"],os.getpid())).fetchone()
+        require(row and not numerical_work.hold(db) and not numerical_work.outstanding(db)
+                and [r["id"] for r in feedback.pending(db)]==[e["id"]],"status ownership changed")
+        rid=row["reservation"]
+        db.execute("update result_preflights set state='claimed' where cycle=?",(cycle,))
         db.execute("""insert into result_wakes(event,cycle,job,attempt,reservation,state,owner_pid,detail)
                    values (?,?,?,?,?,'running',?,?)""",
                    (e["id"],cycle,e["source_key"],attempt["id"],rid,os.getpid(),json.dumps(hashes)))
-        supervisor.event(db,now,cycle,"begin",dict(trigger="result",attempt=attempt["id"],verified=hashes))
         claim=feedback.claim(db,cycle,e["id"],now)
         require(not claim["unchanged"] and claim["state"]=="claimed","duplicate result claim")
         supervisor.event(db,now,cycle,"feedback_claim",dict(event=e["id"],state="claimed",kind=e["kind"]))
-    return cycle,now
 
 
 class Watch:
@@ -212,9 +290,20 @@ class Watch:
             self.sample=time.monotonic()
 
 
-def model(db,cycle,role,prompt,schema,watch,inherited):
+def status_check(db,cycle,role,watch):
     watch()
-    current=client.probe()
+    current=client.probe(guard=watch)
+    phase=current.get("telemetry")
+    if phase not in ("initialize","account","catalog","allowance","read_complete"):
+        phase="unknown"
+    log(db,cycle,"result_status",dict(role=role,phase=phase,timeout=current.get("status_timeout") is True,
+        seconds=current.get("elapsed_seconds"),signed_in=current.get("chatgpt_login") is True,
+        ordinary=current.get("ordinary_usage") is True))
+    watch()
+    return current
+
+
+def model(db,cycle,role,prompt,schema,watch,inherited,current):
     selected=client.available(current)
     watch()
     event=cycle+":"+role
@@ -312,9 +401,9 @@ def review_schema(value):
                       decision_sha256=dict(type="string",enum=[digest(value)]),verdict=client.STRING)
 
 
-def process(root,db,config,p,entry,cycle,watch,inherited,detail):
+def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
     event,attempt,row,history,parent=entry
-    design=model(db,cycle,"design",probe_design.request_input(row,history,parent),probe_design.DESIGN,watch,inherited)
+    design=model(db,cycle,"design",probe_design.request_input(row,history,parent),probe_design.DESIGN,watch,inherited,current)
     detail.update(design=design)
     answer=design["reply"]
     program=probe_design.validate_proposal(answer,history)
@@ -326,7 +415,8 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail):
     detail.update(tests_started=time.time())
     checks=tests(value["specification"],watch)
     detail.update(tests=checks,tests_ended=time.time())
-    result=model(db,cycle,"review",review_input(value,row,checks,answer,parent,history),review_schema(value),watch,inherited)
+    result=model(db,cycle,"review",review_input(value,row,checks,answer,parent,history),review_schema(value),
+                 watch,inherited,status_check(db,cycle,"review",watch))
     detail.update(reviewer=result)
     require(result["reply"].get("accepted") is True and result["reply"].get("decision_sha256")==digest(value)
             and set(result["reply"])==set(client.CHECK["properties"]) and
@@ -371,8 +461,18 @@ def run(root,db,config,p,inherited=()):
     watch=Watch(root,db,cycle,time.monotonic()+RESERVATION-20)
     detail=dict(parent=entry[4],worker_ended=entry[1]["ended"],started=started,dispatcher_pid=os.getpid())
     try:
-        return process(root,db,config,p,entry,cycle,watch,inherited,detail)
+        current=status_check(db,cycle,"design",watch)
+        if current.get("status_timeout") is True:
+            with db:
+                end_check(db,cycle,"timeout",time.time())
+            return "pending"
+        claim_result(db,cycle,entry)
+        return process(root,db,config,p,entry,cycle,watch,inherited,detail,current)
     except BaseException as exc:
+        if db.execute("select 1 from result_preflights where cycle=? and state='checking'",(cycle,)).fetchone():
+            with db:
+                end_check(db,cycle,"blocked",time.time())
+            raise
         # No invented result or retry after an uncertain invocation. The normal
         # inbox can reclaim this event from an ended result owner.
         detail.update(failure=type(exc).__name__)
@@ -410,6 +510,7 @@ def after_dispatch(root):
                 if state!="idle":
                     if not numerical_work.hold(db):
                         message={"assigned":"Codex developed, tested and queued a reviewed successor",
+                                 "pending":"subscription status timed out before claim; check next wake",
                                  "stopped":"Codex returned a proof question to the scheduled review",
                                  "held":"result needs scheduled diagnosis"}[state]
                         with db:

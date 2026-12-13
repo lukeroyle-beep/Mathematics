@@ -202,19 +202,22 @@ def admission(root, db, config, cycle, value, review, ancestor, now):
     require(recorded and recorded["ended"] is not None and recorded["reserved"] <= recorded["ended"] <= now
             and recorded["ended"] - recorded["reserved"] <= 1200,
             "completed independent review for this cycle required")
-    scheduled = db.execute("select trigger from controller_runs where id=?", (cycle,)).fetchone()[0] == "scheduled"
+    trigger = db.execute("select trigger from controller_runs where id=?", (cycle,)).fetchone()[0]
+    scheduled = trigger == "scheduled"
     offer = plan(root, db, config)
     if action == "assign":
         require(offer["state"] not in ("hold", "in_flight"), "worker held or already assigned")
         spec = value["specification"]
-        result_owner=db.execute("select trigger from controller_runs where id=?",(cycle,)).fetchone()[0]=="result"
+        result_owner=trigger=="result"
         if result_owner or spec["type"]==mixed_probe.KIND:
             require(config.get("result_loop")==1 and spec["type"]==mixed_probe.KIND,"wrong callback template")
             if result_owner:
                 from result_wake import bind
                 bind(root,db,cycle,value,review,ancestor,config)
-            elif scheduled and offer["state"]=="develop":
-                from result_wake import scheduled_bind
+            elif trigger in ("scheduled","commissioning") and offer["state"]=="develop":
+                from result_wake import scheduled_bind, verify_repair
+                if trigger=="commissioning":
+                    verify_repair(db,cycle,value,review,ancestor)
                 scheduled_bind(root,db,value,review,ancestor,config)
             else:
                 require(offer.get("specification")==spec and spec["parameters"]["values"]==[mixed_probe.SEED],

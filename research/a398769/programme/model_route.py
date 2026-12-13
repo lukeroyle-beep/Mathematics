@@ -8,16 +8,18 @@ import tempfile
 import time
 
 METHODS={"initialize","account/read","model/list","account/rateLimits/read"}
+STATUS_SECONDS=60
 
 
-def probe(executable=None):
+def probe(executable=None,*,guard=None):
     result={"state":"status_only_native_controller_owns_reasoning", "model_invocations":0,
             "invocation_route":"native Codex app heartbeat; this CLI adapter only reads account status",
             "reserve_percent":0,"reserve_required":False,"enforceable_allocation":False,
             "note":"This probe is status-only. Separate verified-result calls have their own controller ledger.",
             "output_token_cap":"not established; do not equate context window with output cap"}
     executable=Path.home()/".local/bin/codex" if executable is None else Path(executable)
-    deadline=time.monotonic()+20
+    started=time.monotonic()
+    deadline=started+STATUS_SECONDS
     with tempfile.TemporaryDirectory(prefix="math-codex-status-") as scratch:
         env={k:os.environ[k] for k in ("HOME","USER","LOGNAME","PATH","TMPDIR","LANG") if k in os.environ}
         p=subprocess.Popen([str(executable),"app-server","--stdio","-c",'forced_login_method="chatgpt"',
@@ -32,13 +34,15 @@ def probe(executable=None):
             with selectors.DefaultSelector() as selector:
                 selector.register(p.stdout,selectors.EVENT_READ)
                 while time.monotonic()<deadline:
+                    if guard is not None:
+                        guard()
                     if b"\n" in buffer:
                         line,_,rest=buffer.partition(b"\n");buffer[:]=rest
                         value=json.loads(line)
                         if value.get("id")==seq:
                             if "error" in value:raise ValueError("status request rejected")
                             return value["result"]
-                    elif selector.select(max(0,deadline-time.monotonic())):
+                    elif selector.select(min(1,max(0,deadline-time.monotonic()))):
                         data=os.read(p.stdout.fileno(),8192);received+=len(data)
                         if not data or received>1_000_000:raise ValueError("status stream bound")
                         buffer.extend(data)
@@ -74,6 +78,8 @@ def probe(executable=None):
             result["telemetry"]="read_complete"
         except (OSError,ValueError,TimeoutError,KeyError) as exc:
             result["error"]=type(exc).__name__+": "+str(exc)
+            if type(exc) is TimeoutError and str(exc)=="status timeout":
+                result["status_timeout"]=True
         finally:
             # Stay in the maintenance process group so interruption of this
             # caller cannot strand a separate app-server group.
@@ -83,6 +89,7 @@ def probe(executable=None):
                 p.kill();p.wait(timeout=2)
             p.stdin.close();p.stdout.close()
     result["observed_at"]=time.time()
+    result["elapsed_seconds"]=time.monotonic()-started
     return result
 
 

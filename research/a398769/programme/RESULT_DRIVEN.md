@@ -27,8 +27,13 @@ source review, tests and installation before it can use this lane.
 1. Acquire the same dispatcher and peer locks plus the controller lock.
    Check pause, publication, budget, health, revision, unresolved calls,
    pending evidence and proximity to the scheduled review. Reserve the
-   event and its time before a model starts. One verified event can own
-   only one result cycle. Record its actual worker attempt.
+   time before a status check starts. Record its actual worker attempt.
+   Keep the event pending until the first subscription check returns.
+   Each status check has up to 60 seconds within the existing reservation.
+   A timeout before claim leaves a charged, model-free record. The next
+   ordinary wake checks again. Each event can have only one claimed result
+   cycle. A login or quota denial stays held for a regular review. A late
+   timeout after design never replays the design session.
 2. Check the ordinary ChatGPT allowance. The separate status probe
    cannot start a model turn. Use a fresh ephemeral Codex process,
    read-only sandbox, no shell or apps, structured response and bounded
@@ -75,6 +80,12 @@ and `result_wake.tests` with the exact specification. Include the proposal
 as `proposal`, the parent receipt as `parent` and the digest of both test
 outputs as `tests_sha256` in the native independent admission receipt.
 Admission repeats the controls. Never reissue a held call blindly.
+An independently reviewed commissioning repair for an earlier subscription
+hold can assign a distinct experiment only if that callback has ended and
+no design or review invocation was even reserved. Bind the held cycle as
+`recovery_of`, include separate builder and reviewer contexts and satisfy
+the same parent, proposal and dual-mode test requirements. Keep the original
+hold, charge and result intact. This assignment counts as commissioning.
 When adding a new method, include an appropriate result handler,
 bounded controls and a checked importer before activating the method.
 
