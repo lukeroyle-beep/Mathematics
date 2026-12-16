@@ -107,11 +107,25 @@ def observe(db, project, pause, native, pdac, revision):
                   pause_request_id=pause, stop_generation=generation, ownership_unresolved=busy,
                   integrity_hold=unresolved or ctl["pause_kind"] == "integrity", failed_verification=failed)
     c.validate_state(result)
+    # A periodic reconsideration of this exact pause is controller bookkeeping.
+    # It has no worker job and never releases another unresolved input.
+    def unsettled():
+        for kind, key in db.execute("select kind,source_key from feedback_events "
+                                    "where state!='resolved' and kind!='cycle_review'"):
+            if kind != "reconsideration" or not pause:
+                return True
+            row = db.execute("select payload from feedback_decisions where id=? and review_sha256!=''",
+                             (key,)).fetchone()
+            if not row:
+                return True
+            old = json.loads(row[0])
+            if old["action"] != "defer" or old["rationale"] != "Operator pause " + pause:
+                return True
+        return False
     # Neither project may have autonomous work left when its review gate closes.
-    idle = (pdac["state"] != "queued" if project == CANCER else not any(
+    idle = (pdac["state"] != "queued" if project == CANCER else not unsettled() and not any(
         db.execute("select 1 from " + query + " limit 1").fetchone() for query in (
             "jobs where state in ('queued','running','incomplete','completed-unverified')",
-            "feedback_events where state!='resolved' and kind!='cycle_review'",
             "reasoning_requests where state='awaiting_native_controller'",
             "feedback_assignments a join jobs j on j.id=a.job where j.state='verified' and not exists "
             "(select 1 from feedback_events e where e.kind='verified_result' and e.source_key=j.id and e.state='resolved')")))
@@ -233,9 +247,11 @@ class Journal:
             join model_invocations mi on mi.event=cr.event where cr.cycle=? and cr.event=?
             and mi.role='review' and mi.state='completed'""",
             (self.native["cycle_id"],review["review_event"])).fetchone()
-        require(row and row[1] is not None and row[0] <= row[1] <= time.time()
-                and row[1]-row[0] <= 1200 and
-                row[0] >= c.instant(receipt["ack"]["recorded_at"]).timestamp(), "no completed review")
+        prior = self.db.execute("""select time from controller_events where kind=?
+            and json_extract(data,'$.data.id')=? and json_extract(data,'$.data.op')=?
+            order by id desc limit 1""", (KIND,ident,"replay" if confirm else "ack")).fetchone()
+        require(prior and row and row[1] is not None and prior[0] <= row[0] <= row[1] <= time.time()
+                and row[1]-row[0] <= 1200, "no completed review after required event")
 
     def reject_reason(self, req, before):
         state, evidence = before
@@ -315,7 +331,7 @@ class Journal:
 
     def report(self):
         return dict(commit=self.pin, receiver=self.release, native=self.native, confirmed=self.confirmed,
-                    states={k:self.observe(k) for k in sorted(c.PROJECTS)}, pauses=self.pauses,
+                    states={k:self.state(k, self.pauses.get(k)) for k in sorted(c.PROJECTS)}, pauses=self.pauses,
                     requests={i:dict(envelope=v["envelope"], status=self.status(i),
                               binding=c.digest(self.last[i]) if i in self.last else None)
                               for i,v in self.batch.items()},

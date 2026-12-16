@@ -74,8 +74,13 @@ preemption. It is rejected with queued or unfinished work or an unconsumed
 automatic return. For this pinned runtime only a new controller decision can
 restart work from that idle state. While paused, admit no project research,
 assignment or new method. Keep the heartbeat, review intake, necessary custody,
-safety checks and the other project operating. Record the specific operator
-blocker through the existing feedback procedure. Do not change underlying
+safety checks and the other project operating. Inspect each project's state
+flags separately and hold that project on any protected flag. Record the
+Mathematics pause through a reviewed defer with rationale exactly
+`Operator pause ID`, substituting the actual pause ID, and the required
+numerical blocker. Only reconsideration of this same pause is idle bookkeeping.
+Continue to claim and dispose of it in the regular feedback inbox. A different
+defer or a pending verified result still blocks resumption. Do not change underlying
 scientific holds. No broad worker pause, resume or queue mutation is used.
 
 The native stop row identifier is a conservative generation token for this

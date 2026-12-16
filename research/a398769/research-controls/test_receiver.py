@@ -64,6 +64,7 @@ class JournalTests(unittest.TestCase):
          create table jobs(id,state,spec_id);
          create table feedback_events(kind,state,owner,source_key);
          create table feedback_assignments(job);
+         create table feedback_decisions(id,payload,review_sha256);
          create table reasoning_requests(state);
          create table campaign_dispositions(job,disposition);
         """)
@@ -113,7 +114,7 @@ class JournalTests(unittest.TestCase):
         self.batch[A]=item()
         with self.assertRaises(c.InvalidRequest): self.do(A)
         self.apply(C)
-        with self.assertRaises(c.InvalidRequest): self.do(C,"confirm",self.review(C,True))
+        with self.assertRaises(c.InvalidRequest): self.do(C,"confirm",None)
         self.db.rollback()
         with self.assertRaises(c.InvalidRequest): self.do(A)
         self.do(C)
@@ -122,6 +123,35 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(self.do(C),old)
         self.assertEqual(len(self.j.effects),1)
         self.assertEqual(len(self.j.report()["agenda"]),1)
+
+    def test_early_readback_cannot_confirm(self):
+        self.apply(C)
+        premature=self.review(C,True)
+        self.do(C)
+        with self.assertRaisesRegex(c.InvalidRequest,"after required event"):
+            self.do(C,"confirm",premature)
+        self.db.rollback()
+        self.assertFalse(self.j.confirmed)
+
+    def test_reconsider_only_this_operator_pause(self):
+        self.bootstrap()
+        self.batch[A]=item(A,r.MATH,"pause_research",{})
+        self.apply(A)
+        self.db.execute("insert into feedback_events values ('reconsideration','pending',null,'held')")
+        self.assertFalse(self.j.observe(r.MATH)[1]["idle"])
+        for key in [B,A]:
+            d=json.dumps(dict(action="defer",rationale="Operator pause "+key))
+            self.db.execute("insert or replace into feedback_decisions(rowid,id,payload,review_sha256) values (1,'held',?,'checked')",(d,))
+            self.assertEqual(self.j.observe(r.MATH)[1]["idle"],key==A)
+        self.db.execute("insert into feedback_events values ('verified_result','pending',null,'return')")
+        self.assertFalse(self.j.observe(r.MATH)[1]["idle"])
+
+    def test_failed_secondary_goal_only_holds_that_project(self):
+        self.bootstrap()
+        self.cancer["goal"]="vote-order"
+        self.assertTrue(self.j.report()["states"][r.CANCER][0]["integrity_hold"])
+        self.assertFalse(self.j.report()["states"][r.MATH][0]["integrity_hold"])
+        with self.assertRaises(c.InvalidRequest):self.j.observe(r.CANCER)
 
     def test_crash_after_acceptance(self):
         self.bootstrap()
