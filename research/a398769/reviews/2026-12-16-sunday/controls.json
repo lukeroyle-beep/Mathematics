@@ -1,0 +1,33 @@
+{
+  "claim_status": "finite_controls_passed",
+  "controls": [
+    {
+      "length": 135,
+      "passes_digit_sum": true,
+      "passes_full_product_times_sum": false,
+      "position": 42,
+      "required_v7": 134,
+      "v3_number": 5,
+      "v7_number": 1
+    },
+    {
+      "length": 1215,
+      "passes_digit_sum": true,
+      "passes_full_product_times_sum": false,
+      "position": 864,
+      "required_v7": 1214,
+      "v3_number": 7,
+      "v7_number": 2
+    }
+  ],
+  "excluded_v3_length_two": 37,
+  "infinite_scope_requires_the_written_proof": true,
+  "length_step": 18,
+  "lengths": 56,
+  "local_survivors": 137,
+  "max_length": 999,
+  "min_length": 9,
+  "ordered_records_sha256": "cf53bee311f90e911b173ebfde5c0446b379ec995a47fbbba9fc60e5236f8288",
+  "physical_positions": 28168,
+  "seven_square_equivalence_positions": 4676
+}

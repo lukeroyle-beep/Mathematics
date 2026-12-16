@@ -1,0 +1,28 @@
+{
+  "lengths": 111,
+  "positions": 110778,
+  "local_passes": 520,
+  "seven_square_positions": 18426,
+  "controls": [
+    {
+      "L": 135,
+      "j": 42,
+      "digit_sum": 945,
+      "sum_pass": true,
+      "v3_n": 5,
+      "v7_n": 1,
+      "v7_PS": 134,
+      "full_pass": false
+    },
+    {
+      "L": 1215,
+      "j": 864,
+      "digit_sum": 8505,
+      "sum_pass": true,
+      "v3_n": 7,
+      "v7_n": 2,
+      "v7_PS": 1214,
+      "full_pass": false
+    }
+  ]
+}

@@ -10,6 +10,14 @@ obsolete model-call ceilings in CONTINUATION.md and historical receipts.
 
 ## Current proof-focus trial
 
+Through 20 December 2026 first load the [Sunday research plan](SUNDAY_PLAN_20261220.md),
+requested by Luke on 16 December. It brings the target forward to the final
+20:00 GMT review on Sunday, preserves committed blind stages and current
+operating limits, and requires an explicit adoption receipt. Read its exact
+three-domain completion tests before choosing the next uncommitted priority.
+The scoped [research request channel](../research-controls/README.md) is staged;
+it is not a live Mac receiver until the documented bootstrap and canary succeed.
+
 Load [the seven-day proof-first allocation](PROOF_FIRST_TRIAL_20261210.md) at the beginning of each scheduled cycle while the trial is pending or active. Its MCP acceptance gate and review priorities do not change the standing limits or override pending evidence and ownership gates.
 
 Through 24 December 2026 also load the [Christmas proof focus](CHRISTMAS_FOCUS_20261211.md). It preserves the trial and operating limits while giving proof-directed A398769 computation priority during the PDAC pause.

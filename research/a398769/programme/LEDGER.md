@@ -67,3 +67,15 @@ evidence, retained limits and the first missing implication.
 ## 11 December source integration
 
 PR 38 entered main at 563a474d546daf2b5195ba8b8248d0b40c2c343b. The [source ledger](../reviews/2026-12-11-adversarial/REVIEW.md) maps the reported full-alphabet and no-seven computations, the exponent-1687 certificate, mixed compositions and analytical drafts to the programme obligations. The [revised strategy](../reviews/2026-12-11-adversarial/NEXT.md) records the proposed uniform three-adic deficit and its seven-adic complement, the actual coprime position and the questions for one and several nines. Independent dispositions and follow-up evidence belong in the dated local research record and the existing private Site.
+
+## 16 December Sunday programme
+
+The [dated research plan](SUNDAY_PLAN_20261220.md) brings the target checkpoint
+forward to 20 December and gives a disjoint three-domain coverage map. The
+[first result and independent audit](../reviews/2026-12-16-sunday/README.md)
+exclude every hypothetical full witness having exactly one digit from {3,9}
+at a length divisible by 9 but not 27. This is an independently reviewed
+ordinary proof from the cloud session, not a Lean theorem or a native Mac
+receipt. Its local-position refinements leave explicit surviving branches.
+O0 and all unrestricted families remain open; no whole-solution milestone or
+finite-search endpoint changes. Native plan adoption must be recorded separately.

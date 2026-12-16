@@ -1,5 +1,10 @@
 # Christmas proof target (11–24 December 2026, UK)
 
+**16 December update:** Luke brought the target forward to Sunday, 20 December.
+Use [the Sunday plan](SUNDAY_PLAN_20261220.md) for the remaining priorities and
+final checkpoint. Preserve the operating safeguards and historical evidence
+below; the 13 December shared-worker amendment remains in force.
+
 Luke asked to pause PDAC and make A398769 the priority for the released
 capacity, aiming for a solution by Christmas. Treat 24 December as the target
 for an independently checked full proof or counterexample, not as a promised
