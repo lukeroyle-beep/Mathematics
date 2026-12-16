@@ -1,0 +1,23 @@
+{
+  "request": {
+    "action": "adopt_plan",
+    "created_at": "2026-12-16T16:23:46Z",
+    "expected": {
+      "source_revision": "53c0b92fa03bc32126cde0481630278c2ba51d42",
+      "state_sha256": null
+    },
+    "expires_at": "2026-12-20T20:00:00Z",
+    "id": "adopt-sunday-plan-20261216",
+    "parameters": {
+      "document": {
+        "commit": "c2b8c2a9f311fbede2c2c1fb53d23f6f7e79df7c",
+        "path": "research/a398769/programme/SUNDAY_PLAN_20261220.md",
+        "repository": "lukeroyle-beep/Mathematics",
+        "sha256": "7c2911889509a7588241736aa59e5840c5e6e1f236c250ab8b01d0d38060ddfb"
+      }
+    },
+    "project": "mathematics",
+    "schema_version": 1
+  },
+  "sha256": "b93d1fbc1f4f4871493cbf9889879c7ab51ae7e8c846db492a0f04da9c0f022b"
+}

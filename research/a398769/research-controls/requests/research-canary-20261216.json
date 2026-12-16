@@ -1,0 +1,19 @@
+{
+  "request": {
+    "action": "review_priority",
+    "created_at": "2026-12-16T16:23:46Z",
+    "expected": {
+      "source_revision": "53c0b92fa03bc32126cde0481630278c2ba51d42",
+      "state_sha256": null
+    },
+    "expires_at": "2026-12-20T20:00:00Z",
+    "id": "research-canary-20261216",
+    "parameters": {
+      "focus": "operational_review",
+      "priority": "normal"
+    },
+    "project": "mathematics",
+    "schema_version": 1
+  },
+  "sha256": "f37e5766aa1b7c62f5f41d2c401cc668957a208a599838e1d0036d0ce4433552"
+}
