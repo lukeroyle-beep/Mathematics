@@ -1,0 +1,23 @@
+{
+  "request": {
+    "action": "adopt_plan",
+    "created_at": "2026-12-20T11:21:57Z",
+    "expected": {
+      "source_revision": "53c0b92fa03bc32126cde0481630278c2ba51d42",
+      "state_sha256": null
+    },
+    "expires_at": "2026-12-23T20:30:00Z",
+    "id": "adopt-post-verdict-proof-priorities-20261220",
+    "parameters": {
+      "document": {
+        "commit": "26cb2b103105c9d6867ea1939982f8e950026229",
+        "path": "research/a398769/programme/POST_VERDICT_PROOF_PRIORITIES_20261221.md",
+        "repository": "lukeroyle-beep/Mathematics",
+        "sha256": "1f7410b13f6739a6cf93603deee8e493e61841f3367caad05e73bf9b3f144e2e"
+      }
+    },
+    "project": "mathematics",
+    "schema_version": 1
+  },
+  "sha256": "db182eae15359d29a458eeaacb549ca58329de41d9e814ee28c95b3d222d7725"
+}
