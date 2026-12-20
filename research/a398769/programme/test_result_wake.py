@@ -86,9 +86,10 @@ def ledger(enabled,monkeypatch):
     def invoke(prompt,schema,model,watch,inherited):
         calls.append(prompt)
         check="accepted" in schema["properties"]
-        reply=(dict(accepted=True,decision_sha256=schema["properties"]["decision_sha256"]["enum"][0],
+        reply=(dict(accepted=True,objection="none",decision_sha256=schema["properties"]["decision_sha256"]["enum"][0],
                     reading=design.intent.reading(proposed()["program"]),
                     verdict="Independent controls support this bounded comparison.") if check else proposed())
+        if check and "objection" not in schema["properties"]:reply.pop("objection")
         return dict(session="fixture-"+str(len(calls)),input_tokens=32,output_tokens=11,started=time.time(),
                     ended=time.time(),reply=reply,model=model,provider="chatgpt",exited=True,pid=len(calls)+10,exit_code=0,
                     schema_sha256=digest(schema),prompt_sha256=digest(prompt),response_sha256=digest(reply))
@@ -448,9 +449,8 @@ def test_census_decides_word_membership_instead_of_known_interval(ledger):
         probe.validate_spec(dict(spec,predictions=trial["predictions"]))
 
 
-def test_native_can_handle_an_eligible_return_at_review_time(ledger):
+def make_scheduled_successor(ledger,now):
     root,db,cfg,p,calls=ledger
-    now=time.time()
     cycle=begin(root,now=now)["cycle_id"]
     event,=s.feedback_action(root,cycle,"inbox",now=now+1)["events"]
     s.feedback_action(root,cycle,"claim",event_id=event["id"],now=now+2)
@@ -467,6 +467,58 @@ def test_native_can_handle_an_eligible_return_at_review_time(ledger):
     review["tests_sha256"]=digest(wake.tests(value["specification"],lambda:None))
     assigned=s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+6)
     require(assigned["successor"]==value["specification"]["id"] and not calls,"lost native handoff")
+    return cycle,review,assigned["successor"]
+
+
+def test_native_can_handle_an_eligible_return_at_review_time(ledger):
+    make_scheduled_successor(ledger,time.time())
+
+
+def test_clean_scheduled_handoff_only_during_release(ledger):
+    from test_supervisor import defer_publication
+    root,db,cfg,p,calls=ledger
+    wake.schema(db)
+    t=time.time()-18
+    prior,admission,job=make_scheduled_successor(ledger,t)
+    s.finish(root,prior,"Scheduled assignment",now=t+7)
+    defer_publication(root,prior,now=t+8)
+    cycle=begin(root,"commissioning",now=t+10)["cycle_id"]
+    returned(root,job)
+    now=time.time()
+    event,=s.feedback_action(root,cycle,"inbox",now=now+1)["events"]
+    s.feedback_action(root,cycle,"claim",event_id=event["id"],now=now+2)
+    row=db.execute("select * from feedback_events where id=?",(event["id"],)).fetchone()
+    checked=wake.scheduled_handoff(root,db,cycle,prior,event["id"])
+    target=dict(cfg,predecessor_revision=cfg["revision"],revision="d"*40)
+    _,past,parent=design.context(root,db,job)
+    new=proposed()
+    new["program"]["head"]=10
+    new["reading"]=design.intent.reading(new["program"])
+    value=design.decision(new,past,event["id"],target)
+    key=cycle+":fresh"
+    s.reserve_review(root,cycle,key,"fixture",now=now+3)
+    s.finish_review(root,cycle,key,"completed",now=now+4)
+    review=dict(accepted=True,independent=True,reviewer="new-review",decision_sha256=digest(value),
+                source_revision=target["revision"],source_manifest_sha256=digest(target["source_hashes"]),
+                cycle=cycle,review_event=key,recovery_of=prior,scheduled_handoff=checked,
+                scheduled_admission=admission,builder_context="native",reviewer_context="reviewer",
+                parent=parent,proposal=new,tests_sha256=digest(wake.tests(value["specification"],lambda:None)))
+    atomic(root/"config.json",target)
+    for mutation in (dict(scheduled_admission=dict(admission,accepted=False)),
+                     dict(scheduled_handoff=dict(checked,generation=0)),dict(recovery_of="another"),
+                     dict(reviewer_context="native"),dict(unclaimed_return=checked)):
+        with pytest.raises(Discrepancy):
+            wake.verify_repair(db,cycle,value,dict(review,**mutation),row,root=root)
+    with db:
+        db.execute("update attempts set outcome='failed' where id=?",(checked["attempt"],))
+        with pytest.raises(Discrepancy):
+            wake.verify_repair(db,cycle,value,review,row,root=root)
+        db.execute("update attempts set outcome='closed' where id=?",(checked["attempt"],))
+    runner.set_control(db,published_revision=target["revision"])
+    result=s.feedback_action(root,cycle,"resolve",value=value,review=review,now=now+6)
+    require(result["successor"]==probe.job_id(new["program"]) and not calls,"wrong release handoff")
+    with pytest.raises(Discrepancy):
+        wake.scheduled_handoff(root,db,cycle,prior,event["id"])
 
 
 def test_timed_out_status_retains_unclaimed_return(ledger,monkeypatch):
@@ -944,7 +996,10 @@ def test_one_reviewed_correction_of_an_implied_strengthening(ledger,monkeypatch,
                     reading=design.intent.reading(case),contrast="joint" if k==2 else "threes",prediction="exclude",
                     if_excluded="carry",if_survives="extra_place",reason="ready")
     with monkeypatch.context() as patch:
-        patch.setattr(design,"request_input",design.original_input)
+        patch.setattr(design,"request_input",lambda row,past,parent,declined=None:design.original_input(row,past,parent))
+        patch.setattr(wake,"BALLOT_GUIDE","")
+        patch.setattr(wake,"ballot",wake.review_schema)
+        patch.setattr(wake,"check_ballot",wake.verify_vote)
         patch.setattr(sys.modules[__name__],"proposed",lambda:proposal(2))
         require(wake.run(root,db,cfg,p)=="assigned","earlier admission failed")
         initial,=wake.observe(db)
@@ -1008,3 +1063,95 @@ def test_one_reviewed_correction_of_an_implied_strengthening(ledger,monkeypatch,
     else:
         with pytest.raises(Discrepancy):
             wake.verify_repair(db,cycle,value,review,event,root=root)
+
+
+@pytest.mark.parametrize("fault",["success","hold","wrong_reading","wrong_hash","same_context","second_no",
+    "same_key","same_places","reused_designer","reused_reviewer","quota","bad_test","drift","stop","interruption"])
+def test_one_fresh_alternative(ledger,monkeypatch,fault):
+    root,db,cfg,p,calls=ledger
+    original=client.invoke
+    old=proposed()
+    new=proposed()
+    new["program"]["head"]=10
+    if fault=="same_key":
+        new["program"]=dict(old["program"],positions=[3])
+    if fault=="same_places":
+        new["program"]=dict(old["program"],threes=2)
+    if fault=="stop":
+        new.update(action="stop",reason="proof")
+    new["reading"]=design.intent.reading(new["program"])
+    def invoke(prompt,schema,*args):
+        info=original(prompt,schema,*args)
+        reply=info["reply"]
+        if len(calls)==2:
+            reply.update(accepted=False,objection="redundant",verdict="private reviewer phrase")
+            if fault=="hold": reply.update(objection="hold")
+            if fault=="wrong_reading": reply["reading"]["removed_factor"]=7
+            if fault=="wrong_hash": reply["decision_sha256"]="e"*64
+            if fault=="same_context": info["session"]="fixture-1"
+            if fault=="drift": atomic(root/"config.json",dict(cfg,result_loop=0))
+            if fault=="quota":monkeypatch.setattr(client,"probe",lambda **kw:dict(available(),ordinary_usage=False))
+        if len(calls)==3:
+            require("redundant" in prompt and "private reviewer phrase" not in prompt,"unsafe rejection feedback")
+            if fault=="interruption":raise TimeoutError()
+            info["reply"]=new
+            if fault=="reused_designer": info["session"]="fixture-2"
+        if len(calls)==4:
+            reply["reading"]=new["reading"]
+            if fault=="second_no": reply.update(accepted=False,objection="weak_comparison")
+            if fault=="reused_reviewer":info["session"]="fixture-1"
+        info["response_sha256"]=digest(info["reply"])
+        return info
+    monkeypatch.setattr(client,"invoke",invoke)
+    if fault=="bad_test":
+        tests=wake.tests
+        def fail(spec,watch):
+            if len(calls)==3:raise Discrepancy("alternative checks failed")
+            return tests(spec,watch)
+        monkeypatch.setattr(wake,"tests",fail)
+    state=wake.run(root,db,cfg,p)
+    row,=db.execute("select * from result_wakes").fetchall()
+    d=json.loads(row["detail"])
+    queued=[r[0] for r in db.execute("select id from jobs where state='queued' order by id")]
+    if fault=="success":
+        target=probe.job_id(new["program"])
+        require(state=="assigned" and queued==[target,target+"-verify"] and len(calls)==4,str(d.get("diagnostic")))
+        require(d["review"]["declined_sha256"]==digest(d["declined"]) and
+                d["declined"]["reviewer"]["reply"]["accepted"] is False and
+                d["reviewer"]["reply"]["accepted"] is True,"both votes required")
+        require(d["tests"]!=d["declined"]["tests"] and d["review"]["review_event"]==row["cycle"]+":alternative:review",
+                "wrong acceptance")
+        require(wake.since_review(db)[-1]["declined_comparison"]["program"]==old["program"],"hidden veto")
+        require(db.execute("select count(*) from controller_reviews where cycle=?",(row["cycle"],)).fetchone()[0]==2,
+                "review count")
+    else:
+        require(state==("stopped" if fault=="stop" else "held") and not queued,"unsafe fallback")
+        if fault in ("hold","wrong_reading","wrong_hash","same_context","quota","drift"):
+            require(len(calls)==2,"retried unsafe vote")
+        if fault=="second_no": require(len(calls)==4 and d["declined"],"unbounded rejection")
+    require(not db.execute("select 1 from model_invocations where ended is null").fetchone() and
+            not db.execute("select 1 from coordination where ended is null").fetchone(),"open reservation")
+    require(wake.run(root,db,cfg,p)=="idle","replayed input")
+
+
+def test_interrupted_alternative_keeps_decline_and_charge(ledger,monkeypatch):
+    root,db,cfg,p,calls=ledger
+    wake.schema(db)
+    entry=wake.eligible(root,db,cfg,p,time.time())
+    cycle,_=wake.start(db,cfg,p,entry)
+    wake.claim_result(db,cycle,entry,dict(role="design",phase="read_complete"))
+    key=cycle+":alternative:design"
+    with pytest.raises(Discrepancy,match="missing recorded"):
+        wake.campaign.reserve_model(db,key,"design","fixture",wake.MECHANISM)
+    with db:
+        db.execute("update result_wakes set detail=? where cycle=?",
+                   (json.dumps(dict(declined={"retained":"initial receipt"})),cycle))
+    wake.campaign.reserve_model(db,key,"design","fixture",wake.MECHANISM)
+    import psutil
+    monkeypatch.setattr(psutil,"pid_exists",lambda pid:False)
+    require(wake.run(root,db,cfg,p)=="idle" and not calls,"alternative replay")
+    require(db.execute("select state from model_invocations where event=?",(key,)).fetchone()[0]=="interrupted"
+            and json.loads(db.execute("select detail from result_wakes where cycle=?",(cycle,)).fetchone()[0])
+                ["declined"]["retained"]=="initial receipt"
+            and db.execute("select charged_seconds from coordination where outcome='result:interrupted'")
+                .fetchone()[0]>=wake.RESERVATION,"interruption evidence lost")

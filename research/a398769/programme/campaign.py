@@ -204,10 +204,15 @@ def reserve_model(db, event, role, model, mechanism, *, interactive=False, now=N
     try:
         require(not db.execute("select 1 from model_invocations where event=?", (event,)).fetchone(), "model event already reserved")
         require(not db.execute("select 1 from model_invocations where ended is null").fetchone(), "active or unreconciled model invocation")
+        owner = event.rsplit(":",1)[0]
+        if mechanism == "codex_verified_return" and owner.endswith(":alternative"):
+            owner = owner.removesuffix(":alternative")
+            veto = db.execute("select detail from result_wakes where cycle=? and state='running'",(owner,)).fetchone()
+            require(veto and json.loads(veto[0]).get("declined"), "missing recorded scientific rejection")
         automated = (mechanism == "codex_verified_return" and role in ("review","design")
                      and event.endswith(":"+role) and db.execute(
                          "select 1 from controller_runs where id=? and trigger='result' and state='running'",
-                         (event.rsplit(":",1)[0],)).fetchone())
+                         (owner,)).fetchone())
         require(interactive or mechanism == "native_codex_heartbeat_review" or automated, "unsupported model launch mechanism")
         db.execute("insert into model_invocations values (?,?,?,?,?,?,?)", (event,role,now,None,"reserved",model,mechanism))
         db.commit()

@@ -72,7 +72,7 @@ Each model process has a 270-second limit. There is a 90-second margin
 around the scheduled review in addition to the reservation. A busy peer
 or review, low budget or administrative hold blocks intake. A clean
 unclaimed return is considered again by the existing dispatcher or the
-native inbox. An uncertain or declined invocation closes as held. A
+native inbox. An uncertain invocation or a protective rejection closes as held. A
 substantive stop returns the open implication to the native review.
 A crashed owner retains at least its full reservation. Confirm the owner
 and model group have exited before reconciling. Never repeat uncertain
@@ -189,6 +189,35 @@ review, actual arithmetic, the previously untouched return and its exact
 time and attempt. A prior claim or model preflight, repeated attempt,
 unchanged release or absent independent approval bars this path. Any new
 assignment goes through the same tests and counts as commissioning.
+
+## A scientific rejection can lead to one different proposal
+
+A reviewer may mark a sound but redundant or weak comparison. A rejection
+with either classification and the exact decision, independently reconstructed
+places, divisor, clean exits, distinct sessions and both fixtures is final for
+that proposal. Store the evidence before any new call. In this one callback
+request one fresh design using the original verified result, the rejected
+program and its objection code. Do not feed free-form reviewer text to a model.
+Require a different interval census key plus a changed split or a changed set
+of physical places. Normal implication, sample, inventory and plateau checks
+still apply. Run both fixture modes again. A fourth, independent session must
+accept the replacement digest before the single compute and verifier pair is
+admitted. Reconstruct both rounds together in the assignment transaction.
+
+Use the same worker, claim, 750-second reservation, monotonic deadline, account
+checks, per-process timeout, review exclusion and budget. Each alternative call
+has its own recorded event. A proof stop, capacity failure, doubtful arithmetic,
+uncertain session, invalid ballot, changed evidence, resource hold or failed test
+cannot start a replacement. A second refusal ends the callback. Reconcile these
+in the existing scheduled inbox. No retry of a prior terminal result is implied.
+
+During a reviewed change of release, a still unclaimed scheduled projection may
+return while the native commissioning owner holds the controller. Its single
+successful dispatch, paired certificates, prior scheduled decision, completed
+independent review and previous release must agree. No preflight, earlier wake
+or other decision is permitted for that return. The new assignment needs a
+fresh reviewed decision and both fixture modes on the installed revision.
+Do not rebind or rerun the scheduled pair.
 
 ## Avoiding a known outcome
 

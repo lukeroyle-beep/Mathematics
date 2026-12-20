@@ -146,12 +146,30 @@ reverse implication rules out that weakening. Recheck all fields independently.
 """
 
 
-def request_input(row, past, parent):
+def new_comparison(case, refused):
+    # The worker key ignores selected places. A veto on a repeated split and
+    # places must not be worked around by changing only the modulus either.
+    return probe.key(case)!=probe.key(refused) and (
+        (case["head"],case["outer"])!=(refused["head"],refused["outer"])
+        or set(case["positions"])!=set(refused["positions"]))
+
+
+def request_input(row, past, parent, declined=None):
     # Keep the receipt and full verified history. Drop optional examples of
     # comparisons before limiting the information the designer must check.
     choices=contrasts(past)
+    extra=""
+    if declined is not None:
+        refused=declined["program"]
+        choices=[x for x in choices if new_comparison(x["program"],refused)]
+        extra=("A previous candidate was declined. Its structured objection and program follow. "
+               "Design ONE materially different comparison of this same verified return. "
+               "Change the leading/trailing split or the physical positions AND use a different "
+               "worker key (split or removed factor). Reconsider the proof decision, do not "
+               "rephrase the vetoed program. Stop if there is no useful alternative.\n"
+               +encoded(declined).decode())
     while True:
-        prompt=GUIDE+CRITERIA+SCREEN+encoded(dict(verified=row,prior=display_history(past),
+        prompt=GUIDE+CRITERIA+SCREEN+extra+encoded(dict(verified=row,prior=display_history(past),
                 parent_receipt=parent,screened_contrasts=choices)).decode()
         if len(prompt.encode())<=32_000 or not choices:
             return prompt

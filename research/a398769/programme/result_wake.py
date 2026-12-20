@@ -64,6 +64,8 @@ def since_review(db):
         d=json.loads(r["detail"])
         item=dict(job=r["job"],attempt=r["attempt"],cycle=r["cycle"],event=r["event"],state=r["state"],
                   started=r["started"],ended=r["ended"],successor=d.get("successor"))
+        if d.get("declined"):
+            item["declined_comparison"]=objection(d["declined"])
         if r["state"] in ("assigned","stopped"):
             # Only validated answers. Never pass raw failures or prompts into a new turn.
             reply=d["design"]["reply"]
@@ -328,6 +330,43 @@ def screened_replacement(root,db,cycle,prior,event,proposal):
                 proposal_sha256=digest(proposal),attempt=row["attempt"],charge=row["charged_seconds"])
 
 
+def scheduled_handoff(root,db,cycle,prior,event):
+    """A scheduled job returned untouched during release. Do not reopen any veto."""
+    rows=db.execute("""select d.payload,d.created,d.review_sha256,d.event input,old.ended as closed,
+        e.payload result,t.id attempt,t.job,t.started,t.ended,a.generation,j.spec_hash
+        from feedback_events e join feedback_assignments a on a.job=e.source_key
+        join feedback_decisions d on d.id=a.decision and d.cycle=?
+        join controller_runs old on old.id=d.cycle and old.trigger='scheduled' and old.state='completed'
+        join controller_runs c on c.id=e.owner and c.id=? and c.trigger='commissioning' and c.state='running'
+        join jobs j on j.id=a.job and j.state='verified' and j.role='compute'
+        join jobs v on v.dependency=j.id and v.state='verified' and v.role='verify' and v.spec_hash=j.spec_hash
+        join attempts t on t.job=j.id and t.outcome='closed'
+        where e.id=? and e.kind='verified_result' and e.state='claimed' and e.resolved_by is null
+        and d.created<=old.ended and old.ended<=c.started and c.started<=t.started and t.started<=t.ended
+        and t.ended<=e.created and not exists(select 1 from attempts o where o.job=t.job and o.id!=t.id)
+        and not exists(select 1 from feedback_decisions where event=e.id)
+        and not exists(select 1 from result_preflights where event=e.id)
+        and not exists(select 1 from result_wakes where event=e.id or job=a.job)""",(prior,cycle,event)).fetchall()
+    require(len(rows)==1,"expected one untouched scheduled return during commissioning")
+    r=rows[0]
+    old=json.loads(r["payload"])
+    result=json.loads(r["result"])
+    spec=old["specification"]
+    _,_,parent=probe_design.context(root,db,r["job"])
+    dispatch=[json.loads(x[0]) for x in db.execute(
+        "select data from events where kind='dispatch' and time between ? and ?",(r["started"],r["ended"]))]
+    require(len(dispatch)==1 and dispatch[0].get("job")==r["job"] and dispatch[0].get("exit")==0
+            and not dispatch[0].get("reason"),"uncertain scheduled dispatch")
+    require(result==dict(parent,parent_decision=old["id"],generation=r["generation"])
+            and spec["id"]==r["job"] and spec["type"]==mixed_probe.KIND
+            and digest(spec)==parent["specification_sha256"]==r["spec_hash"]
+            and old["event"]==r["input"] and old["action"]=="assign"
+            and parent["source_revision"]==old["source_revision"]==spec["provenance"]["revision"]
+            and r["review_sha256"],"invalid scheduled handoff provenance")
+    return dict(parent=parent,attempt=r["attempt"],generation=r["generation"],
+                decision_sha256=digest(old),review_sha256=r["review_sha256"],dispatch_sha256=digest(dispatch[0]))
+
+
 def verify_repair(db,cycle,value,review,ancestor,*,root=None):
     """An independent commissioning decision can take up a verified release return or a diagnosed hold.
 
@@ -339,6 +378,20 @@ def verify_repair(db,cycle,value,review,ancestor,*,root=None):
             review.get("cycle")==cycle and review.get("reviewer_context") and
             review.get("builder_context") and review["reviewer_context"]!=review["builder_context"],
             "commissioning requires an independent repair review")
+    if "scheduled_handoff" in review:
+        require(root and not ({"screened_replacement","unclaimed_return","rejected_design_sha256"} & set(review)),
+                "ambiguous commissioning receipt")
+        checked=scheduled_handoff(root,db,cycle,prior,value["event"])
+        cfg=read(Path(root)/"config.json")
+        old=review["scheduled_admission"]
+        require(review["scheduled_handoff"]==checked and checked["parent"]==review["parent"]
+                and checked["parent"]["source_revision"]==cfg["predecessor_revision"]!=cfg["revision"]
+                and value["source_revision"]==cfg["revision"] and old["accepted"] is old["independent"] is True
+                and digest(old)==checked["review_sha256"] and old["decision_sha256"]==checked["decision_sha256"]
+                and db.execute("""select 1 from controller_reviews cr join model_invocations mi using(event)
+                    where cr.event=? and cr.cycle=? and mi.role='review' and mi.state='completed'""",
+                    (old["review_event"],prior)).fetchone(),"missing scheduled predecessor approval")
+        return
     if "screened_replacement" in review:
         require(root and not ({"unclaimed_return","rejected_design_sha256"} & set(review))
                 and review.get("replacement")=="new weaker divisor after an implied strengthening"
@@ -457,9 +510,10 @@ def reclaim(db):
         now=time.time()
         with db:
             db.execute("""update model_invocations set ended=?,state='interrupted'
-                where mechanism=? and event in (?,?) and ended is null""",
-                (now,MECHANISM,cycle+":design",cycle+":review"))
-            close(db,cycle,"interrupted",dict(reason="interrupted result session; retained for scheduled intake"),now)
+                where mechanism=? and event in (?,?,?,?) and ended is null""",
+                (now,MECHANISM,cycle+":design",cycle+":review",cycle+":alternative:design",cycle+":alternative:review"))
+            close(db,cycle,"interrupted",dict(json.loads(w["detail"]),
+                  reason="interrupted result session; retained for scheduled intake"),now)
 
 
 def ready(db,config,p,now,*,new_successor=None):
@@ -632,10 +686,10 @@ def retryable_status(current):
     return phase!="allowance" or (current.get("catalog_complete") is True and bool(current.get("visible_model_ids")))
 
 
-def model(db,cycle,role,prompt,schema,watch,inherited,current):
+def model(db,cycle,role,prompt,schema,watch,inherited,current,*,alternative=False):
     selected=client.available(current)
     watch()
-    event=cycle+":"+role
+    event=cycle+(":alternative" if alternative else "")+":"+role
     campaign.reserve_model(db,event,role,selected,MECHANISM)
     outcome="failed"
     try:
@@ -692,6 +746,69 @@ def review_input(value,row,checks,answer,parent,history):
                          receipt=parent,proposal=answer,decision=value,tests=checks)).decode())
 
 
+# A negative scientific vote is different from an uncertain or unsafe return.
+# The reviewer must positively classify a replaceable proposal. Free text is
+# never passed to the next designer. Keep the legacy ballot for older receipts.
+REPLACE=("redundant","weak_comparison")
+BALLOT_GUIDE=(
+    "Classify your decision in objection. Use none only for acceptance. "
+    "Use redundant for repeated geometry or an already decided proposal, "
+    "weak_comparison for a sound but uninformative comparison. These codes "
+    "permit one DIFFERENT design only when the evidence and checks are sound. "
+    "Use hold for every other rejection including arithmetic, provenance, "
+    "safety, uncertainty, budget or a proof stop.\n")
+
+
+def ballot(value):
+    return client.obj(**review_schema(value)["properties"],
+                      objection=intent.choices("none","hold",*REPLACE))
+
+
+def check_ballot(value,reply):
+    require(type(reply) is dict and set(reply)==set(ballot(value)["properties"])
+            and type(reply["accepted"]) is bool and reply["decision_sha256"]==digest(value)
+            and reply["objection"] in ballot(value)["properties"]["objection"]["enum"]
+            and (reply["objection"]=="none")==reply["accepted"]
+            and supervisor.safe_text(reply["verdict"],800).strip(),"invalid admission ballot")
+    case,=value["specification"]["parameters"]["values"]
+    return intent.check_reading(case,reply["reading"])
+
+
+def objection(previous):
+    if previous is None:
+        return None
+    return dict(program=previous["design"]["reply"]["program"],
+                objection=previous["reviewer"]["reply"]["objection"])
+
+
+def verify_pair(db,owner,record,value,row,history,parent,previous=None):
+    design,second,checks=record["design"],record["reviewer"],record["tests"]
+    proposed=design["reply"]
+    validate_run(db,owner,design,"design",
+                 probe_design.request_input(row,history,parent,objection(previous)),digest(probe_design.DESIGN))
+    prompt=BALLOT_GUIDE+review_input(value,row,checks,proposed,parent,history)
+    validate_run(db,owner,second,"review",prompt,digest(ballot(value)))
+    require(design["session"] and second["session"] and design["session"]!=second["session"]
+            and design["ended"]<=record["tests_started"]<=record["tests_ended"]<=second["started"],
+            "invalid independent session or tests")
+    control=probe_design.controls(value["specification"])
+    require(encoded(checks)==encoded([dict(optimized=mode,checks=control) for mode in (False,True)]),
+            "both test modes required")
+    if previous is not None:
+        require(previous["reviewer"]["ended"]<=design["started"] and
+                len({x[k]["session"] for x in (previous,record) for k in ("design","reviewer")})==4
+                and probe_design.new_comparison(proposed["program"],objection(previous)["program"]),
+                "replacement repeats earlier work or reuses a session")
+    return check_ballot(value,second["reply"])
+
+
+def verify_decline(db,cycle,previous,row,history,parent,event,config):
+    rejected=probe_design.decision(previous["design"]["reply"],history,event,config)
+    require(previous["decision"]==rejected and objection(previous)["objection"] in REPLACE,
+            "invalid scientific veto")
+    verify_pair(db,cycle,previous,rejected,row,history,parent)
+
+
 def bind(root,db,cycle,value,review,ancestor,config):
     """In-transaction recheck. The CLI has no queue write permission."""
     record=db.execute("select * from result_wakes where cycle=? and event=?",(cycle,value["event"])).fetchone()
@@ -705,19 +822,17 @@ def bind(root,db,cycle,value,review,ancestor,config):
     require(detail["parent"]==parent and detail["review"]==review and
             value==probe_design.decision(design["reply"],history,record["event"],config),
             "exact return decision required")
-    validate_run(db,cycle,design,"design",probe_design.request_input(row,history,parent),digest(probe_design.DESIGN))
-    validate_run(db,cycle,second,"review",review_input(value,row,checks,design["reply"],parent,history),digest(
-        review_schema(value)))
-    require(encoded(verify_vote(value,second["reply"]))==encoded(review.get("reading")),"unbound arithmetic review")
-    require(design["session"]!=second["session"] and
-            design["ended"]<=detail["tests_started"]<=detail["tests_ended"]<=second["started"] and
-            second["reply"]["accepted"] is True and second["reply"]["decision_sha256"]==digest(value) and
-            review["review_event"]==cycle+":review" and review["parent"]==parent and
+    previous=detail.get("declined")
+    owner=cycle
+    if previous is not None:
+        verify_decline(db,cycle,previous,row,history,parent,record["event"],config)
+        require(review["declined_sha256"]==digest(previous),"veto receipt drift")
+        owner+=":alternative"
+    reading=verify_pair(db,owner,detail,value,row,history,parent,previous)
+    require(second["reply"]["accepted"] is True and review["reading"]==reading
+            and review["review_event"]==owner+":review" and review["parent"]==parent and
             review["tests_sha256"]==digest(checks) and review["reviewer_context"]==second["session"]
             and review["builder_context"]==design["session"],"invalid independent return review")
-    control=probe_design.controls(value["specification"])
-    require(encoded(checks)==encoded([dict(optimized=mode,checks=control) for mode in (False,True)]),
-            "both test modes required")
 
 
 def validate_run(db,cycle,call,role,prompt,schema_digest):
@@ -748,28 +863,65 @@ def verify_vote(value,reply):
 
 def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
     event,attempt,row,history,parent=entry
-    design=model(db,cycle,"design",probe_design.request_input(row,history,parent),probe_design.DESIGN,watch,inherited,current)
-    detail.update(design=design)
-    answer=design["reply"]
-    program=probe_design.validate_proposal(answer,history)
-    if program is None:
+    for alternative in (False,True):
+        previous=detail.get("declined")
+        if alternative:
+            # A new subscription and resource check inside the SAME deadline.
+            current=status_check(db,cycle,"alternative_design",watch)
+        prompt=probe_design.request_input(row,history,parent,objection(previous))
+        design=model(db,cycle,"design",prompt,probe_design.DESIGN,watch,inherited,current,alternative=alternative)
+        detail.update(design=design)
+        answer=design["reply"]
+        program=probe_design.validate_proposal(answer,history)
+        if program is None:
+            with db:
+                close(db,cycle,"stopped",detail,time.time())
+            return "stopped"
+        if alternative:
+            require(probe_design.new_comparison(program,objection(previous)["program"])
+                    and design["session"] not in (previous["design"]["session"],previous["reviewer"]["session"]),
+                    "vetoed comparison or reused context")
+        value=probe_design.decision(answer,history,event["id"],config)
+        detail.update(tests_started=time.time())
+        checks=tests(value["specification"],watch)
+        detail.update(tests=checks,tests_ended=time.time())
+        prompt=BALLOT_GUIDE+review_input(value,row,checks,answer,parent,history)
+        status=status_check(db,cycle,"alternative_review" if alternative else "review",watch)
+        result=model(db,cycle,"review",prompt,ballot(value),watch,inherited,status,alternative=alternative)
+        detail.update(reviewer=result)
+        owner=cycle+(":alternative" if alternative else "")
+        reading=verify_pair(db,owner,detail,value,row,history,parent,previous)
+        if result["reply"]["accepted"]:
+            break
+        if alternative or result["reply"]["objection"] not in REPLACE:
+            detail.update(failure="ReviewDeclined",diagnostic="independent admission declined")
+            with db:
+                close(db,cycle,"held",detail,time.time())
+            return "held"
+        watch(force=True)
+        require(read(root/"config.json")==config and supervisor.policy(root)==p,"callback configuration drift")
+        declined=dict(decision=value,**{k:detail[k] for k in
+                      ("design","tests_started","tests","tests_ended","reviewer")})
         with db:
-            close(db,cycle,"stopped",detail,time.time())
-        return "stopped"
-    value=probe_design.decision(answer,history,event["id"],config)
-    detail.update(tests_started=time.time())
-    checks=tests(value["specification"],watch)
-    detail.update(tests=checks,tests_ended=time.time())
-    result=model(db,cycle,"review",review_input(value,row,checks,answer,parent,history),review_schema(value),
-                 watch,inherited,status_check(db,cycle,"review",watch))
-    detail.update(reviewer=result)
-    reading=verify_vote(value,result["reply"])
-    require(result["session"]!=design["session"],"review reused the design session")
-    review=dict(cycle=cycle,review_event=cycle+":review",reviewer="codex-result-review",accepted=True,
+            db.execute("begin immediate")
+            supervisor.active_cycle(db,cycle,time.time(),p)
+            verify_decline(db,cycle,declined,row,history,parent,event["id"],config)
+            require(not numerical_work.hold(db) and not numerical_work.outstanding(db)
+                    and [x["id"] for x in feedback.pending(db)]==[event["id"]],"handoff changed")
+            for k in ("design","tests_started","tests","tests_ended","reviewer"):
+                del detail[k]
+            detail["declined"]=declined
+            require(db.execute("update result_wakes set detail=? where cycle=? and state='running' and model_group is null",
+                       (json.dumps(detail,sort_keys=True),cycle)).rowcount==1,"veto owner lost")
+            supervisor.event(db,time.time(),cycle,"result_declined",
+                             dict(decision_sha256=digest(value),declined_sha256=digest(declined)))
+    review=dict(cycle=cycle,review_event=owner+":review",reviewer="codex-result-review",accepted=True,
                 independent=True,source_revision=config["revision"],source_manifest_sha256=digest(config["source_hashes"]),
                 decision_sha256=digest(value),tests_sha256=digest(checks),parent=parent,
                 builder_context=design["session"],reviewer_context=result["session"],reading=reading,
                 reviewed_at=supervisor.iso(result["ended"]))
+    if alternative:
+        review["declined_sha256"]=digest(previous)
     detail.update(review=review)
     watch()
     require(read(root/"config.json")==config and supervisor.policy(root)==p,"callback configuration drift")
@@ -783,6 +935,9 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
         require(not db.execute("select 1 from controller_publication_claims where released is null").fetchone()
                 and not db.execute("select 1 from model_invocations where ended is null").fetchone() and
                 [e["id"] for e in feedback.pending(db)]==[event["id"]],"handoff changed")
+        if alternative:
+            stored=db.execute("select detail from result_wakes where cycle=?",(cycle,)).fetchone()
+            require(json.loads(stored[0])["declined"]==previous,"stored veto changed")
         db.execute("update result_wakes set detail=? where cycle=?",(json.dumps(detail,sort_keys=True),cycle))
         result=feedback.resolve(root,db,cycle,value,review,now,p)
         require(not result["unchanged"] and result["successor"]==mixed_probe.job_id(program),"successor not inserted")
