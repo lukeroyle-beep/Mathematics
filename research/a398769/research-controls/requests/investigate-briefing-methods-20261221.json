@@ -1,0 +1,23 @@
+{
+  "request": {
+    "action": "investigate_blocker",
+    "created_at": "2026-12-21T06:49:54Z",
+    "expected": {
+      "source_revision": "53c0b92fa03bc32126cde0481630278c2ba51d42",
+      "state_sha256": null
+    },
+    "expires_at": "2026-12-24T20:30:00Z",
+    "id": "investigate-briefing-methods-20261221",
+    "parameters": {
+      "document": {
+        "commit": "10b3c26ffb4ae7a1d528f6c476d69c9bbef70f02",
+        "path": "research/a398769/programme/BRIEFING_METHODS_TEST_20261221.md",
+        "repository": "lukeroyle-beep/Mathematics",
+        "sha256": "867796a60c0261a51cc77e57991450fc14d047377381ce64098363d60d98ac72"
+      }
+    },
+    "project": "mathematics",
+    "schema_version": 1
+  },
+  "sha256": "89faabe23713a768e3a0dc67cbfa209c64ff6662e85de750059bb4671835d893"
+}
