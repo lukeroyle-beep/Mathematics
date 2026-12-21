@@ -13,8 +13,8 @@ import request_channel as c
 from request_channel import require
 
 ROOT = Path.home() / "Research/runs/a398769"
-RUNTIME = "1d7a5b0723dccde9d1d349b535d9fc6bc83d2fca"
-MANIFEST = "06ef2109793d34b4674c1535fb35fd714969f81f6bcd75a9f7613580d45c5c4b"
+RUNTIME = "7eb7e0ef159481f0a482c07576290023ec8740ee"
+MANIFEST = "3ecb397e59368b5a829622c462b886fcd88a2cc6be12893a237c14d838e01369"
 AUTOMATION = "a398769-autonomous-research-and-site-updates"
 KIND = "research_control_v1"
 MATH = "mathematics"
