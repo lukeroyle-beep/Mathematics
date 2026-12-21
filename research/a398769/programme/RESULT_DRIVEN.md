@@ -72,7 +72,7 @@ Each model process has a 270-second limit. There is a 90-second margin
 around the scheduled review in addition to the reservation. A busy peer
 or review, low budget or administrative hold blocks intake. A clean
 unclaimed return is considered again by the existing dispatcher or the
-native inbox. An uncertain invocation or a protective rejection closes as held. A
+native inbox. An uncertain invocation or a worker-wide concern closes as held. A
 substantive stop returns the open implication to the native review.
 A crashed owner retains at least its full reservation. Confirm the owner
 and model group have exited before reconciling. Never repeat uncertain
@@ -210,6 +210,37 @@ has its own recorded event. A proof stop, capacity failure, doubtful arithmetic,
 uncertain session, invalid ballot, changed evidence, resource hold or failed test
 cannot start a replacement. A second refusal ends the callback. Reconcile these
 in the existing scheduled inbox. No retry of a prior terminal result is implied.
+
+## Investigating a hold inside the same callback
+
+A first negative ballot must distinguish a concern confined to a candidate
+from a stop affecting the return or the worker. Use proposal_hold only with
+a specific comparison, interpretation or premise issue and intact evidence.
+Keep hold/global for uncertainty, proof stops, genuine arithmetic errors,
+integrity faults, operator stops, resource limits and wider concerns.
+Missing or inconsistent scope blocks admission. No decision uses keywords
+in the reviewer's prose.
+
+Revalidate the reference, original input and exact tested decision. Compute
+the physical positions from both ends, the removed factors and the contrast.
+A well-formed disputed reading on a negative interpretation vote can be
+retained as the objection. It can never authorize that task. The reconstructed
+values alone go into the diagnostic record. Persist the original negative
+vote, controls and diagnosis before any further model call. Exclude previous
+vetoed worker keys from future design and admission, even under new names.
+
+Only within the existing two rounds, ask a fresh designer to investigate the
+structured discrepancy and develop a materially different test. It must
+also change the kind of comparison. The fresh reviewer receives reconstructed
+facts and must check independence from the disputed premise. Never use a
+held proposal as evidence of a result. Retain a second refusal for the
+regular inbox. Keep the previous budget, deadlines and publication cadence.
+
+For the one already closed generation 78 return, held_return.py authenticates
+the complete historical two-call receipt including the reviewer reading 567
+instead of 81. Only the native commissioning owner with independent review of
+the exact new source and a different proposal can consume the underlying
+verified evidence. Both old sessions stay closed and both holds stand.
 
 During a reviewed change of release, a still unclaimed scheduled projection may
 return while the native commissioning owner holds the controller. Its single

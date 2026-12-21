@@ -81,6 +81,8 @@ def since_review(db):
             item["research_data"]=intent.report_data(reply)
         if r["state"]=="held":
             item["failure_class"]=d.get("failure","unverified")
+            if d.get("diagnosis"):
+                item["held_comparison"]=d["diagnosis"]
         returns.append(item)
     return returns
 
@@ -378,6 +380,20 @@ def verify_repair(db,cycle,value,review,ancestor,*,root=None):
             review.get("cycle")==cycle and review.get("reviewer_context") and
             review.get("builder_context") and review["reviewer_context"]!=review["builder_context"],
             "commissioning requires an independent repair review")
+    if "held_review" in review:
+        import held_return
+        require(root and not ({"scheduled_handoff","screened_replacement","unclaimed_return",
+                               "rejected_design_sha256"} & set(review)), "ambiguous held return")
+        checked=held_return.audit(root,db,cycle,prior,value["event"],review.get("proposal"))
+        cfg=read(Path(root)/"config.json")
+        require(encoded(checked)==encoded(review["held_review"]) and checked["parent"]==review["parent"]
+                and cfg["predecessor_revision"]==checked["parent"]["source_revision"]!=cfg["revision"]
+                and cfg["revision"]==value["source_revision"]==review["source_revision"]
+                and cfg["review_receipt_sha256"]==digest(review)
+                and checked["native_turn_id"]==review["builder_context"]
+                and not set(checked["prior_sessions"]) & {review["builder_context"],review["reviewer_context"]},
+                "unbound held comparison or reused session")
+        return
     if "scheduled_handoff" in review:
         require(root and not ({"screened_replacement","unclaimed_return","rejected_design_sha256"} & set(review)),
                 "ambiguous commissioning receipt")
@@ -441,6 +457,7 @@ def scheduled_bind(root,db,value,review,ancestor,config):
     require(review.get("parent")==parent and
             value==probe_design.decision(review.get("proposal"),history,value["event"],config),
             "native projection decision or parent mismatch")
+    require(value["specification"]["id"] not in prior_vetoes(db),"previously vetoed comparison")
     checks=tests(value["specification"],lambda:None)
     require(review.get("tests_sha256")==digest(checks),"native projection needs both pre-assignment tests")
 
@@ -764,13 +781,94 @@ def ballot(value):
                       objection=intent.choices("none","hold",*REPLACE))
 
 
+LOCAL_ISSUES=("comparison","interpretation","premise")
+
+
+def admission_ballot(value):
+    return client.obj(**review_schema(value)["properties"],
+                      objection=intent.choices("none","hold","proposal_hold",*REPLACE),
+                      issue=intent.choices("none","global",*LOCAL_ISSUES))
+
+
+def review_prompt(value,row,checks,answer,parent,history,previous):
+    # The earlier ballot and guide above remain exact for historical audits.
+    scope=("Use objection none for acceptance, redundant for a known outcome or repeated test, "
+           "weak_comparison for a sound but uninformative test. For these set issue none. "
+           "Use proposal_hold ONLY if the evidence, controls, budget and method are sound and "
+           "the concern is confined to this proposal. Give issue comparison for a disputed "
+           "contrast, interpretation for a disputed reading of positions or removed factor, "
+           "premise for an unsupported local hypothesis. This permanently excludes this task. "
+           "For ANY broader or uncertain concern including integrity, provenance, actual arithmetic "
+           "or verification faults, resources, safety or proof stop use hold and issue global. "
+           "Never accept a disagreement. removed_factor means D DIVIDED BY the tested divisor. "
+           "If seven=false the divisor retains 7 so the REMOVED factor omits 7.\n")
+    if previous and "diagnosis" in previous:
+        scope+=("A prior candidate stays held. Independently check this new comparison does not "
+                "depend on the disputed premise or any claimed outcome of that candidate. "
+                "Reject if unsure. Reconstructed facts only follow.\n"+encoded(objection(previous)).decode()+"\n")
+    return scope+review_input(value,row,checks,answer,parent,history)
+
+
+def prior_vetoes(db):
+    """Exclude the worker key of every retained negative vote, including older releases."""
+    keys=set()
+    if not db.execute("select 1 from sqlite_master where type='table' and name='result_wakes'").fetchone():
+        require(not db.execute("select 1 from controller_runs where trigger='result'").fetchone(),
+                "missing result ledger")
+        return keys
+    for item, in db.execute("select detail from result_wakes where state!='running'"):
+        done=json.loads(item)
+        for record in (done,done.get("declined",{})):
+            if record.get("reviewer",{}).get("reply",{}).get("accepted") is False:
+                keys.add(mixed_probe.job_id(record["design"]["reply"]["program"]))
+    return keys
+
+
+def design_prompt(db,row,history,parent,previous):
+    keys=prior_vetoes(db)
+    opts={"excluded":keys} if keys else {}
+    return probe_design.request_input(row,history,parent,objection(previous),**opts)
+
+
+def diagnose(record,history):
+    """Rebuild both readings from validated masks, never from the reviewer's prose."""
+    answer=record["design"]["reply"]
+    vote=record["reviewer"]["reply"]
+    base=intent.verify(answer,history)["program"]
+    case=answer["program"]
+    require(vote["accepted"] is False and vote["objection"]=="proposal_hold"
+            and vote["issue"] in LOCAL_ISSUES, "not a local hold")
+    return dict(issue=vote["issue"],decision_sha256=digest(record["decision"]),
+                reference=answer["reference"],reference_reading=intent.check_reading(base,intent.reading(base)),
+                proposed_reading=intent.check_reading(case,answer["reading"]),
+                contrast=intent.contrast(base,case),disposition="held")
+
+
+def separate(answer,previous):
+    return (probe_design.new_comparison(answer["program"],objection(previous)["program"])
+            and ("diagnosis" not in previous or answer["contrast"]!=previous["diagnosis"]["contrast"]))
+
+
 def check_ballot(value,reply):
-    require(type(reply) is dict and set(reply)==set(ballot(value)["properties"])
+    props=admission_ballot(value)["properties"]
+    require(type(reply) is dict and set(reply)==set(props)
             and type(reply["accepted"]) is bool and reply["decision_sha256"]==digest(value)
-            and reply["objection"] in ballot(value)["properties"]["objection"]["enum"]
+            and reply["objection"] in props["objection"]["enum"]
             and (reply["objection"]=="none")==reply["accepted"]
+            and reply["issue"] in (LOCAL_ISSUES if reply["objection"]=="proposal_hold" else
+                                   ("global",) if reply["objection"]=="hold" else ("none",))
             and supervisor.safe_text(reply["verdict"],800).strip(),"invalid admission ballot")
     case,=value["specification"]["parameters"]["values"]
+    # Only an explicit negative local interpretation may disagree. Never use
+    # its asserted reading to justify admission or as input to a designer.
+    if reply["issue"]=="interpretation":
+        r=reply["reading"]
+        require(type(r) is dict and set(r)=={"units_places","removed_factor"}
+                and type(r["removed_factor"]) is int and 0<r["removed_factor"]<=5103
+                and type(r["units_places"]) is list and 1<=len(r["units_places"])<=8
+                and all(type(x) is int and 0<=x<=156 for x in r["units_places"]),
+                "malformed disputed interpretation")
+        return intent.check_reading(case,intent.reading(case))
     return intent.check_reading(case,reply["reading"])
 
 
@@ -778,16 +876,18 @@ def objection(previous):
     if previous is None:
         return None
     return dict(program=previous["design"]["reply"]["program"],
-                objection=previous["reviewer"]["reply"]["objection"])
+                objection=previous["reviewer"]["reply"]["objection"],
+                **({"diagnosis":previous["diagnosis"]} if "diagnosis" in previous else {}))
 
 
 def verify_pair(db,owner,record,value,row,history,parent,previous=None):
     design,second,checks=record["design"],record["reviewer"],record["tests"]
     proposed=design["reply"]
     validate_run(db,owner,design,"design",
-                 probe_design.request_input(row,history,parent,objection(previous)),digest(probe_design.DESIGN))
-    prompt=BALLOT_GUIDE+review_input(value,row,checks,proposed,parent,history)
-    validate_run(db,owner,second,"review",prompt,digest(ballot(value)))
+                 design_prompt(db,row,history,parent,previous),digest(probe_design.DESIGN))
+    prompt=review_prompt(value,row,checks,proposed,parent,history,previous)
+    validate_run(db,owner,second,"review",prompt,digest(admission_ballot(value)))
+    require(value["specification"]["id"] not in prior_vetoes(db),"previously vetoed comparison")
     require(design["session"] and second["session"] and design["session"]!=second["session"]
             and design["ended"]<=record["tests_started"]<=record["tests_ended"]<=second["started"],
             "invalid independent session or tests")
@@ -797,16 +897,21 @@ def verify_pair(db,owner,record,value,row,history,parent,previous=None):
     if previous is not None:
         require(previous["reviewer"]["ended"]<=design["started"] and
                 len({x[k]["session"] for x in (previous,record) for k in ("design","reviewer")})==4
-                and probe_design.new_comparison(proposed["program"],objection(previous)["program"]),
+                and separate(proposed,previous),
                 "replacement repeats earlier work or reuses a session")
     return check_ballot(value,second["reply"])
 
 
 def verify_decline(db,cycle,previous,row,history,parent,event,config):
     rejected=probe_design.decision(previous["design"]["reply"],history,event,config)
-    require(previous["decision"]==rejected and objection(previous)["objection"] in REPLACE,
-            "invalid scientific veto")
+    require(previous["decision"]==rejected,"incorrect negative decision")
     verify_pair(db,cycle,previous,rejected,row,history,parent)
+    if objection(previous)["objection"]=="proposal_hold":
+        require(encoded(previous.get("diagnosis"))==encoded(diagnose(previous,history)),
+                "held comparison audit changed")
+    else:
+        require(objection(previous)["objection"] in REPLACE and "diagnosis" not in previous,
+                "invalid scientific veto")
 
 
 def bind(root,db,cycle,value,review,ancestor,config):
@@ -868,7 +973,7 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
         if alternative:
             # A new subscription and resource check inside the SAME deadline.
             current=status_check(db,cycle,"alternative_design",watch)
-        prompt=probe_design.request_input(row,history,parent,objection(previous))
+        prompt=design_prompt(db,row,history,parent,previous)
         design=model(db,cycle,"design",prompt,probe_design.DESIGN,watch,inherited,current,alternative=alternative)
         detail.update(design=design)
         answer=design["reply"]
@@ -877,23 +982,26 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
             with db:
                 close(db,cycle,"stopped",detail,time.time())
             return "stopped"
+        require(mixed_probe.job_id(program) not in prior_vetoes(db),"previously vetoed comparison")
         if alternative:
-            require(probe_design.new_comparison(program,objection(previous)["program"])
+            require(separate(answer,previous)
                     and design["session"] not in (previous["design"]["session"],previous["reviewer"]["session"]),
                     "vetoed comparison or reused context")
         value=probe_design.decision(answer,history,event["id"],config)
         detail.update(tests_started=time.time())
         checks=tests(value["specification"],watch)
         detail.update(tests=checks,tests_ended=time.time())
-        prompt=BALLOT_GUIDE+review_input(value,row,checks,answer,parent,history)
+        prompt=review_prompt(value,row,checks,answer,parent,history,previous)
         status=status_check(db,cycle,"alternative_review" if alternative else "review",watch)
-        result=model(db,cycle,"review",prompt,ballot(value),watch,inherited,status,alternative=alternative)
+        result=model(db,cycle,"review",prompt,admission_ballot(value),watch,inherited,status,alternative=alternative)
         detail.update(reviewer=result)
         owner=cycle+(":alternative" if alternative else "")
         reading=verify_pair(db,owner,detail,value,row,history,parent,previous)
         if result["reply"]["accepted"]:
             break
-        if alternative or result["reply"]["objection"] not in REPLACE:
+        if result["reply"]["objection"]=="proposal_hold":
+            detail["diagnosis"]=diagnose(dict(detail,decision=value),history)
+        if alternative or result["reply"]["objection"]=="hold":
             detail.update(failure="ReviewDeclined",diagnostic="independent admission declined")
             with db:
                 close(db,cycle,"held",detail,time.time())
@@ -902,6 +1010,8 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
         require(read(root/"config.json")==config and supervisor.policy(root)==p,"callback configuration drift")
         declined=dict(decision=value,**{k:detail[k] for k in
                       ("design","tests_started","tests","tests_ended","reviewer")})
+        if "diagnosis" in detail:
+            declined["diagnosis"]=detail["diagnosis"]
         with db:
             db.execute("begin immediate")
             supervisor.active_cycle(db,cycle,time.time(),p)
@@ -910,6 +1020,7 @@ def process(root,db,config,p,entry,cycle,watch,inherited,detail,current):
                     and [x["id"] for x in feedback.pending(db)]==[event["id"]],"handoff changed")
             for k in ("design","tests_started","tests","tests_ended","reviewer"):
                 del detail[k]
+            detail.pop("diagnosis",None)
             detail["declined"]=declined
             require(db.execute("update result_wakes set detail=? where cycle=? and state='running' and model_group is null",
                        (json.dumps(detail,sort_keys=True),cycle)).rowcount==1,"veto owner lost")

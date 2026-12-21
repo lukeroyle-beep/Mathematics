@@ -154,7 +154,7 @@ def new_comparison(case, refused):
         or set(case["positions"])!=set(refused["positions"]))
 
 
-def request_input(row, past, parent, declined=None):
+def request_input(row, past, parent, declined=None, *, excluded=()):
     # Keep the receipt and full verified history. Drop optional examples of
     # comparisons before limiting the information the designer must check.
     choices=contrasts(past)
@@ -168,6 +168,16 @@ def request_input(row, past, parent, declined=None):
                "worker key (split or removed factor). Reconsider the proof decision, do not "
                "rephrase the vetoed program. Stop if there is no useful alternative.\n"
                +encoded(declined).decode())
+        if "diagnosis" in declined:
+            diagnosis=declined["diagnosis"]
+            choices=[x for x in choices if x["contrast"]!=diagnosis["contrast"]]
+            extra+=("\nThe proposal stays HELD. Inspect the reconstructed reference and proposed "
+                    "readings and the issue. Choose a different contrast, independent of the disputed "
+                    "claim. Do not assume any outcome of the held proposal. Stop if this cannot be done.\n")
+    if excluded:
+        choices=[x for x in choices if probe.job_id(x["program"]) not in excluded]
+        extra+=("\nNever propose any of these earlier vetoed worker keys, even with other positions.\n"
+                +encoded(sorted(excluded)).decode()+"\n")
     while True:
         prompt=GUIDE+CRITERIA+SCREEN+extra+encoded(dict(verified=row,prior=display_history(past),
                 parent_receipt=parent,screened_contrasts=choices)).decode()

@@ -89,6 +89,7 @@ def ledger(enabled,monkeypatch):
         reply=(dict(accepted=True,objection="none",decision_sha256=schema["properties"]["decision_sha256"]["enum"][0],
                     reading=design.intent.reading(proposed()["program"]),
                     verdict="Independent controls support this bounded comparison.") if check else proposed())
+        if check and "issue" in schema["properties"]:reply["issue"]="none"
         if check and "objection" not in schema["properties"]:reply.pop("objection")
         return dict(session="fixture-"+str(len(calls)),input_tokens=32,output_tokens=11,started=time.time(),
                     ended=time.time(),reply=reply,model=model,provider="chatgpt",exited=True,pid=len(calls)+10,exit_code=0,
@@ -997,8 +998,8 @@ def test_one_reviewed_correction_of_an_implied_strengthening(ledger,monkeypatch,
                     if_excluded="carry",if_survives="extra_place",reason="ready")
     with monkeypatch.context() as patch:
         patch.setattr(design,"request_input",lambda row,past,parent,declined=None:design.original_input(row,past,parent))
-        patch.setattr(wake,"BALLOT_GUIDE","")
-        patch.setattr(wake,"ballot",wake.review_schema)
+        patch.setattr(wake,"review_prompt",lambda *args:wake.review_input(*args[:-1]))
+        patch.setattr(wake,"admission_ballot",wake.review_schema)
         patch.setattr(wake,"check_ballot",wake.verify_vote)
         patch.setattr(sys.modules[__name__],"proposed",lambda:proposal(2))
         require(wake.run(root,db,cfg,p)=="assigned","earlier admission failed")
@@ -1085,7 +1086,7 @@ def test_one_fresh_alternative(ledger,monkeypatch,fault):
         reply=info["reply"]
         if len(calls)==2:
             reply.update(accepted=False,objection="redundant",verdict="private reviewer phrase")
-            if fault=="hold": reply.update(objection="hold")
+            if fault=="hold": reply.update(objection="hold",issue="global")
             if fault=="wrong_reading": reply["reading"]["removed_factor"]=7
             if fault=="wrong_hash": reply["decision_sha256"]="e"*64
             if fault=="same_context": info["session"]="fixture-1"
@@ -1155,3 +1156,70 @@ def test_interrupted_alternative_keeps_decline_and_charge(ledger,monkeypatch):
                 ["declined"]["retained"]=="initial receipt"
             and db.execute("select charged_seconds from coordination where outcome='result:interrupted'")
                 .fetchone()[0]>=wake.RESERVATION,"interruption evidence lost")
+
+
+@pytest.mark.parametrize("case",["comparison","interpretation","premise","global","uncertain","wrong_accept",
+    "malformed","mismatch","same_contrast","same_program","second_hold","tamper","pause","quota"])
+def test_investigate_hold_without_reopening(ledger,monkeypatch,case):
+    root,db,cfg,p,calls=ledger
+    require(wake.run(root,db,cfg,p)=="assigned","initial fixture")
+    base=proposed()["program"]
+    ref=probe.job_id(base)
+    returned(root,ref)
+    held=dict(base,head=10,positions=[3,8])
+    other=dict(base,threes=4)
+    if case=="same_contrast":other=dict(base,head=9,positions=[4,9])
+    if case=="same_program":other=held
+    real=client.invoke
+    def invoke(prompt,*args):
+        result=real(prompt,*args)
+        turn=len(calls)
+        if turn in (3,5):
+            c=held if turn==3 else other
+            result["reply"]=dict(proposed(),reference=ref,program=c,contrast=design.intent.contrast(base,c),
+                                 reading=design.intent.reading(c))
+        if turn==4:
+            vote=result["reply"]
+            vote.update(accepted=False,objection="proposal_hold",issue="comparison",verdict="private disputed text")
+            if case in ("premise","interpretation"):vote["issue"]=case
+            if case=="global":vote.update(objection="hold",issue="global")
+            if case=="uncertain":vote.update(issue="global")
+            if case=="wrong_accept":vote.update(accepted=True,issue="none",objection="none")
+            if case in ("interpretation","wrong_accept","mismatch"):vote["reading"]["removed_factor"]=567
+            if case=="malformed":vote.update(issue="interpretation",reading=dict(removed_factor=True,units_places=[1]))
+            if case=="pause":runner.set_control(db,paused=1)
+            if case=="quota":monkeypatch.setattr(client,"probe",lambda **kw:dict(available(),ordinary_usage=False))
+        if turn in (5,6):
+            require("private disputed text" not in prompt and "reference_reading" in prompt,
+                    "must pass only structured evidence")
+        if turn==6:
+            result["reply"]["reading"]=design.intent.reading(other)
+            if case=="second_hold":result["reply"].update(accepted=False,objection="proposal_hold",issue="premise")
+            if case=="tamper":
+                with db:
+                    saved=json.loads(db.execute("select detail from result_wakes where state='running'").fetchone()[0])
+                    saved["declined"]["diagnosis"]["issue"]="premise"
+                    db.execute("update result_wakes set detail=? where state='running'",(json.dumps(saved),))
+        result["response_sha256"]=digest(result["reply"])
+        return result
+    monkeypatch.setattr(client,"invoke",invoke)
+    outcome=wake.run(root,db,cfg,p)
+    item=db.execute("select * from result_wakes where job=?",(ref,)).fetchone()
+    data=json.loads(item["detail"])
+    queued={q[0] for q in db.execute("select id from jobs where state='queued'")}
+    require(not db.execute("select 1 from jobs where id=?",(probe.job_id(held),)).fetchone(),"overrode hold")
+    if case in wake.LOCAL_ISSUES:
+        require(outcome=="assigned" and len(calls)==6 and queued=={probe.job_id(other),probe.job_id(other)+"-verify"},
+                str(data.get("diagnostic")))
+        first=data["declined"]
+        audit=first["diagnosis"]
+        require(first["reviewer"]["reply"]["accepted"] is False and audit["issue"]==case
+                and audit["disposition"]=="held" and audit["contrast"]=="partition"
+                and audit["reference_reading"]==audit["proposed_reading"]==design.intent.reading(base)
+                and digest(first)==data["review"]["declined_sha256"]
+                and probe.job_id(held) in wake.prior_vetoes(db),"lost hold")
+        require(len({v[k]["session"] for v in (first,data) for k in ("design","reviewer")})==4
+                and [r["optimized"] for r in data["tests"]]==[False,True],"missing independent tests")
+    else:
+        require(outcome=="held" and not queued and len(calls)<=6,"unsafe dispatch")
+    require(wake.run(root,db,cfg,p)=="idle","duplicate consumption")
