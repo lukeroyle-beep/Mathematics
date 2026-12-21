@@ -1212,6 +1212,11 @@ def test_investigate_hold_without_reopening(ledger,monkeypatch,case):
         require(outcome=="assigned" and len(calls)==6 and queued=={probe.job_id(other),probe.job_id(other)+"-verify"},
                 str(data.get("diagnostic")))
         first=data["declined"]
+        source,history,parent=design.context(root,db,ref)
+        wake.verify_decline(db,item["cycle"],first,source,history,parent,item["event"],cfg)
+        admitted=design.decision(data["design"]["reply"],history,item["event"],cfg)
+        wake.verify_pair(db,item["cycle"]+":alternative",data,admitted,source,history,parent,first)
+        require(probe.job_id(held) not in wake.prior_vetoes(db,ref),"self-veto on replay")
         audit=first["diagnosis"]
         require(first["reviewer"]["reply"]["accepted"] is False and audit["issue"]==case
                 and audit["disposition"]=="held" and audit["contrast"]=="partition"

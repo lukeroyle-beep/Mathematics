@@ -809,14 +809,23 @@ def review_prompt(value,row,checks,answer,parent,history,previous):
     return scope+review_input(value,row,checks,answer,parent,history)
 
 
-def prior_vetoes(db):
+def prior_vetoes(db, before_job=None):
     """Exclude the worker key of every retained negative vote, including older releases."""
     keys=set()
     if not db.execute("select 1 from sqlite_master where type='table' and name='result_wakes'").fetchone():
         require(not db.execute("select 1 from controller_runs where trigger='result'").fetchone(),
                 "missing result ledger")
         return keys
-    for item, in db.execute("select detail from result_wakes where state!='running'"):
+    query="select detail from result_wakes where state!='running'"
+    parameters=()
+    if before_job is not None:
+        # Replay must reconstruct the exclusion list as of the first call.
+        # Never add this return's own rejection (or later votes) to its prompt.
+        cut=db.execute("select attempt from result_wakes where job=?",(before_job,)).fetchone()
+        require(cut is not None,"missing result chronology")
+        query+=" and attempt<?"
+        parameters=(cut[0],)
+    for item, in db.execute(query,parameters):
         done=json.loads(item)
         for record in (done,done.get("declined",{})):
             if record.get("reviewer",{}).get("reply",{}).get("accepted") is False:
@@ -825,7 +834,7 @@ def prior_vetoes(db):
 
 
 def design_prompt(db,row,history,parent,previous):
-    keys=prior_vetoes(db)
+    keys=prior_vetoes(db,parent["job"])
     opts={"excluded":keys} if keys else {}
     return probe_design.request_input(row,history,parent,objection(previous),**opts)
 
@@ -887,7 +896,7 @@ def verify_pair(db,owner,record,value,row,history,parent,previous=None):
                  design_prompt(db,row,history,parent,previous),digest(probe_design.DESIGN))
     prompt=review_prompt(value,row,checks,proposed,parent,history,previous)
     validate_run(db,owner,second,"review",prompt,digest(admission_ballot(value)))
-    require(value["specification"]["id"] not in prior_vetoes(db),"previously vetoed comparison")
+    require(value["specification"]["id"] not in prior_vetoes(db,parent["job"]),"previously vetoed comparison")
     require(design["session"] and second["session"] and design["session"]!=second["session"]
             and design["ended"]<=record["tests_started"]<=record["tests_ended"]<=second["started"],
             "invalid independent session or tests")
