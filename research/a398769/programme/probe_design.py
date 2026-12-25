@@ -86,6 +86,41 @@ def display_history(rows):
                  reading=intent.reading(x["program"])) for x in rows]
 
 
+def history_table(rows):
+    """Same fields and values as display_history. Never truncate old evidence."""
+    fields=("job","intervals","partial","words")
+    program=("head","outer","positions","seven","threes")
+    reading=("removed_factor","units_places")
+    table=[]
+    for row in display_history(rows):
+        require(set(row)==set(fields)|{"program","reading"} and
+                set(row["program"])==set(program) and set(row["reading"])==set(reading),
+                "unexpected history fields")
+        table.append([row[k] for k in fields]+[row["program"][k] for k in program]+
+                     [row["reading"][k] for k in reading])
+    return dict(columns=list(fields)+["program."+k for k in program]+
+                ["reading."+k for k in reading], rows=table)
+
+
+TABLE_GUIDE=("The prior field is a lossless table of verified results. Each row follows "
+             "the columns in order. Dotted column names name nested fields. Compare the "
+             "proposal to its named reference, which can differ from the latest result. "
+             "Reconstruct the proposed reading separately.\n")
+
+# Preserve every issued design prompt, including the last closed design.
+LEGACY_ROWS=99
+# Two terminal failures before independent admission. These are not votes.
+UNREVIEWED=("cut-157-h12-t24-d243","cut-157-h13-t23-d5103")
+SPLIT_CHECK=("Before returning a design, compare BOTH units_places arrays. "
+             "If head increases by d, subtract d from every reference index to keep "
+             "the physical places fixed. For example, head 12 and indices [1,2,3] "
+             "correspond to head 13 and [0,1,2]. Keeping [1,2,3] instead changes "
+             "the places and MUST be labelled joint. A partition contrast requires "
+             "equal units_places AND equal removed_factor. Only the named reference "
+             "is the comparison baseline. Never reuse the unreviewed held keys "
+             +", ".join(UNREVIEWED)+".\n")
+
+
 def original_input(row, past, parent):
     """Exact pre-screening request for verification of an archived model response."""
     return GUIDE+CRITERIA+encoded(dict(verified=row, prior=display_history(past), parent_receipt=parent)).decode()
@@ -178,11 +213,28 @@ def request_input(row, past, parent, declined=None, *, excluded=()):
         choices=[x for x in choices if probe.job_id(x["program"]) not in excluded]
         extra+=("\nNever propose any of these earlier vetoed worker keys, even with other positions.\n"
                 +encoded(sorted(excluded)).decode()+"\n")
+    if len(past)>LEGACY_ROWS:
+        # Keep screened alternatives available instead of first discarding
+        # them to squeeze in redundant key names. No historical job is lost.
+        choices=[x for x in choices if probe.job_id(x["program"]) not in UNREVIEWED]
+        table=history_table(past)
+        while True:
+            prompt=GUIDE+CRITERIA+SCREEN+extra+TABLE_GUIDE+SPLIT_CHECK+encoded(dict(
+                verified=row,prior=table,parent_receipt=parent,screened_contrasts=choices)).decode()
+            if len(prompt.encode())<=32_000 or not choices:
+                return prompt
+            choices.pop()
     while True:
         prompt=GUIDE+CRITERIA+SCREEN+extra+encoded(dict(verified=row,prior=display_history(past),
                 parent_receipt=parent,screened_contrasts=choices)).decode()
-        if len(prompt.encode())<=32_000 or not choices:
+        if len(prompt.encode())<=32_000:
             return prompt
+        if not choices:
+            # Only change requests that never fit. Previously accepted inputs
+            # (including those with fewer screened examples) replay verbatim.
+            return GUIDE+CRITERIA+SCREEN+extra+TABLE_GUIDE+encoded(dict(
+                verified=row,prior=history_table(past),parent_receipt=parent,
+                screened_contrasts=choices)).decode()
         choices.pop()
 
 
@@ -250,6 +302,8 @@ def validate_proposal(answer,history):
     if intent.verify(answer,history) is None:
         return None
     program=answer["program"]
+    if len(history)>LEGACY_ROWS:
+        require(probe.job_id(program) not in UNREVIEWED,"closed unreviewed comparison")
     scientific=probe.key(program)
     require(program["positions"] and all(probe.key(x["program"])!=scientific for x in history),
             "duplicate or vacuous projection")
